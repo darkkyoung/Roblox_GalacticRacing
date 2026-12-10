@@ -1,5 +1,8 @@
 # Galactic Racing — Phase 1 인수인계
 
+> **2026-12-10 — Phase 2R 방향 전환 (소유자 결정).** [새 작업 지시문](work/PHASE_2R_OPEN_TERRAIN.md)이 카트라이더 물리 재현 요구에 우선한다. 새 목표: Mario Kart World의 접근성/개방감과 Galactic Racer의 고속 지면 부양, 광대한 지형 및 분기 경로. 아래 기존 내용은 변경 전 기준이며 충돌하는 조작·물리·트랙 조건은 더 이상 필수가 아니다. 나머지 기획 유지.
+
+
 **최신: [Orbital Foundry 후보](build/GalacticRacing-Foundry.rbxl)**. 원격 main cef79d1, PR 작업 시작 8d66b58, 소유자 충돌 승인 기준 dc3d3ef. 같은 Draft PR의 최종 HEAD가 인도 기준이다. [검증/재현](docs/FOUNDRY_VALIDATION.md) · [F5/멀티 검수](docs/FOUNDRY_STUDIO.md). 아래 P1A와 P1은 보존된 기준선.
 
 **현재 인도판은 [P1A RBXL](build/GalacticRacing-P1A.rbxl)**. [전후 결과](docs/PHASE_1A_HANDLING_REPORT.md)와 [한 바퀴 A/B 절차](docs/STUDIO_PHASE_1A.md)를 먼저 확인한다. 다음 작업은 Windows/macOS Studio 시승과 소유자 판정이다. 아래는 P1 기준선 인수인계다.
