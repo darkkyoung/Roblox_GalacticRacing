@@ -1,5 +1,7 @@
 # Galactic Racing Roadmap
 
+**현재: 3-A 소유자 시승 대기.** [출격 로딩·음향·3개 코스](docs/PASSAGE_REPORT.md) 통합. 다음 관문은 실제 최초 길찾기, 교량·터널 가림, 스피커 청취 및 멀티클라이언트 전환 비용 확인이다.
+
 **현재: Phase 3 Grand Tour 시승 후보.** 3개 환경·6개 기체·속도 연출 세 가지를 통합했다. 다음 결정은 [신규 시승표](docs/GRAND_TOUR_STUDIO.md)의 실제 가독성·부스터 체감·성능 판정 이후 내린다.
 
 **2R-A**: 주행과 지형을 보존한 [동적 카메라 시승 후보](docs/MERIDIAN_CAMERA.md). 소유자 F5 검수 전 병합하지 않는다.

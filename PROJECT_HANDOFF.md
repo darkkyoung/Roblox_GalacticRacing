@@ -1,5 +1,7 @@
 # Galactic Racing — Phase 1 인수인계
 
+**현재 인계: Phase 3-A**, PR #1 / phase/1-driving-race-core. 시승 8871008, 지시문/분기 시작점 93cf054. 제출물 식별: [빌드 SHA256](evidence/passage-sha256.txt) 및 PR의 새 커밋. 다음 작업은 [Studio 실기 검수](docs/PASSAGE_STUDIO.md)이며 청취·실제 FPS·다중 클라이언트 승인 전에는 병합 또는 게시하지 않는다.
+
 **현재 인계: [Grand Tour / Phase 3](docs/GRAND_TOUR.md).** PR #1 / phase/1-driving-race-core, 기준 185b9b62977f0db2831634c724eff8d88b2206f5. 제출물은 해당 PR의 Phase 3 HEAD와 [파일 지문](evidence/grand-tour-sha256.txt)으로 식별한다. 재현 명령·설계는 보고서 참조. 다음 관문: [동일 직선 Ctrl/Space 비교·협만 대체 메시·8인 시승](docs/GRAND_TOUR_STUDIO.md). 사용자 승인 전 병합·게시하지 않는다.
 
 **현재 인계: [2R-A 카메라 후보](docs/MERIDIAN_CAMERA.md)**. 기준 시승 86dd46e5ac2016f0f79a6f8611f542f86f3db550, 지시문/PR 시작 HEAD 59297d68672d065f24dd640598b0595785f89d02. 기존 빌드 보존. 다음 관문: 원본/Camera를 같은 직선과 암주에서 F5 비교. 실기·출시 승인은 아직 없다.

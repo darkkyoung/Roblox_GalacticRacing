@@ -1,5 +1,7 @@
 # Technical Design — v0.2
 
+**3-A 출격 계약:** passage.project.json의 격리된 후보는 route revision + course + match, 단일 생성/LOD 작업자, 서버 Ready 로스터 장벽 및 일반 Sound 믹서를 사용한다. 경계·높이·지붕·경로 인지의 공통 데이터와 서비스 대역/실기 경계는 [구현 보고서](PASSAGE_REPORT.md)에 기록했다.
+
 **Phase 3:** Series가 서버/예측/차고의 코스 메타데이터 및 동급 선체를 공유한다. 경기 소유권·점수·보상과 렌더링은 분리한다. 메시/대체 형상 계수, 지면 LOD 및 연출 예산은 [검증 보고서](GRAND_TOUR.md)에 기록했다.
 
 **2R-A 카메라:** 예측된 바디의 실제 추진 상태 → 클라이언트 ChaseRig → CameraClearance → 로컬 Camera/SpeedFX. 권위 판정에는 피드백하지 않는다. [수치·설정·가림·검증](MERIDIAN_CAMERA.md).
