@@ -1,0 +1,35 @@
+[
+  {
+    "version": "rojo-rbx/rojo v7.7.1",
+    "urls": [
+      "https://github.com/rojo-rbx/rojo/releases/download/v7.7.1/rojo-7.7.1-linux-x86_64.zip",
+      "https://api.github.com/repos/rojo-rbx/rojo/releases/assets/604955316?download=1"
+    ],
+    "files": {
+      "rojo": "cb997ef82543670e51f2114898950bcabf9911efc3bf44f798524833e0e47f6e"
+    }
+  },
+  {
+    "version": "luau-lang/luau 0.743",
+    "urls": [
+      "https://github.com/luau-lang/luau/releases/download/0.743/luau-ubuntu.zip",
+      "https://api.github.com/repos/luau-lang/luau/releases/assets/648569975?download=1"
+    ],
+    "files": {
+      "luau": "416fec2184d0bd238be24721f0369ec1d38b09da21032d6845e5f6648f69f2f8",
+      "luau-compile": "3c78ab76d1670107aed420945e4ad0249dea023510ce400692df5e0f71867166",
+      "luau-analyze": "49804673edf1a1ac7feb8e03afea5beb54a154f031d5f33d4841ac5ba5cf284b"
+    }
+  },
+  {
+    "version": "JohnnyMorganz/StyLua v2.3.1",
+    "urls": [
+      "https://github.com/JohnnyMorganz/StyLua/releases/download/v2.3.1/stylua-linux-x86_64.zip",
+      "https://api.github.com/repos/JohnnyMorganz/StyLua/releases/assets/311297691?download=1"
+    ],
+    "files": {
+      "stylua": null
+    },
+    "archive": "f0cfea40b3d72223497fa1650061f866e0d19a93a871aae22d3849f1bc9c2722"
+  }
+]
