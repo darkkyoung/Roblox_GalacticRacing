@@ -1,6 +1,6 @@
 # Galactic Racing — Roblox
 
-> Phase 0.3 · 2026-12-10 · 기본 및 상세 방향 승인 / 추가 기획 진행 중
+> Phase 0.4 · 2026-12-10 · 기획 방향 확정 / Phase 1 작업 준비 완료 (구현 미착수)
 
 ## 프로젝트 비전
 
@@ -8,32 +8,35 @@
 
 ## 확정 사양
 
-- 누구나 쉽게 진입, 원작 기본 키 및 자유 키 변경, 고급 기술 재현, 원작 수준 몸싸움.
-- 다양한 기체 유형과 특수 가속, 5등급(일반·레어·에픽·레전드·유니크), 중간 성능 격차, 부품 교체 및 레벨 강화.
-- 개인 스피드/아이템 2~8인, 팀 스피드/아이템 양 팀 동수 최대 4:4, 타임어택. 동일 등급 랭크전, 스피드전 후순위 보정 없음. 아이템전 원작+독자 아이템.
-- 순환형 및 구간형 트랙, 평균 2~4분.
-- 연습 모드 AI 허용, 멀티플레이 AI 충원 금지.
-- 기체 수집: 게임 재화 구매 및 도전과제, 유저 간 거래 없음. 일반·프리미엄 재화, 기체·캐릭터 외형/연출/시즌 패스 과금.
-- 3D 로비 + UI, 스타일라이즈드 반실사, 독자 SF 세계관.
-- PC 우선 개발 후 모바일 지원. 초기 소규모 테스트 트랙 1개.
+- 누구나 쉽게 진입, 원작 기본 키 및 자유 키 변경, 고급 기술 재현, 원작 수준 몸싸움. 9·X·V1 비교를 통한 공통 주행 물리, 원작식 추적 카메라 및 옵션.
+- 다양한 기체 유형과 특수 가속, 5등급(일반·레어·에픽·레전드·유니크), 중간 성능 격차. 6종 성능 부품, 레벨 강화, 확률적 강화 실패 및 상위 등급 승급. 최대 레벨 테스트 후 결정.
+- 개인 스피드/아이템 2~8인, 팀 스피드/아이템 2:2·3:3·4:4, 타임어택. 동일 등급 랭크전, 레벨 평준화 및 부품 효과 인정. 스피드전 후순위 보정 없음. 아이템전 원작+독자 아이템.
+- 순환형 및 구간형 트랙, 평균 2~4분. 연습 모드 AI 허용, 멀티 AI 충원 금지.
+- 기체 획득: 게임 재화 구매 및 도전과제, 유저 간 거래 없음. 일반·프리미엄 재화, 외형/연출/시즌 패스 및 일부 성능 강화 재료 유료 제공 허용. 유료 확률형 강화 연결 시 정책 검증 필수; 구체적 과금 한도 미확정.
+- 3D 로비 + UI, 스타일라이즈드 반실사, 독자 SF 세계관. PC 우선 후 모바일.
+- GitHub + Rojo 부분 관리, AI 코드·테스트 환경 제작, 소유자 최종 맵·모델 제작.
 
-## 기획 문서
+## 문서
 
-- [Design Decisions](docs/DESIGN_DECISIONS.md): D-001~D-035 확정 사항 및 경계.
-- [Game Design Document v0.3](docs/GAME_DESIGN_DOCUMENT.md): 시스템 설계, 참고 자료, 미확정 질문.
+| 파일 | 역할 |
+| --- | --- |
+| [AGENTS.md](AGENTS.md) | 개발 작업 규칙 |
+| [Design Decisions](docs/DESIGN_DECISIONS.md) | D-001~D-047 확정 사항 |
+| [GDD v0.4](docs/GAME_DESIGN_DOCUMENT.md) | 전체 게임 기획 |
+| [Technical Design v0.2](docs/TECHNICAL_DESIGN.md) | 기술 설계 및 검증 |
+| [ROADMAP.md](ROADMAP.md) | 단계별 목표와 게이트 |
+| [DEVLOG.md](DEVLOG.md) | 개발 이력 |
+| [PROJECT_HANDOFF.md](PROJECT_HANDOFF.md) | 인수인계와 현재 상태 |
+| [work/PHASE_1.md](work/PHASE_1.md) | Phase 1 실제 작업 지시문 |
 
-- [Technical Design (초안)](docs/TECHNICAL_DESIGN.md): 물리 및 기술 검증 후보.
-- [Roadmap (초안)](ROADMAP.md): 단계별 개발 및 종료 기준.
+## Phase 1
 
-## 참고 작품 및 구현 원칙
+주행 엔진과 경기 코어를 동시에 구현한다. 단일 테스트 기체 및 소규모 테스트 트랙 1개, PC 입력/드리프트/부스터/충돌/카메라/HUD, 체크포인트/랩/구간형 계약/순위/완주/리셋. 실제 멀티, AI, 경제, 강화, 아이템, 정식 모델·맵, 모바일은 후속.
+실행 전 최신 원격 HEAD 및 문서를 확인하고 전용 브랜치와 draft PR에서 작업한다. 실제 Studio 검증 및 소유자 플레이 승인 전 완료로 표시하지 않는다.
 
-- [Star Wars: Galactic Racer](https://www.starwars.com/games-apps/star-wars-galactic-racer): SF 레이싱 콘텐츠와 시각적 영감.
-- 카트라이더 PC 원작 후기 세대: 조작·물리·경기 시스템. 단일 기준 엔진 및 속도 채널, 기체별 특수 가속 세부 기능 미확정.
-- 원본 코드나 보호 자산을 복제하지 않고 관찰 가능한 메커니즘을 독립 구현한다. 원작과의 물리적 동일성은 미검증.
-- [Roblox IP 정책](https://create.roblox.com/docs/production/publishing/ip-guidelines).
+## 참고 및 원칙
 
-## 개발 상태
+- [Star Wars: Galactic Racer](https://www.starwars.com/games-apps/star-wars-galactic-racer) 및 카트라이더 PC 원작 후기 세대. 보호 자산·소스 복제 금지. 원작 내부 수치 및 동일성 미검증.
+- [Roblox 부분 관리 Rojo](https://create.roblox.com/docs/projects/rojo/partially-managed), [IP 정책](https://create.roblox.com/docs/production/publishing/ip-guidelines), [유료 확률형 아이템 정책](https://create.roblox.com/docs/production/monetization/paid-random-items).
 
-현재 코드, Roblox Place, 주행 엔진 및 런타임 검증 없음. 다음 단계: Phase 0.4 기술 설계 승인, 기준 원작 데이터 확보, 강화/랭크전 공정성 및 Phase 1 범위 확정. 첫 프로토타입 범위와 기술 스택 및 로드맵은 승인 전 제안.
-
-본 저장소는 기획·설계·개발 문서 관리 기준 저장소다. 확정 사항과 제안은 구분하며 변경은 결정 기록에 반영한다.
+현재 코드, Rojo 설정, Studio Place, 빌드·실행 검증 없음. 소유자 실행 지시 후 개발 시작. 확정 요구사항과 세부 설계 제안을 구분하고 공개 배포는 별도 승인.
