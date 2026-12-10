@@ -10,3 +10,6 @@ expanse/art/brushed-roughness.png
 
 production/art/*/*.glb
 production/art/*/brushed-roughness.png
+
+passage/art/*/*.glb
+passage/art/*/brushed-roughness.png
