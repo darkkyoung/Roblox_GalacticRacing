@@ -1,6 +1,6 @@
 -- Copper Meridian. Sectors describe legal sporting progress; the entire basin has ground.
 local M = { extentX = 2880, extentZ = 2112 }
-local points = {
+local originalPoints = {
 	{ -900, -1290 },
 	{ 830, -1280 },
 	{ 1880, -840 },
@@ -17,7 +17,7 @@ local points = {
 		-560,
 	},
 }
-local names = {
+local originalNames = {
 	"발사 평원",
 	"유리바람 갈림길",
 	"집광탑",
@@ -41,32 +41,36 @@ function M.grade(x, z)
 	local b = 3 / 430 * math.sin((x - 2 * z) / 430)
 	return 15 / 570 * math.cos(x / 570) + a - b, 16 / 470 * math.cos(z / 470 + 0.4) + a + 2 * b
 end
-local function point(i)
-	return points[(i - 1) % #points + 1]
-end
-local function pos(i, u, cut)
-	local a, b, c, d = point(i - 1), point(i), point(i + 1), point(i + 2)
-	local function h(j)
-		return 0.5
-			* (
-				(2 * b[j])
-				+ (-a[j] + c[j]) * u
-				+ (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * u ^ 2
-				+ (-a[j] + 3 * b[j] - 3 * c[j] + d[j]) * u ^ 3
-			)
+function M.build(legacy, sprint, def, geo)
+	local points = if def and def.points then def.points else originalPoints
+	local names = if def and def.names then def.names else originalNames
+	local getHeight = (geo or M).surface
+	local forks = if def and def.forks then def.forks else { [2] = true, [6] = true }
+	local function point(i)
+		return points[(i - 1) % #points + 1]
 	end
-	local x, z = h(1), h(2)
-	if i == 2 or i == 6 then
-		local dx, dz = c[1] - b[1], c[2] - b[2]
-		local len = math.sqrt(dx * dx + dz * dz)
-		local bulge = if cut then 64 else -340
-		local k = bulge * math.sin(math.pi * u) ^ 2
-		x -= dz / len * k
-		z += dx / len * k
+	local function pos(i, u, cut)
+		local a, b, c, d = point(i - 1), point(i), point(i + 1), point(i + 2)
+		local function h(j)
+			return 0.5
+				* (
+					(2 * b[j])
+					+ (-a[j] + c[j]) * u
+					+ (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * u ^ 2
+					+ (-a[j] + 3 * b[j] - 3 * c[j] + d[j]) * u ^ 3
+				)
+		end
+		local x, z = h(1), h(2)
+		if forks[i] then
+			local dx, dz = c[1] - b[1], c[2] - b[2]
+			local len = math.sqrt(dx * dx + dz * dz)
+			local bulge = if cut then 64 else -340
+			local k = bulge * math.sin(math.pi * u) ^ 2
+			x -= dz / len * k
+			z += dx / len * k
+		end
+		return x, z
 	end
-	return x, z
-end
-function M.build(legacy, sprint)
 	local t =
 		{ sectors = {}, sections = {}, gates = {}, mapPaths = {}, rocks = {}, sprint = sprint, width = 113, length = 0 }
 	local legacyTrack = legacy.build(20)
@@ -86,7 +90,7 @@ function M.build(legacy, sprint)
 			local v = {
 				x = x,
 				z = z,
-				y = height(x, z),
+				y = getHeight(x, z),
 				dx = (x2 - x1) / l,
 				dz = (z2 - z1) / l,
 				s = p.len,
@@ -101,7 +105,7 @@ function M.build(legacy, sprint)
 	end
 	for i = 1, #points do
 		local p = path(i, false)
-		local q = if i == 2 or i == 6 then path(i, true) else nil
+		local q = if forks[i] then path(i, true) else nil
 		local e = { main = p, cut = q, name = names[i], start = t.length }
 		t.sectors[i] = e
 		for j = 1, #p.rows - 1 do
@@ -129,7 +133,7 @@ function M.build(legacy, sprint)
 		return {
 			x = x,
 			z = z,
-			y = height(x, z),
+			y = getHeight(x, z),
 			dx = a.dx + (b.dx - a.dx) * u,
 			dz = a.dz + (b.dz - a.dz) * u,
 			w = p.width,
@@ -174,7 +178,7 @@ function M.build(legacy, sprint)
 		if math.abs(x) > M.extentX or math.abs(z) > M.extentZ then
 			return nil
 		end
-		return height(x, z)
+		return getHeight(x, z)
 	end
 	-- Convex polygon perimeter, with its own visual vertices; no blanket roadside rails.
 	local function rock(x, z, r, h, id)

@@ -17,7 +17,7 @@ A.colors = {
 	ink = { 32, 45, 60 },
 }
 local function mesh()
-	local m = { v = {}, faces = {} }
+	local m = { v = {}, faces = {}, strokes = {} }
 	function m.vtx(x, y, z)
 		table.insert(m.v, { x, y, z })
 		return #m.v
@@ -31,7 +31,8 @@ local function mesh()
 	end
 	return m
 end
-local function beam(m, a, b, width, depth, k)
+local function beam(m, a: { number }, b: { number }, width: number, depth: number, k: string)
+	table.insert(m.strokes, { first = #m.faces + 1, a = a, b = b, width = width, depth = depth, material = k })
 	local x, y, z = b[1] - a[1], b[2] - a[2], b[3] - a[3]
 	local l = math.sqrt(x * x + y * y + z * z)
 	x /= l
@@ -190,7 +191,7 @@ function A.beacons(t, surface)
 	end
 	return m
 end
-function A.landmarks(t, surface)
+function A.landmarks(t, surface: (number, number) -> number, gatesOnly: boolean?)
 	local m = mesh()
 	local function B(a, b, w, d, k)
 		beam(m, a, b, w, d, k)
@@ -199,7 +200,7 @@ function A.landmarks(t, surface)
 	for i, e in ipairs(t.sectors) do
 		local p = e.main.rows[1]
 		for _, s in ipairs({ -1, 1 }) do
-			local function v(off, h, d)
+			local function v(off: number, h: number, d: number): { number }
 				local x, z = p.x - p.dz * off * s + p.dx * d, p.z + p.dx * off * s + p.dz * d
 				return { x, surface(p.x, p.z) + h, z }
 			end
@@ -211,6 +212,9 @@ function A.landmarks(t, surface)
 				B(v(85, 47, 0), v(24, 48, 0), 2, 3, "lamp")
 			end
 		end
+	end
+	if gatesOnly then
+		return m
 	end
 	-- Three monumental solar collectors inside the basin, clearly different from the distant mesas.
 	for i, loc in ipairs({ { 500, -350 }, { 740, -120 }, { 945, 110 } }) do
@@ -275,6 +279,34 @@ function A.ship(id)
 			pod(s * 0.96, -0.15, { { 1.1, 0.26, 0.32 }, { 4.3, 0.41, 0.52 } }, "metal")
 			pod(s * 0.96, -0.15, { { 4.31, 0.34, 0.4 }, { 4.52, 0.25, 0.3 } }, "lamp")
 		end
+	elseif id == "Manta" or id == "Vector" or id == "Anvil" then
+		local wide = id == "Manta"
+		local split = id == "Vector"
+		local w = if wide then 2.72 elseif split then 0.98 else 1.90
+		local mat = if wide then "blue" elseif split then "oxide" else "metal"
+		pod(
+			0,
+			0,
+			{ { -4.4, 0.26, 0.22 }, { -1.9, if split then 0.51 else 1.25, 0.54 }, { 1.6, 1, 0.58 }, { 3, 0.68, 0.32 } },
+			mat
+		)
+		for _, side in ipairs({ -1, 1 }) do
+			local a = m.vtx(side * 0.38, 0.2, -3.7)
+			local b = m.vtx(side * (w + 0.29), 0.21, if wide then -2.6 elseif split then -5.5 else -2.1)
+			local c = m.vtx(side * (w + 0.34), 0.48, if wide then 0.8 else 2.6)
+			local d = m.vtx(side * 0.56, 0.36, 2)
+			m.quad(a, b, c, d, "ceramic")
+			m.quad(d, c, b, a, mat)
+			beam(m, { side * 0.56, 0.36, 2 }, { side * w, 0.45, if wide then -2.5 else 1.1 }, 0.18, 0.15, "gold")
+			local tip = if split then -5.8 else -1.95
+			local waist = if split then 0.27 else 0.54
+			local engineRings = { { tip, 0.1, 0.15 }, { -0.7, waist, 0.45 }, { 3.2, 0.42, 0.42 } }
+			pod(side * w, -0.06, engineRings, mat)
+			pod(side * w, -0.06, { { 3.2, 0.40, 0.37 }, { 3.4, 0.32, 0.3 } }, "lamp")
+			if not split and not wide then
+				beam(m, { side * 1.35, 0.2, 1 }, { side * 1.65, 1.05, 2.7 }, 0.35, 0.51, "ceramic")
+			end
+		end
 	else
 		pod(0, 0, { { -4.8, 0.17, 0.25 }, { 0.7, 1.18, 0.48 }, { 3, 0.65, 0.38 } }, "blue")
 		for _, s in ipairs({ -1, 1 }) do
@@ -295,8 +327,222 @@ function A.ship(id)
 		"glass"
 	)
 	for _, s in ipairs({ -1, 1 }) do
+		for j = 1, 3 do
+			beam(m, { s * 0.32, 0.53, 1 + j * 0.29 }, { s * 0.64, 0.36, 1.11 + j * 0.29 }, 0.11, 0.085, "gold")
+		end
+		beam(m, { s * 0.45, 0.70, -1.6 }, { s * 0.54, 0.79, -0.2 }, 0.06, 0.07, "lamp")
 		beam(m, { s * 0.62, 0.4, -2.8 }, { s * 0.77, 0.59, -0.7 }, 0.12, 0.1, "gold")
 	end
 	return m
+end
+-- Rotated profiles create arcologies and crystalline ridges; race-side footprints match the authoritative octagons.
+local function profile(m, x, y, z, r, h, levels, n, seed)
+	local prev
+	for _, k in ipairs(levels) do
+		local row = {}
+		for j = 1, n do
+			local theta = (j - 1) * 2 * math.pi / n + 0.17
+			row[j] =
+				m.vtx(x + r * (k[4] or 0) + r * k[1] * math.cos(theta), y + h * k[2], z + r * k[1] * math.sin(theta))
+		end
+		if prev then
+			for j = 1, n do
+				local a = j % n + 1
+				m.quad(prev[j], row[j], row[a], prev[a], k[3])
+			end
+		end
+		prev = row
+	end
+	for j = 2, n - 1 do
+		m.tri(prev[1], prev[j + 1], prev[j], seed)
+	end
+end
+local metro = {
+	{ 1, 0 },
+	{ 1, 0.10, "metal" },
+	{ 0.79, 0.13, "ceramic" },
+	{ 0.79, 0.53, "glass" },
+	{ 0.79, 0.55, "lamp" },
+	{ 0.79, 0.70, "blue" },
+	{ 0.63, 0.74, "ceramic" },
+	{ 0.63, 0.94, "glass" },
+	{ 0.31, 1, "gold" },
+}
+local ice = {
+	{ 1, 0 },
+	{ 0.96, 0.16, "shale" },
+	{ 0.83, 0.36, "blue", 0.02 },
+	{ 0.65, 0.74, "glass", 0.09 },
+	{ 0.21, 0.94, "chalk", 0.17 },
+	{ 0.04, 1, "ceramic", 0.19 },
+}
+function A.forVenue(theme)
+	local art = table.clone(A)
+	art.colors = table.clone(A.colors)
+	if theme ~= "Copper" then
+		local palette = if theme == "Metro"
+			then {
+				salt = { 63, 80, 100 },
+				chalk = { 99, 106, 135 },
+				copper = { 48, 65, 87 },
+				clay = { 64, 73, 102 },
+				shale = { 35, 47, 68 },
+				glass = { 37, 90, 120 },
+				blue = { 55, 73, 115 },
+				lamp = { 87, 234, 251 },
+				gold = { 255, 160, 114 },
+			}
+			else {
+				salt = { 201, 226, 235 },
+				chalk = { 242, 249, 244 },
+				copper = { 145, 184, 202 },
+				clay = { 176, 206, 222 },
+				shale = { 104, 142, 171 },
+				blue = { 103, 167, 193 },
+				glass = { 101, 191, 208 },
+				oxide = { 87, 121, 145 },
+				lamp = { 35, 112, 169 },
+				gold = { 239, 142, 46 },
+			}
+		for key, v in pairs(palette) do
+			art.colors[key] = v
+		end
+		function art.outcrop(t, surface, lite)
+			local m = mesh()
+			local city = theme == "Metro"
+			local levels = if lite
+				then (if city
+					then { { 1, 0 }, { 0.89, 0.82, "glass" }, { 0.60, 1, "metal" } }
+					else { { 1, 0 }, { 0.6, 0.64, "blue" }, { 0.04, 1, "chalk", 0.19 } })
+				elseif city then metro
+				else ice
+			for index, v in ipairs(t.rocks) do
+				profile(m, v.x, surface(v.x, v.z) - 3, v.z, v.r, v.h, levels, 8, if city then "metal" else "chalk")
+				if city and not lite and index % 2 == 0 then
+					local y = surface(v.x, v.z) - 3
+					for j = 0, 7 do
+						local a = j * math.pi / 4 + 0.17
+						local x, z = v.x + v.r * 0.797 * math.cos(a), v.z + v.r * 0.797 * math.sin(a)
+						beam(
+							m,
+							{ x, y + v.h * 0.16, z },
+							{ x, y + v.h * 0.49, z },
+							1.8,
+							2.4,
+							if j % 3 == 0 then "gold" else "lamp"
+						)
+					end
+				end
+			end
+			for i = 1, (if lite then 17 else 47) do
+				local a = 2 * math.pi * i / (if lite then 17 else 47)
+				local x, z = math.cos(a) * (3050 + 29 * (i % 4)), math.sin(a) * (2250 + 43 * (i % 5))
+				profile(
+					m,
+					x,
+					surface(x, z) - 18,
+					z,
+					if city then 76 + (i * 23) % 131 else 224 + (i * 71) % 193,
+					190 + (i * 97) % 440,
+					levels,
+					if city then 6 else 5,
+					if city then "glass" else "chalk"
+				)
+			end
+			return m
+		end
+	end
+	function art.signature(t, surface, existing)
+		local m = existing or mesh()
+		if theme == "Metro" then
+			-- Orbital exchange: one split crown punctuates the skyline; secondary towers repeat the window rhythm.
+			local y = surface(230, 130)
+			for _, side in ipairs({ -1, 1 }) do
+				beam(m, { 230 + side * 81, y - 6, 130 }, { 230 + side * 49, y + 298, 130 }, 37, 50, "glass")
+				beam(m, { 230 + side * 49, y + 298, 130 }, { 230 + side * 72, y + 378, 130 }, 16, 20, "ceramic")
+				beam(m, { 230 + side * 68, y + 20, 101 }, { 230 + side * 42, y + 294, 101 }, 5, 3, "lamp")
+			end
+			for j = 0, 11 do
+				local a = j * math.pi / 6
+				local b = (j + 1) * math.pi / 6
+				beam(
+					m,
+					{ 230 + 91 * math.cos(a), y + 273 + 91 * math.sin(a), 129 },
+					{ 230 + 91 * math.cos(b), y + 273 + 91 * math.sin(b), 129 },
+					9,
+					12,
+					"gold"
+				)
+			end
+			-- Twin elevated monorails and alternating bridge piers; clear of all signed race paths.
+			for i = -3, 3 do
+				local x = i * 175
+				local pierY = surface(x, 0)
+				beam(m, { x, pierY - 4, -30 }, { x, 155, -18 }, 14, 17, "metal")
+				for _, z in ipairs({ -44, 5 }) do
+					beam(m, { x - 89, 155, z }, { x + 89, 155, z }, 15, 10, "ceramic")
+					beam(m, { x - 89, 158, z - 7 }, { x + 89, 158, z - 7 }, 2, 2, "lamp")
+				end
+			end
+		elseif theme == "Fjord" then
+			-- Radio horizon: overlapping wind-carved ranges, with a leaning ice needle and a saddle.
+			for i = -4, 4 do
+				local x, z = i * 330, -1900 - math.cos(i * 0.72) * 120
+				profile(m, x, surface(x, z) - 14, z, 155 + (i % 3) * 52, 185 + math.cos(i * 1.5) * 95, ice, 7, "chalk")
+			end
+			for i = 1, 3 do
+				local x, z = -800 + i * 355, 250 + i * 40
+				local y = surface(x, z)
+				for _, d in ipairs({ -1, 1 }) do
+					beam(m, { x + d * 85, y - 4, z }, { x + d * 57, y + 91, z + 7 }, 30, 38, "glass")
+					beam(m, { x + d * 57, y + 91, z + 7 }, { x, y + 135, z + 17 }, 22, 26, "chalk")
+				end
+			end
+		else
+			for i = 1, 6 do
+				local x, z = -940 + 93 * i, -560 + (i % 2) * 76
+				local y = surface(x, z)
+				beam(m, { x, y - 1, z }, { x, y + 68, z }, 5, 6, "metal")
+				for j = 1, 3 do
+					local a = 2 * math.pi * j / 3 + i * 0.27
+					beam(
+						m,
+						{ x, y + 68, z },
+						{ x + 26 * math.cos(a), y + 68 + 26 * math.sin(a), z + 3 },
+						4,
+						2,
+						"ceramic"
+					)
+				end
+			end
+		end
+		return m
+	end
+	function art.landmarks(t, surface)
+		return art.signature(t, surface, A.landmarks(t, surface, theme ~= "Copper"))
+	end
+	function art.parallax(t, surface)
+		local m = mesh()
+		for _, path in ipairs(t.mapPaths) do
+			for j = 3, #path.rows - 1, 5 do
+				local v = path.rows[j]
+				local d = if j % 2 == 0 then -1 else 1
+				local x, z = v.x - v.dz * path.width * 0.72 * d, v.z + v.dx * path.width * 0.72 * d
+				for k = 0, 1 do
+					local xx, zz = x + k * v.dx * 7, z + k * v.dz * 7
+					beam(
+						m,
+						{ xx, surface(xx, zz) + 0.55, zz },
+						{ xx + v.dx * 3 - v.dz * 2 * d, surface(xx, zz) + 0.60, zz + v.dz * 3 + v.dx * 2 * d },
+						1.4,
+						0.25,
+						if path.cut then "gold" else "ceramic"
+					)
+				end
+			end
+		end
+		return m
+	end
+	return art
 end
 return A

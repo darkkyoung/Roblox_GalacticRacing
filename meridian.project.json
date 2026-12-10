@@ -49,6 +49,9 @@
         },
         "Predict": {
           "$path": "candidate/shared/Predict.luau"
+        },
+        "Series": {
+          "$path": "expanse/shared/Series.luau"
         }
       }
     },
@@ -96,6 +99,9 @@
           },
           "SpeedFX": {
             "$path": "expanse/client/SpeedFX.luau"
+          },
+          "Flux": {
+            "$path": "expanse/client/Flux.luau"
           }
         }
       }

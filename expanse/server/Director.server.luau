@@ -17,14 +17,16 @@ local base, drive, race, keys, session =
 local course, league, fleet = require(lib.Course), require(lib.League), require(lib.Fleet)
 local rules = require(lib.FlightRules)
 keys = rules.keys(keys)
-fleet = rules.fleet(fleet)
+local Series = require(lib.Series)
+fleet = Series.fleet(rules.fleet(fleet))
 local sectors = require(lib.Sectors)
 session = require(lib.OpenSession)(sectors)
-drive = require(lib.Arcade)(drive, require(lib.Contact), course)
-local circuits = {
-	Loop = sectors.prepare(course.build(require(common.Track), false)),
-	Run = sectors.prepare(course.build(require(common.Track), true)),
-}
+local circuits, drivers = {}, {}
+for _, key in ipairs(Series.keys) do
+	local t = Series.track(course, require(common.Track), sectors, key)
+	circuits[key] = t
+	drivers[key] = require(lib.Arcade)(drive, require(lib.Contact), t.geo)
+end
 local net = Instance.new("Folder")
 net.Name = "FoundryNet"
 local function remote(name)
@@ -135,7 +137,7 @@ local function init(p)
 		p:Kick("테스트 프로필을 열 수 없습니다. 잠시 후 다시 시도하세요.")
 		return
 	end
-	profiles[p.UserId] = profile
+	profiles[p.UserId] = Series.issue(profile)
 	clients[p] = {
 		stage = "Lobby",
 		craft = profile.active,
@@ -178,7 +180,7 @@ local function start(ps, mode, trackKey)
 		local cfg = fleet.tune(base, profile, craft, mode == "Rank")
 		cfg.laps = if trackKey == "Run" then 1 else 2
 		cfg.timeout = 275
-		local sim = session(drive, race, keys, cfg, t)
+		local sim = session(drivers[trackKey], race, keys, cfg, t)
 		sim.survey = mode == "Survey"
 		if t.sprint then
 			sim.race.mode = "Segment"
@@ -275,7 +277,7 @@ cmd.OnServerEvent:Connect(function(p, op, v)
 		else
 			c.notice = "두 번 완주하여 턴 해금"
 		end
-	elseif op == "Course" and (v == "Loop" or v == "Run") then
+	elseif op == "Course" and type(v) == "string" and circuits[v] then
 		c.course = v
 	elseif
 		op == "Mode" and table.find({ "Trial", "Practice", "Speed", "Item", "Team", "TeamItem", "Rank", "Survey" }, v)
@@ -390,7 +392,7 @@ local function tick(m)
 		local e = m.entries[row.id]
 		local s = e.sim.snapshot(0)
 		local car = e.sim.car
-		local gx, gz = course.grade(s.x, s.z)
+		local gx, gz = m.t.geo.grade(s.x, s.z)
 		s.pitch = math.atan(gx * math.cos(s.yaw) + gz * math.sin(s.yaw))
 		s.roll = car.bank
 		s.vx = car.vx
@@ -404,6 +406,7 @@ local function tick(m)
 		s.skin = e.skin
 		s.trail = e.trail
 		s.item = e.item
+		s.thrustActive = car.thrustActive
 		s.shield = (e.shield or 0) > m.age
 		if not e.left then
 			table.insert(poses, s)

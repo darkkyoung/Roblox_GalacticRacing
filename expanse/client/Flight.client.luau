@@ -14,17 +14,24 @@ local C, K, D = require(common.Tune), require(common.Controls), require(common.D
 local A, T, F, P, N =
 	require(lib.Art), require(lib.Course), require(lib.Fleet), require(lib.Presentation), require(lib.Predict)
 local rules = require(lib.FlightRules)
-F = rules.fleet(F)
+local series = require(lib.Series)
+F = series.fleet(rules.fleet(F))
 K = rules.keys(K)
-D = require(lib.Arcade)(D, require(lib.Contact), T)
+local baseD = D
+local makeDrive = require(lib.Arcade)
+local contact = require(lib.Contact)
+D = makeDrive(baseD, contact, T)
 local G = require(lib.Sectors)
 local engine = require(script.Parent.Resonator)(run)
+local engineOn = true
 local fx = 1
 local updateTiles = function(_x, _z) end
 local worldReady = false
 local view = require(script.Parent.MeshView)
-local route =
-	{ Loop = G.prepare(T.build(require(common.Track), false)), Run = G.prepare(T.build(require(common.Track), true)) }
+local route = {}
+for _, key in ipairs(series.keys) do
+	route[key] = series.track(T, require(common.Track), G, key)
+end
 local V = Vector3.new
 local function color(r, g, b)
 	return Color3.fromRGB(r, g, b)
@@ -43,11 +50,8 @@ local cfg = C
 local t = route.Loop
 local Rig = require(script.Parent.ChaseRig)
 local rig = Rig.new()
-local clip, insertVisual = require(script.Parent.CameraClearance).new(
-	T.surface,
-	t.rocks,
-	{ A.landmarks(t, T.surface), A.beacons(t, T.surface) }
-)
+local clip
+local flux = require(script.Parent.Flux).new()
 local intensity, blurOn, linesOn = 3, true, true
 local trailCache = {}
 local epoch, playing
@@ -60,6 +64,7 @@ local optics = require(script.Parent.SpeedFX).new(screen)
 local function resetOptics()
 	Rig.reset(rig)
 	optics.reset()
+	flux.reset()
 	for _, list in pairs(trailCache) do
 		for _, tr in ipairs(list) do
 			tr.Enabled = false
@@ -70,17 +75,18 @@ end
 script.Destroying:Connect(function()
 	run:UnbindFromRenderStep("FoundryFlight")
 	optics.destroy()
+	flux.destroy()
 end)
 local function ui(class, parent, x, y, w, h, txt)
 	local v = Instance.new(class)
 	v.Position = UDim2.fromScale(x, y)
 	v.Size = UDim2.fromScale(w, h)
 	v.BorderSizePixel = 0
-	v.BackgroundColor3 = color(20, 33, 40)
+	v.BackgroundColor3 = color(17, 29, 46)
 	v.BackgroundTransparency = 0.08
 	if class == "TextButton" or class == "TextLabel" then
 		v.Text = txt or ""
-		v.TextColor3 = color(221, 241, 227)
+		v.TextColor3 = color(226, 239, 246)
 		v.Font = Enum.Font.GothamMedium
 		v.TextScaled = true
 		v.TextWrapped = true
@@ -94,16 +100,20 @@ local function ui(class, parent, x, y, w, h, txt)
 end
 local function btn(parent, x, y, w, h, txt, fn)
 	local b = ui("TextButton", parent, x, y, w, h, txt)
+	local rounding = Instance.new("UICorner")
+	rounding.CornerRadius = UDim.new(0, 6)
+	rounding.Parent = b
+	b.BackgroundColor3 = color(38, 58, 75)
 	b.Activated:Connect(fn)
 	return b
 end
-local lobby = ui("Frame", screen, 0.06, 0.12, 0.48, 0.76)
+local lobby = ui("Frame", screen, 0.035, 0.12, 0.37, 0.76)
 local function title(parent, x, y, w, h, s)
 	local z = ui("TextLabel", parent, x, y, w, h, s)
 	z.BackgroundTransparency = 1
 	return z
 end
-title(lobby, 0.05, 0.035, 0.90, 0.07, "F I L A M E N T      /      C O P P E R   M E R I D I A N")
+title(lobby, 0.05, 0.035, 0.90, 0.07, "F I L A M E N T    /    G R A N D   T O U R")
 local head = title(lobby, 0.05, 0.107, 0.9, 0.12, "적동 자오선   /   비행 차고")
 local opts = {
 	Trial = "타임어택",
@@ -119,7 +129,7 @@ local function cycle(list, key)
 	return list[(table.find(list, key) or 0) % #list + 1]
 end
 local function send(op, arg)
-	if op == "Join" and not worldReady then
+	if (op == "Join" or op == "Start") and not worldReady then
 		head.Text = "지형을 준비하고 있습니다…"
 		return
 	end
@@ -132,17 +142,23 @@ local mode = btn(lobby, 0.05, 0.27, 0.9, 0.09, "모드", function()
 end)
 local course = btn(lobby, 0.05, 0.38, 0.9, 0.09, "코스", function()
 	if last then
-		send("Course", cycle({ "Loop", "Run" }, last.course))
+		send("Course", cycle(series.keys, last.course))
 	end
 end)
 local craft = btn(lobby, 0.05, 0.49, 0.9, 0.09, "기체", function()
 	if last then
-		local list = if last.profile.owned.Tern then F.ids else { "Sable", "Iris" }
+		local list = {}
+		for _, id in ipairs(F.ids) do
+			if last.profile.owned[id] then
+				table.insert(list, id)
+			end
+		end
 		send("Craft", cycle(list, last.craft))
 	end
 end)
 local garage = ui("Frame", screen, 0.56, 0.12, 0.40, 0.76)
 garage.Visible = false
+local seenCraft = title(lobby, 0.05, 0.217, 0.9, 0.045, "")
 local details = title(garage, 0.06, 0.03, 0.88, 0.27, "")
 local part = 1
 local selectPart
@@ -174,7 +190,7 @@ end)
 local launch = btn(lobby, 0.05, 0.72, 0.9, 0.12, "출 격", function()
 	send(if stage == "Queue" then "Start" else "Join")
 end)
-launch.BackgroundColor3 = color(138, 69, 41)
+launch.BackgroundColor3 = color(23, 107, 116)
 local hint = title(lobby, 0.05, 0.86, 0.9, 0.10, "")
 local cancel = btn(lobby, 0.55, 0.14, 0.4, 0.09, "대기 취소", function()
 	send("Leave")
@@ -183,7 +199,7 @@ cancel.Visible = false
 local hud = ui("Frame", screen, 0, 0, 1, 1)
 hud.BackgroundTransparency = 1
 hud.Visible = false
-local timer = ui("TextLabel", hud, 0.25, 0.01, 0.5, 0.065, "")
+local timer = ui("TextLabel", hud, 0.25, 0.01, 0.5, 0.056, "")
 local tach = ui("TextLabel", hud, 0.02, 0.76, 0.29, 0.12, "")
 local notice = ui("TextLabel", hud, 0.32, 0.29, 0.36, 0.13, "")
 local map = ui("Frame", hud, 0.825, 0.03, 0.155, 0.23)
@@ -192,18 +208,27 @@ local tip = ui("TextLabel", hud, 0.80, 0.265, 0.19, 0.055, "")
 local function mapxy(x, z)
 	return (x + T.extentX) / (2 * T.extentX), (z + T.extentZ) / (2 * T.extentZ)
 end
-for _, lane in ipairs(t.mapPaths) do
-	for j = 1, #lane.rows - 1, 2 do
-		local p = lane.rows[j]
-		local x, y = mapxy(p.x, p.z)
-		local dot = ui("Frame", map, x, y, 0.018, 0.020)
-		dot.BackgroundColor3 = if lane.cut then color(255, 180, 63) else color(111, 206, 198)
+local laneDots = {}
+local function redrawMap()
+	for _, d in ipairs(laneDots) do
+		d:Destroy()
+	end
+	table.clear(laneDots)
+	for _, lane in ipairs(t.mapPaths) do
+		for j = 1, #lane.rows - 1, 2 do
+			local p = lane.rows[j]
+			local x, y = mapxy(p.x, p.z)
+			local dot = ui("Frame", map, x, y, 0.018, 0.020)
+			table.insert(laneDots, dot)
+			dot.BackgroundColor3 = if lane.cut then color(255, 180, 63) else color(111, 206, 198)
+		end
 	end
 end
 local targetDot = ui("Frame", map, 0, 0, 0.039, 0.045)
 targetDot.BackgroundColor3 = color(255, 251, 216)
 local result = ui("Frame", hud, 0.28, 0.26, 0.44, 0.40)
-local resultText = title(result, 0.06, 0.08, 0.88, 0.46, "")
+local badge = title(result, 0.06, 0.035, 0.88, 0.13, "")
+local resultText = title(result, 0.06, 0.19, 0.88, 0.37, "")
 local retry = false
 btn(result, 0.05, 0.62, 0.43, 0.23, "다시 경기", function()
 	retry = true
@@ -329,11 +354,16 @@ lineButton = btn(settings, 0.52, 0.73, 0.43, 0.071, "주변 속도선 / 켬", fu
 	linesOn = not linesOn
 	lineButton.Text = if linesOn then "주변 속도선 / 켬" else "주변 속도선 / 끔"
 end)
-btn(settings, 0.05, 0.83, 0.42, 0.12, "차고로 이탈", function()
+local soundSwitch
+soundSwitch = btn(settings, 0.05, 0.817, 0.9, 0.052, "엔진음  /  켬", function()
+	engineOn = not engineOn
+	soundSwitch.Text = if engineOn then "엔진음  /  켬" else "엔진음  /  끔"
+end)
+btn(settings, 0.05, 0.885, 0.42, 0.08, "차고로 이탈", function()
 	settings.Visible = false
 	send("Leave")
 end)
-btn(settings, 0.53, 0.83, 0.42, 0.12, "닫기", toggle)
+btn(settings, 0.53, 0.885, 0.42, 0.08, "닫기", toggle)
 uis.InputBegan:Connect(function(io, gp)
 	if binding and io.UserInputType == Enum.UserInputType.Keyboard then
 		if io.KeyCode ~= Enum.KeyCode.X and K.bind(config, binding, io.KeyCode.Name) then
@@ -389,7 +419,14 @@ local function template(id)
 	end
 	return templates[id]
 end
-local nozzles = { Sable = { 1.95, 3.62 }, Iris = { 0.96, 4.52 }, Tern = { 2.7, 3.16 } }
+local nozzles = {
+	Manta = { 2.72, 3.4 },
+	Vector = { 0.98, 3.4 },
+	Anvil = { 1.90, 3.4 },
+	Sable = { 1.95, 3.62 },
+	Iris = { 0.96, 4.52 },
+	Tern = { 2.7, 3.16 },
+}
 local function body(id, craftId, skin, trail)
 	if not bodies[id] then
 		local m = template(craftId):Clone()
@@ -407,6 +444,7 @@ local function body(id, craftId, skin, trail)
 		end
 		if id ~= "display" and id ~= "ghost" then
 			trailCache[m] = {}
+			flux.mount(m, nozzles[craftId])
 			for _, side in ipairs({ -1, 1 }) do
 				local tr = Instance.new("Trail")
 				for j = 0, 1 do
@@ -439,6 +477,7 @@ local function body(id, craftId, skin, trail)
 end
 local function clean()
 	resetOptics()
+	flux.releaseAll()
 	table.clear(trailCache)
 	epoch = nil
 	playing = nil
@@ -467,8 +506,66 @@ local function step(s, b)
 		return 0
 	end)
 end
+local desired, loaded, loading, retire
+local function requestWorld(key)
+	local nextTrack = assert(route[key])
+	local theme = nextTrack.venue.theme
+	if t ~= nextTrack or not desired then
+		t = nextTrack
+		T = t.geo
+		D = makeDrive(baseD, contact, T)
+		redrawMap()
+	end
+	desired = theme
+	worldReady = loaded == theme and not loading
+	if worldReady or loading then
+		return
+	end
+	loading = true
+	task.spawn(function()
+		while loaded ~= desired do
+			local track = t
+			local geo = track.geo
+			local aim = track.venue.theme
+			local art = A.forVenue(aim)
+			local limit, insert = require(script.Parent.CameraClearance).new(
+				geo.surface,
+				track.rocks,
+				{ art.landmarks(track, geo.surface), art.beacons(track, geo.surface) }
+			)
+			local staging = Instance.new("Folder")
+			staging.Name = "TourScene"
+			local tickTiles, dispose = view.world(track, art, geo, staging, insert)
+			if desired == aim then
+				if retire then
+					retire()
+				end
+				staging.Parent = workspace
+				clip = limit
+				updateTiles = tickTiles
+				loaded = aim
+				local light = game:GetService("Lighting")
+				light.FogColor = if aim == "Metro"
+					then color(73, 108, 152)
+					elseif aim == "Fjord" then color(190, 219, 232)
+					else color(181, 143, 117)
+				light.ClockTime = if aim == "Metro" then 18.2 elseif aim == "Fjord" then 10.4 else 15.5
+				retire = function()
+					dispose()
+					staging:Destroy()
+				end
+			else
+				dispose()
+				staging:Destroy()
+			end
+		end
+		loading = false
+		worldReady = true
+	end)
+end
 news.OnClientEvent:Connect(function(s)
 	last = s
+	requestWorld(s.course)
 	stage = s.stage
 	lobby.Visible = stage ~= "Race"
 	hud.Visible = not lobby.Visible
@@ -478,11 +575,13 @@ news.OnClientEvent:Connect(function(s)
 		clean()
 	end
 	mode.Text = "방식    /    " .. opts[s.mode]
-	course.Text = "항로    /    " .. (if s.course == "Loop" then "대횡단 · 2랩" else "염원 관문 · 편도")
+	course.Text = "항로    /    " .. series.venues[s.course].title .. "  ·  " .. series.venues[s.course].code
+	local spec = F.tune(C, s.profile, s.craft, s.mode == "Rank")
+	seenCraft.Text = string.format("%s   /   %s    ·    %.0f stud/s", s.craft, series.hulls[s.craft][3], spec.top)
 	craft.Text = "기체    /    " .. F.craft[s.craft].title
 	head.Text = if stage == "Queue"
 		then "출격 대기   " .. s.room .. " / 8"
-		else "적동 자오선   /   비행 차고"
+		else series.venues[s.course].sector .. "   /   비행 차고"
 	cancel.Visible = stage == "Queue"
 	launch.Text = if stage == "Queue" then (if s.host then "방장 출발" else "방장 대기") else "출 격"
 	hint.Text = s.notice
@@ -526,7 +625,7 @@ frames.OnClientEvent:Connect(function(packet)
 	if group ~= packet.match then
 		clean()
 		group = packet.match
-		t = route[packet.course]
+		requestWorld(packet.course)
 	end
 	cfg = packet.cfg
 	local seen = {}
@@ -543,6 +642,7 @@ frames.OnClientEvent:Connect(function(packet)
 		if not seen[id] then
 			buffers[id] = nil
 			if bodies[id] then
+				flux.release(bodies[id])
 				trailCache[bodies[id]] = nil
 				bodies[id]:Destroy()
 				bodies[id] = nil
@@ -589,12 +689,13 @@ frames.OnClientEvent:Connect(function(packet)
 	notice.Visible = me.phase == "Countdown" or me.phase == "Racing" and me.clock < 0.7
 	notice.Text = if me.phase == "Countdown" then tostring(math.ceil(me.count)) else "GO"
 	result.Visible = me.phase == "Finished" or me.phase == "DNF"
+	badge.Text = series.venues[packet.course].code .. "    /    " .. series.venues[packet.course].title
 	resultText.Text = string.format(
-		"%s    %d위\n%.2f s   ·   %d CR%s",
-		me.phase,
+		"%s    %d위\n%.2f s   ·   획득 %+d CR%s",
+		if me.phase == "Finished" then "완주" else "미완주",
 		me.rank,
 		me.clock,
-		packet.credits,
+		packet.credits - last.profile.credits,
 		if me.team then string.format("   팀 %d:%d", packet.scores[1], packet.scores[2]) else ""
 	)
 	use.Visible = packet.mode == "Item" or packet.mode == "TeamItem"
@@ -624,7 +725,7 @@ frames.OnClientEvent:Connect(function(packet)
 	tip.Text = if packet.mode == "Survey" and not hazard
 		then "자유 탐사 · K 차고"
 		elseif me.away > 0 then "경로 이탈 · R 복귀"
-		elseif hazard then "▲ 전방 암주"
+		elseif hazard then "▲ 전방 장애물"
 		elseif e.cut and me.branch == 0 then "분기  청록 / 황금"
 		else e.name
 end)
@@ -644,15 +745,11 @@ local lastVy = 0
 for _, id in ipairs(F.ids) do
 	template(id)
 end
-task.spawn(function()
-	updateTiles = view.world(route.Loop, A, T, workspace, insertVisual)
-	worldReady = true
-	send("Hello")
-end)
+send("Hello")
 task.spawn(function()
 	while not last do
 		task.wait(2)
-		if worldReady and not last then
+		if not last then
 			send("Hello")
 		end
 	end
@@ -667,7 +764,7 @@ run:BindToRenderStep("FoundryFlight", Enum.RenderPriority.Camera.Value + 1, func
 	end
 	cam.CameraType = Enum.CameraType.Scriptable
 	local now = workspace:GetServerTimeNow()
-	if stage ~= "Race" or not me or not snap then
+	if stage ~= "Race" or not me or not snap or not worldReady then
 		engine(0, false, fx, false)
 		local id = if last then last.craft else "Sable"
 		if garageCraft ~= id or not bodies.display then
@@ -678,7 +775,7 @@ run:BindToRenderStep("FoundryFlight", Enum.RenderPriority.Camera.Value + 1, func
 			garageCraft = id
 		end
 		pose(body("display", id, if last then last.profile.skin else 1), 4090, 5, 0, now * 0.21, 0, 0)
-		cam.CFrame = CFrame.lookAt(V(4108, 10, 22), V(4085, 4, -2))
+		cam.CFrame = CFrame.lookAt(V(4101, 9, 13), V(4086, 4.8, 3))
 		cam.FieldOfView = 52
 		return
 	end
@@ -720,13 +817,14 @@ run:BindToRenderStep("FoundryFlight", Enum.RenderPriority.Camera.Value + 1, func
 					playing = active
 				end
 				updateTiles(q.x, q.z)
-				engine(q.speed, s.boost ~= "None", fx, true)
+				local signature = Rig.state(q, cfg.class, active)
+				engine(q.speed, if intensity > 1 and active then signature else "Cruise", fx, active and engineOn)
 				Rig.step(
 					rig,
 					dt,
 					q,
 					cfg.top,
-					s.model,
+					cfg.class,
 					active,
 					camera,
 					fx ~= 1,
@@ -739,7 +837,9 @@ run:BindToRenderStep("FoundryFlight", Enum.RenderPriority.Camera.Value + 1, func
 				cam.CFrame = CFrame.lookAt(mid, focus)
 				cam.Focus = CFrame.new(focus)
 				cam.FieldOfView = rig.fov
-				optics.draw(dt, rig.blur, rig.lines, blurOn, linesOn, intensity == 2)
+				local turn = math.sin(q.yaw - rig.yaw)
+				optics.draw(dt, rig.blur * 0.22, rig.lines, blurOn, linesOn, intensity == 2, rig.state, turn)
+				flux.ground(dt, q, rig.lines, T.surface, t.venue.theme, intensity == 2)
 				power = rig.lines
 				if trace.Visible and now >= nextLog then
 					nextLog = now + 0.1
@@ -753,7 +853,7 @@ run:BindToRenderStep("FoundryFlight", Enum.RenderPriority.Camera.Value + 1, func
 							rig.distance,
 							rig.arm,
 							rig.fov,
-							if blurOn then rig.blur else 0,
+							if blurOn then rig.blur * 0.22 else 0,
 							tostring(rig.blocked)
 						)
 					)
@@ -803,6 +903,7 @@ run:BindToRenderStep("FoundryFlight", Enum.RenderPriority.Camera.Value + 1, func
 					)
 				end
 			end
+			flux.jet(m, power, s.thrustActive, intensity == 2)
 			for _, tr in ipairs(trailCache[m] or {}) do
 				tr.Enabled = power > 0.045
 				tr.Lifetime = 0.08 + 0.26 * power

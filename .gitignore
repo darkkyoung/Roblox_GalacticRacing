@@ -7,3 +7,6 @@ art/brushed-roughness.png
 art/*.wav
 expanse/art/*.glb
 expanse/art/brushed-roughness.png
+
+production/art/*/*.glb
+production/art/*/brushed-roughness.png

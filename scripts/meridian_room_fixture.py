@@ -49,6 +49,14 @@ act(p,"Leave");assert(states[p].stage=="Lobby" and states[p].profile.credits==cr
 act(p,"Course","Run");act(p,"Join");ticks(240);assert(frames[p].ghost and #frames[p].poses==1)
 act(p,"Leave");act(p,"Mode","Practice");act(p,"Join");ticks(6);assert(#frames[p].poses==2)
 act(p,"Leave");act(p,"Mode","Survey");act(p,"Join");ticks(240);assert(frames[p].mode=="Survey" and #frames[p].poses==1 and frames[p].credits==credits);act(p,"Leave");assert(states[p].profile.credits==credits)
+
+-- Select the new maps through actual handlers; same mode/grade but different venues never start together.
+local p1,p2,p3=ps[5],ps[6],ps[7]
+for _,k in ipairs({p1,p2,p3}) do act(k,"Leave");act(k,"Mode","Rank")end
+act(p1,"Course","Metro");act(p2,"Course","Fjord");act(p3,"Course","Metro");act(p1,"Craft","Vector");act(p2,"Craft","Manta")
+for _,k in ipairs({p1,p2,p3})do act(k,"Join") end
+act(p1,"Start");ticks(12);assert(frames[p1].course=="Metro" and frames[p1].match==frames[p3].match and #frames[p1].poses==2 and frames[p1].cfg.class=="Iris" and states[p2].stage=="Queue")
+act(p2,"Leave");act(p2,"Mode","Trial");act(p2,"Join");ticks(12);assert(frames[p2].course=="Fjord" and frames[p2].match~=frames[p1].match and frames[p2].cfg.class=="Tern")
 print("PASS actual Director handlers under synthetic services: 8 join, 4:4, replay rejection, disconnect, concurrent solo sprint, ordered finish, single reward, reload, ghost retry, practice-only opponent")
 '''
 with tempfile.NamedTemporaryFile(dir=root/'scripts',suffix='.luau',mode='w') as f:
