@@ -1,6 +1,21 @@
 # Galactic Racing — Roblox
 
-> Phase 0.4 · 2026-12-10 · 기획 방향 확정 / Phase 1 작업 준비 완료 (구현 미착수)
+> Phase 1 · PC 단독 테스트 빌드 / 실제 Studio 검수·소유자 승인 대기
+
+**바로 주행:** [GalacticRacing-P1.rbxl](build/GalacticRacing-P1.rbxl)을 다운로드해 Studio에서 **F5**. 편집 모드에서는 빈 Place이며 Play에서만 전용 트랙과 기체를 생성한다. ↑ 가속, ←/→ 조향, ↓ 제동/후진, 왼쪽 Shift 드리프트, 왼쪽 Ctrl 니트로, R 복구, C 카메라, K 키 설정, T 계측, Enter 결과 후 재시작.
+
+[XML 빌드](build/GalacticRacing-P1.rbxlx) · [Studio 시승/동기화 검수표](docs/STUDIO_PHASE_1.md) · [검사 결과](docs/PHASE_1_VALIDATION.md) · [9/X/V1 비교](docs/REFERENCE_HANDLING.md) · [기체/트랙 교체 계약](docs/DRIVING_AND_TRACK.md)
+
+![실제 테스트 좌표와 첫 랩의 1초 간격 표본](evidence/course.svg)
+
+**개발 및 빌드 (Linux x86_64, Python 3):** 저장소 루트에서 아래를 실행한다. 도구는 .tools 안에만 설치하며 SHA256을 확인한다. Windows에서 주행만 하려면 이 과정이 필요 없다.
+
+```sh
+python3 scripts/install.py
+python3 scripts/check.py
+```
+
+기존 Studio 프로젝트의 코드만 동기화할 때는 `rojo serve default.project.json`을 사용한다. `sandbox.project.json`은 일회용 Place 전용. 빌드와 실행 절차를 분리한 이유는 소유자의 최종 Workspace·Lighting·Content를 코드 동기화 대상으로 삼지 않기 위해서다.
 
 ## 프로젝트 비전
 
@@ -39,4 +54,4 @@
 - [Star Wars: Galactic Racer](https://www.starwars.com/games-apps/star-wars-galactic-racer) 및 카트라이더 PC 원작 후기 세대. 보호 자산·소스 복제 금지. 원작 내부 수치 및 동일성 미검증.
 - [Roblox 부분 관리 Rojo](https://create.roblox.com/docs/projects/rojo/partially-managed), [IP 정책](https://create.roblox.com/docs/production/publishing/ip-guidelines), [유료 확률형 아이템 정책](https://create.roblox.com/docs/production/monetization/paid-random-items).
 
-현재 코드, Rojo 설정, Studio Place, 빌드·실행 검증 없음. 소유자 실행 지시 후 개발 시작. 확정 요구사항과 세부 설계 제안을 구분하고 공개 배포는 별도 승인.
+현재 구현·비엔진 검사 결과는 위 Phase 1 보고서가 기준이다. 실기 승인 전에는 Phase 2로 넘어가지 않는다.
