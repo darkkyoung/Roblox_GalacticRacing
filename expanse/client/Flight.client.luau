@@ -41,12 +41,36 @@ local prediction = N.new()
 local mask, seq = 0, 0
 local cfg = C
 local t = route.Loop
-local mid
+local Rig = require(script.Parent.ChaseRig)
+local rig = Rig.new()
+local clip, insertVisual = require(script.Parent.CameraClearance).new(
+	T.surface,
+	t.rocks,
+	{ A.landmarks(t, T.surface), A.beacons(t, T.surface) }
+)
+local intensity, blurOn, linesOn = 3, true, true
+local trailCache = {}
+local epoch, playing
 local camera = 1
 local screen = Instance.new("ScreenGui")
 screen.Name = "FoundryFlight"
 screen.ResetOnSpawn = false
 screen.Parent = player:WaitForChild("PlayerGui")
+local optics = require(script.Parent.SpeedFX).new(screen)
+local function resetOptics()
+	Rig.reset(rig)
+	optics.reset()
+	for _, list in pairs(trailCache) do
+		for _, tr in ipairs(list) do
+			tr.Enabled = false
+			tr:Clear()
+		end
+	end
+end
+script.Destroying:Connect(function()
+	run:UnbindFromRenderStep("FoundryFlight")
+	optics.destroy()
+end)
 local function ui(class, parent, x, y, w, h, txt)
 	local v = Instance.new(class)
 	v.Position = UDim2.fromScale(x, y)
@@ -211,6 +235,7 @@ end
 local function toggle()
 	settings.Visible = not settings.Visible
 	binding = nil
+	resetOptics()
 	clear()
 end
 local bits = { Gas = 1, Brake = 2, Left = 4, Right = 8, Drift = 16, Boost = 32, Reset = 64, Burn = 256, Skill = 512 }
@@ -277,9 +302,9 @@ for i, a in ipairs(K.order) do
 	keysUI[a] = btn(
 		settings,
 		0.04 + ((i - 1) % 2) * 0.47,
-		0.08 + math.floor((i - 1) / 2) * 0.096,
+		0.03 + math.floor((i - 1) / 2) * 0.084,
 		0.44,
-		0.086,
+		0.076,
 		a .. " : " .. config[a],
 		function()
 			binding = a
@@ -287,10 +312,22 @@ for i, a in ipairs(K.order) do
 		end
 	)
 end
-local fxButton
-fxButton = btn(settings, 0.05, 0.765, 0.9, 0.06, "속도 연출 / 표준", function()
+local fxButton, levelButton, blurButton, lineButton
+fxButton = btn(settings, 0.05, 0.635, 0.43, 0.078, "카메라 / 표준", function()
 	fx = if fx == 1 then 0.35 else 1
-	fxButton.Text = if fx == 1 then "속도 연출 / 표준" else "속도 연출 / 편안하게"
+	fxButton.Text = if fx == 1 then "카메라 / 표준" else "카메라 / 편안하게"
+end)
+levelButton = btn(settings, 0.52, 0.635, 0.43, 0.078, "속도 효과 / 표준", function()
+	intensity = if intensity == 1 then 3 else intensity - 1
+	levelButton.Text = "속도 효과 / " .. ({ "끔", "약하게", "표준" })[intensity]
+end)
+blurButton = btn(settings, 0.05, 0.73, 0.43, 0.071, "흐림 / 켬", function()
+	blurOn = not blurOn
+	blurButton.Text = if blurOn then "흐림 / 켬" else "흐림 / 끔"
+end)
+lineButton = btn(settings, 0.52, 0.73, 0.43, 0.071, "주변 속도선 / 켬", function()
+	linesOn = not linesOn
+	lineButton.Text = if linesOn then "주변 속도선 / 켬" else "주변 속도선 / 끔"
 end)
 btn(settings, 0.05, 0.83, 0.42, 0.12, "차고로 이탈", function()
 	settings.Visible = false
@@ -352,6 +389,7 @@ local function template(id)
 	end
 	return templates[id]
 end
+local nozzles = { Sable = { 1.95, 3.62 }, Iris = { 0.96, 4.52 }, Tern = { 2.7, 3.16 } }
 local function body(id, craftId, skin, trail)
 	if not bodies[id] then
 		local m = template(craftId):Clone()
@@ -368,11 +406,12 @@ local function body(id, craftId, skin, trail)
 			end
 		end
 		if id ~= "display" and id ~= "ghost" then
+			trailCache[m] = {}
 			for _, side in ipairs({ -1, 1 }) do
 				local tr = Instance.new("Trail")
 				for j = 0, 1 do
 					local a = Instance.new("Attachment")
-					a.Position = V(side * 1.57, (j - 0.5) * 0.43, 3.43)
+					a.Position = V(side * nozzles[craftId][1], -0.12 + (j - 0.5) * 0.43, nozzles[craftId][2])
 					a.Parent = m.PrimaryPart
 					if j == 0 then
 						tr.Attachment0 = a
@@ -386,6 +425,9 @@ local function body(id, craftId, skin, trail)
 				)
 				tr.Lifetime = 0.17
 				tr.Enabled = false
+				tr.LightEmission = 0.82
+				tr.FaceCamera = true
+				table.insert(trailCache[m], tr)
 				tr.Name = "Wake"
 				tr.Parent = m.PrimaryPart
 			end
@@ -396,6 +438,10 @@ local function body(id, craftId, skin, trail)
 	return bodies[id]
 end
 local function clean()
+	resetOptics()
+	table.clear(trailCache)
+	epoch = nil
+	playing = nil
 	table.clear(held)
 	for _, m in pairs(bodies) do
 		m:Destroy()
@@ -409,7 +455,6 @@ local function clean()
 	snap = nil
 	me = nil
 	group = nil
-	mid = nil
 	prediction = N.new()
 	mask = 0
 end
@@ -498,6 +543,7 @@ frames.OnClientEvent:Connect(function(packet)
 		if not seen[id] then
 			buffers[id] = nil
 			if bodies[id] then
+				trailCache[bodies[id]] = nil
 				bodies[id]:Destroy()
 				bodies[id] = nil
 			end
@@ -599,7 +645,7 @@ for _, id in ipairs(F.ids) do
 	template(id)
 end
 task.spawn(function()
-	updateTiles = view.world(route.Loop, A, T, workspace)
+	updateTiles = view.world(route.Loop, A, T, workspace, insertVisual)
 	worldReady = true
 	send("Hello")
 end)
@@ -613,6 +659,9 @@ task.spawn(function()
 end)
 run:BindToRenderStep("FoundryFlight", Enum.RenderPriority.Camera.Value + 1, function(dt)
 	local cam = workspace.CurrentCamera
+	if optics.attach(cam) then
+		resetOptics()
+	end
 	if not cam then
 		return
 	end
@@ -656,27 +705,58 @@ run:BindToRenderStep("FoundryFlight", Enum.RenderPriority.Camera.Value + 1, func
 		if q then
 			local m = body(s.id, s.model, s.skin, s.trail)
 			pose(m, q.x, q.y, q.z, q.yaw, q.pitch, q.roll * fx)
-			for _, v in ipairs(m.PrimaryPart:GetChildren()) do
-				if v:IsA("Trail") then
-					v.Enabled = s.boost ~= "None" or s.shield == true
-				end
-			end
+			local active = s.phase == "Racing" and not settings.Visible and not result.Visible
+			local power = if active and intensity > 1
+				then (if s.boost == "Burn"
+					then 1
+					elseif s.boost == "Boost" then 0.79
+					else 0.23 * math.clamp(q.speed / (cfg.top or 170), 0, 1) ^ 2) * (if intensity == 2 then 0.4 else 1)
+				else 0
 			mark(s.id, q.x, q.z, s.id == me.id)
 			if s.id == me.id then
-				local cf = m:GetPivot()
+				if epoch ~= s.epoch or playing ~= active then
+					resetOptics()
+					epoch = s.epoch
+					playing = active
+				end
 				updateTiles(q.x, q.z)
 				engine(q.speed, s.boost ~= "None", fx, true)
-				local dist = ({ 20, 14, 28 })[camera] + math.min(2, q.speed / 110) * fx
-				local anchor = cf.Position
-				local dir = cf.LookVector
-				local goal = anchor - dir * dist + V(0, dist * 0.39, 0)
-				mid = if mid and (mid - goal).Magnitude < 35 then mid:Lerp(goal, 1 - math.exp(-dt * 15)) else goal
-				local focus = anchor + dir * (5 + math.min(7, q.speed / 32)) + V(0, 0.7, 0)
+				Rig.step(
+					rig,
+					dt,
+					q,
+					cfg.top,
+					s.model,
+					active,
+					camera,
+					fx ~= 1,
+					intensity,
+					cam.ViewportSize.X / math.max(1, cam.ViewportSize.Y),
+					clip
+				)
+				local mid = V(rig.x, rig.y, rig.z)
+				local focus = V(rig.tx, rig.ty, rig.tz)
 				cam.CFrame = CFrame.lookAt(mid, focus)
 				cam.Focus = CFrame.new(focus)
-				cam.FieldOfView = 69 + math.min(12, q.speed / 19) * fx
+				cam.FieldOfView = rig.fov
+				optics.draw(dt, rig.blur, rig.lines, blurOn, linesOn, intensity == 2)
+				power = rig.lines
 				if trace.Visible and now >= nextLog then
 					nextLog = now + 0.1
+					print(
+						string.format(
+							"GR_CAMERA,%s,%s,%.5f,%.2f,%.3f,%.3f,%.3f,%.3f,%s",
+							s.model,
+							rig.state,
+							dt,
+							q.speed,
+							rig.distance,
+							rig.arm,
+							rig.fov,
+							if blurOn then rig.blur else 0,
+							tostring(rig.blocked)
+						)
+					)
 					local gx, gz = T.grade(q.x, q.z)
 					local n = V(-gx, 1, -gz).Unit
 					local look = cam.CFrame.LookVector
@@ -722,6 +802,10 @@ run:BindToRenderStep("FoundryFlight", Enum.RenderPriority.Camera.Value + 1, func
 						q.yaw
 					)
 				end
+			end
+			for _, tr in ipairs(trailCache[m] or {}) do
+				tr.Enabled = power > 0.045
+				tr.Lifetime = 0.08 + 0.26 * power
 			end
 		end
 	end

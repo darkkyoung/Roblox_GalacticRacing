@@ -116,7 +116,7 @@ function View.mesh(name, data, col, parent)
 	return m
 end
 -- Spatial batches stay under MeshPart size limits; higher resolution terrain follows the observer.
-function View.world(t, Art, Course, parent)
+function View.world(t, Art, Course, parent, insertVisual)
 	local world = Instance.new("Folder")
 	world.Name = "CopperMeridian"
 	world.Parent = parent
@@ -173,6 +173,17 @@ function View.world(t, Art, Course, parent)
 				p.Shape = kind
 			end
 			p.Parent = world
+			-- Fallback primitives can differ from authoring meshes. Index their actual world bounds.
+			if insertVisual then
+				local h = size * 0.5
+				local r, u, b = p.CFrame.RightVector, p.CFrame.UpVector, p.CFrame.LookVector
+				local function extent(i)
+					return math.abs(r[i]) * h.X + math.abs(u[i]) * h.Y + math.abs(b[i]) * h.Z
+				end
+				local c = p.Position
+				local x, y, z = extent("X"), extent("Y"), extent("Z")
+				insertVisual({ c.X - x, c.Y - y, c.Z - z, c.X + x, c.Y + y, c.Z + z })
+			end
 			return p
 		end
 		for _, v in ipairs(t.rocks) do

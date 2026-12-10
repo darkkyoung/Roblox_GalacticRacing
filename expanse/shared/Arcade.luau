@@ -3,6 +3,7 @@ return function(base, contact, terrain)
 	local A = {}
 	function A.new(x, z, y, heading)
 		local s = base.new(x, z, y, heading)
+		s.thrustActive = false -- Replicated with the body; presentation only.
 		s.heat = 0
 		s.cool = 0
 		s.skill = 0
@@ -54,6 +55,7 @@ return function(base, contact, terrain)
 		else
 			s.heat = math.max(0, s.heat - dt * 0.235)
 		end
+		s.thrustActive = burn -- kind alone cannot distinguish overlapping pulse + thrust.
 		local skill = s.skill > 0
 		local target = c.top
 		if s.boost > 0 then

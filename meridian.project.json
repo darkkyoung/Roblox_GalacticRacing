@@ -1,5 +1,5 @@
 {
-  "name": "FILAMENT | Copper Meridian | Phase 2R",
+  "name": "FILAMENT | Copper Meridian | Phase 2R-A Camera",
   "tree": {
     "$className": "DataModel",
     "Workspace": {
@@ -87,6 +87,15 @@
           },
           "Resonator": {
             "$path": "expanse/client/Resonator.luau"
+          },
+          "ChaseRig": {
+            "$path": "expanse/client/ChaseRig.luau"
+          },
+          "CameraClearance": {
+            "$path": "expanse/client/CameraClearance.luau"
+          },
+          "SpeedFX": {
+            "$path": "expanse/client/SpeedFX.luau"
           }
         }
       }
