@@ -1,5 +1,8 @@
 # Galactic Racing — Game Design Document v0.4
 
+> **2026-12-10 — Phase 2R 방향 전환 (소유자 결정).** [새 작업 지시문](../work/PHASE_2R_OPEN_TERRAIN.md)이 카트라이더 물리 재현 요구에 우선한다. 새 목표: Mario Kart World의 접근성/개방감과 Galactic Racer의 고속 지면 부양, 광대한 지형 및 분기 경로. 아래 기존 내용은 변경 전 기준이며 충돌하는 조작·물리·트랙 조건은 더 이상 필수가 아니다. 나머지 기획 유지.
+
+
 후속 개발 후보는 [Orbital Foundry 통합 상태](FOUNDRY_VALIDATION.md)를 참조한다. 팀 점수·아이템·승급·보상은 시승용 임시값이며 기존 확정 결정과 구별한다.
 
 2026-12-10 · Phase 0.4 · 핵심 기획 확정 / 수치 및 후속 상세 설계 미확정
