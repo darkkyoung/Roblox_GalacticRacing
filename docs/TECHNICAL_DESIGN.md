@@ -1,5 +1,8 @@
 # Technical Design — v0.2
 
+> **2026-12-10 — Phase 2R 방향 전환 (소유자 결정).** [새 작업 지시문](../work/PHASE_2R_OPEN_TERRAIN.md)이 카트라이더 물리 재현 요구에 우선한다. 새 목표: Mario Kart World의 접근성/개방감과 Galactic Racer의 고속 지면 부양, 광대한 지형 및 분기 경로. 아래 기존 내용은 변경 전 기준이며 충돌하는 조작·물리·트랙 조건은 더 이상 필수가 아니다. 나머지 기획 유지.
+
+
 통합 후보: 기존 공통 주행/레이스 모듈을 수정하지 않고 별도 foundry.project.json에서 서버 Director, 폐곡선/해석 노면, 시간 버퍼·예측, 같은 정점의 Blender/Studio 렌더를 연결했다. [측정 결과 및 한계](FOUNDRY_VALIDATION.md).
 
 2026-12-10 · Phase 0.4 확정 방향 및 Phase 1 실행 설계
