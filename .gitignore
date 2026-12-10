@@ -2,3 +2,6 @@
 *.rbxl.lock
 *.rbxlx.lock
 __pycache__/
+art/*.glb
+art/brushed-roughness.png
+art/*.wav

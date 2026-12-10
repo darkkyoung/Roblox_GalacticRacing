@@ -1,0 +1,4304 @@
+<roblox version="4">
+  <Item class="Lighting" referent="0">
+    <Properties>
+      <string name="Name">Lighting</string>
+      <Color3 name="Ambient">
+        <R>0.36</R>
+        <G>0.39</G>
+        <B>0.42</B>
+      </Color3>
+      <float name="Brightness">2</float>
+      <float name="ClockTime">16.4</float>
+      <Color3 name="FogColor">
+        <R>0.59</R>
+        <G>0.48</G>
+        <B>0.42</B>
+      </Color3>
+      <float name="FogEnd">2200</float>
+      <float name="FogStart">700</float>
+      <Color3 name="OutdoorAmbient">
+        <R>0.47</R>
+        <G>0.46</G>
+        <B>0.44</B>
+      </Color3>
+    </Properties>
+  </Item>
+  <Item class="ReplicatedStorage" referent="1">
+    <Properties>
+      <string name="Name">ReplicatedStorage</string>
+    </Properties>
+    <Item class="Folder" referent="2">
+      <Properties>
+        <string name="Name">Foundry</string>
+      </Properties>
+      <Item class="ModuleScript" referent="3">
+        <Properties>
+          <string name="Name">Art</string>
+          <string name="Source"><![CDATA[-- Mesh coordinates in Roblox space; CCW outward. Same vertices consumed by Studio and Blender.
+local A = {}
+A.colors = {
+	asphalt = { 44, 55, 65 },
+	ceramic = { 212, 213, 182 },
+	oxide = { 179, 77, 46 },
+	lamp = { 64, 239, 210 },
+	metal = { 69, 91, 98 },
+	glass = { 30, 91, 112 },
+	gold = { 255, 173, 58 },
+	rock = { 107, 68, 61 },
+	dust = { 161, 104, 75 },
+	basalt = { 76, 61, 64 },
+	sand = { 186, 134, 91 },
+}
+local function mesh()
+	local m = { v = {}, faces = {} }
+	function m.vert(x, y, z)
+		table.insert(m.v, { x, y, z })
+		return #m.v
+	end
+	function m.tri(a, b, c, mat)
+		table.insert(m.faces, { a, b, c, mat })
+	end
+	function m.quad(a, b, c, d, mat)
+		m.tri(a, b, c, mat)
+		m.tri(a, c, d, mat)
+	end
+	return m
+end
+function A.road(t, surface, lod)
+	local m = mesh()
+	local cross = {
+		{ -22, 1.6 },
+		{ -21, 1.6 },
+		{ -21, 0 },
+		{ -19.8, 0 },
+		{ -19.3, 0 },
+		{ 0, 0 },
+		{ 19.3, 0 },
+		{ 19.8, 0 },
+		{
+			21,
+			0,
+		},
+		{
+			21,
+			1.6,
+		},
+		{
+			22,
+			1.6,
+		},
+	}
+	local mats = { "metal", "gold", "oxide", "ceramic", "asphalt", "asphalt", "ceramic", "oxide", "gold", "metal" }
+	local rings = {}
+	local n = #t.sections - 1
+	for i = 1, n, lod or 1 do
+		local p = t.sections[i]
+		local r = {}
+		for _, v in ipairs(cross) do
+			local x, z = p.x - p.dz * v[1], p.z + p.dx * v[1]
+			table.insert(r, m.vert(x, surface(x, z) + v[2], z))
+		end
+		table.insert(rings, r)
+	end
+	for i, a in ipairs(rings) do
+		local b = rings[i % #rings + 1]
+		for j = 1, #cross - 1 do
+			m.quad(a[j], a[j + 1], b[j + 1], b[j], mats[j])
+		end
+	end
+	return m
+end
+function A.basin()
+	local m = mesh()
+	local rows = {}
+	for i = 0, 30 do
+		local a = {}
+		for j = 0, 24 do
+			local x, z = (i - 15) * 50, (j - 12) * 48
+			local bank = math.clamp((math.abs(x) / 680) ^ 4 + (math.abs(z) / 515) ^ 4, 0, 1)
+			local y = -12 + 3 * math.sin(x / 57) * math.cos(z / 68) + bank * (48 + 28 * math.sin(z / 70 + x / 82))
+			a[j + 1] = m.vert(x, y, z)
+		end
+		rows[i + 1] = a
+	end
+	for i = 1, 30 do
+		for j = 1, 24 do
+			local a, b = rows[i], rows[i + 1]
+			local hue = math.sin(i * 0.54 + j * 0.28) + 0.53 * math.cos(j * 0.81 - i * 0.35)
+			m.quad(a[j], a[j + 1], b[j + 1], b[j], if hue > 1 then "sand" elseif hue < -0.72 then "rock" else "dust")
+		end
+	end
+	return m
+end
+function A.ship(id)
+	local m = mesh()
+	local wing = if id == "Iris" then 1.34 elseif id == "Tern" then 0.8 else 1
+	local long = if id == "Tern" then 1.18 else 1
+	local skin = if id == "Iris" then "oxide" elseif id == "Tern" then "metal" else "ceramic"
+	local function loft(cx, cy, rows, mat)
+		local rings = {}
+		for _, r in ipairs(rows) do
+			local ring = {}
+			for j = 0, 7 do
+				local a = math.pi * (j + 0.5) / 4
+				table.insert(ring, m.vert(cx + r[2] * math.cos(a), cy + r[3] * math.sin(a), r[1] * long))
+			end
+			table.insert(rings, ring)
+		end
+		for i = 1, #rings - 1 do
+			for j = 1, 8 do
+				local k = j % 8 + 1
+				m.quad(rings[i][j], rings[i][k], rings[i + 1][k], rings[i + 1][j], mat)
+			end
+		end
+		for j = 2, 7 do
+			m.tri(rings[1][1], rings[1][j + 1], rings[1][j], mat)
+			local r = rings[#rings]
+			m.tri(r[1], r[j], r[j + 1], mat)
+		end
+	end
+	loft(0, 0, { { -4.9, 0.16, 0.11 }, { -2.3, 1.13, 0.46 }, { 0.7, 1.42, 0.62 }, { 3.1, 1.07, 0.45 } }, skin)
+	loft(0, 0.48, { { -2.3, 0.12, 0.06 }, { -0.65, 0.71, 0.53 }, { 1.12, 0.82, 0.57 }, { 1.8, 0.45, 0.12 } }, "glass")
+	for _, s in ipairs({ -1, 1 }) do
+		loft(
+			s * 1.57 * wing,
+			-0.16,
+			{ { -3.4, 0.15, 0.12 }, { -0.85, 0.54, 0.47 }, { 2.75, 0.63, 0.55 }, { 3.38, 0.45, 0.39 } },
+			"metal"
+		)
+		loft(s * 1.57 * wing, -0.16, { { 3.39, 0.42, 0.33 }, { 3.56, 0.31, 0.25 } }, "lamp")
+		local a = m.vert(s * 0.72, 0, -0.8)
+		local b = m.vert(s * 2.92 * wing, -0.02, 1.95)
+		local c = m.vert(s * 2.39 * wing, 0.68, 3.09)
+		local d = m.vert(s * 0.84, 0.16, 2.4)
+		if s == 1 then
+			m.quad(a, d, c, b, "gold")
+		else
+			m.quad(a, b, c, d, "gold")
+		end
+	end
+	return m
+end
+return A
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="4">
+        <Properties>
+          <string name="Name">Course</string>
+          <string name="Source"><![CDATA[-- Orbital Foundry. Periodic cubic uniform B-spline; Y is an independent smooth
+-- function of XZ shared by the mesh and solver (no nearest-segment height jumps).
+local M = {}
+local controls = {
+	{ -300, -200 },
+	{ -70, -208 },
+	{ 230, -210 },
+	{ 360, -150 },
+	{ 390, -10 },
+	{ 290, 85 },
+	{ 155, 50 },
+	{ 95, 107 },
+	{ 170, 210 },
+	{ 62, 300 },
+	{ -130, 282 },
+	{ -173, 178 },
+	{ -270, 108 },
+	{ -365, 165 },
+	{ -445, 62 },
+	{ -380, -100 },
+}
+local function curve(u)
+	local n = #controls
+	local i = math.floor(u)
+	local f = u - i
+	local a, b, c, d =
+		controls[(i - 1) % n + 1], controls[i % n + 1], controls[(i + 1) % n + 1], controls[(i + 2) % n + 1]
+	local w = { (1 - f) ^ 3 / 6, (3 * f ^ 3 - 6 * f * f + 4) / 6, (-3 * f ^ 3 + 3 * f * f + 3 * f + 1) / 6, f ^ 3 / 6 }
+	local h = { -(1 - f) ^ 2 / 2, (9 * f * f - 12 * f) / 6, (-9 * f * f + 6 * f + 3) / 6, f * f / 2 }
+	local x, z, dx, dz = 0, 0, 0, 0
+	for j, p in ipairs({ a, b, c, d }) do
+		x += w[j] * p[1]
+		z += w[j] * p[2]
+		dx += h[j] * p[1]
+		dz += h[j] * p[2]
+	end
+	local len = math.sqrt(dx * dx + dz * dz)
+	return x, z, dx / len, dz / len
+end
+function M.surface(x, z)
+	return 14 + 8 * math.sin(x / 141) + 5 * math.cos(z / 122) + 2 * math.sin((x - z) / 92)
+end
+function M.grade(x, z)
+	return 8 / 141 * math.cos(x / 141) + 2 / 92 * math.cos((x - z) / 92),
+		-5 / 122 * math.sin(z / 122) - 2 / 92 * math.cos((x - z) / 92)
+end
+function M.build(legacy, sprint)
+	local width = 21
+	local t = legacy.build(width)
+	table.clear(t.rails)
+	local seg, rows, cells = {}, {}, {}
+	local total = 0
+	local N = #controls * 8
+	for i = 0, N do
+		local x, z, dx, dz = curve(i / 8)
+		local p = { x = x, z = z, dx = dx, dz = dz, s = total, w = width, y = M.surface(x, z) }
+		if i > 0 then
+			local a = rows[i]
+			local ex, ez = x - a.x, z - a.z
+			local l = math.sqrt(ex * ex + ez * ez)
+			seg[i] = { a = a, b = p, s = total, len = l, dx = ex / l, dz = ez / l }
+			total += l
+			p.s = total
+			for _, k in ipairs({ -1, 1 }) do
+				local ax, az = a.x - a.dz * width * k, a.z + a.dx * width * k
+				local bx, bz = x - dz * width * k, z + dx * width * k
+				table.insert(
+					t.rails,
+					{ ax = ax, az = az, bx = bx, bz = bz, ay = M.surface(ax, az), by = M.surface(bx, bz), inside = -k }
+				)
+			end
+			for gx = math.floor((math.min(a.x, x) - width - 4) / 64), math.floor((math.max(a.x, x) + width + 4) / 64) do
+				for gz = math.floor((math.min(a.z, z) - width - 4) / 64), math.floor((math.max(a.z, z) + width + 4) / 64) do
+					local key = gx * 10000 + gz
+					cells[key] = cells[key] or {}
+					table.insert(cells[key], seg[i])
+				end
+			end
+		end
+		rows[i + 1] = p
+	end
+	local function nearest(x, z)
+		local dist, best = math.huge, 0
+		for _, s in ipairs(cells[math.floor(x / 64) * 10000 + math.floor(z / 64)] or seg) do
+			local k = math.clamp((x - s.a.x) * s.dx + (z - s.a.z) * s.dz, 0, s.len)
+			local d = (x - s.a.x - k * s.dx) ^ 2 + (z - s.a.z - k * s.dz) ^ 2
+			if d < dist then
+				dist, best = d, s.s + k
+			end
+		end
+		return best, dist
+	end
+	function t.sample(s)
+		s = s % total
+		local lo, hi = 1, N
+		while lo < hi do
+			local mid = math.floor((lo + hi) / 2)
+			if seg[mid].s + seg[mid].len < s then
+				lo = mid + 1
+			else
+				hi = mid
+			end
+		end
+		local b = seg[lo]
+		local u = (s - b.s) / b.len
+		local x, z, dx, dz = curve((lo - 1 + u) / 8)
+		return { x = x, z = z, y = M.surface(x, z), dx = dx, dz = dz, s = s, w = width }
+	end
+	function t.arcAt(x, z)
+		local a = nearest(x, z)
+		return a
+	end
+	function t.ground(x, z)
+		local _, q = nearest(x, z)
+		if q <= (width + 2) ^ 2 then
+			return M.surface(x, z)
+		end
+		return nil
+	end
+	t.segments = seg
+	t.sections = rows
+	t.width = width
+	t.length = total
+	t.gates = {}
+	for i = 1, 8 do
+		t.gates[i] = t.sample(total * i / 8 * (if sprint then 0.82 else 1))
+	end
+	t.sprint = sprint
+	return t
+end
+return M
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="5">
+        <Properties>
+          <string name="Name">DevStore</string>
+          <string name="Source"><![CDATA[-- Studio-only development adapter. Copies across the storage boundary; no live DataStore writes.
+local S = {}
+local function copy(v)
+	if type(v) ~= "table" then
+		return v
+	end
+	local r = {}
+	for k, x in pairs(v) do
+		r[k] = copy(x)
+	end
+	return r
+end
+function S.new(F, adapter)
+	local memory = {}
+	adapter = adapter
+		or {
+			get = function(id)
+				return memory[id]
+			end,
+			put = function(id, v)
+				memory[id] = v
+			end,
+		}
+	local api = {}
+	function api.load(id)
+		local raw = adapter.get(id)
+		if not raw then
+			return F.profile()
+		end
+		if raw.version ~= 0 and raw.version ~= 1 then
+			error("Unsupported profile schema")
+		end
+		local p = F.profile()
+		for k in pairs(p) do
+			if raw[k] ~= nil then
+				p[k] = copy(raw[k])
+			end
+		end
+		p.version = 1
+		return p
+	end
+	function api.save(id, p)
+		assert(p.version == 1, "invalid write")
+		adapter.put(id, copy(p))
+	end
+	return api
+end
+return S
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="6">
+        <Properties>
+          <string name="Name">Fleet</string>
+          <string name="Source"><![CDATA[local F = {}
+F.craft = {
+	Sable = { title = "세이블", top = 1, grip = 1, acc = 1, special = 0.7 },
+	Iris = { title = "아이리스", top = 0.975, grip = 1.12, acc = 1.06, special = 1.2 },
+	Tern = { title = "턴", top = 1.035, grip = 0.94, acc = 0.965, special = 0.4 },
+}
+F.ids = { "Sable", "Iris", "Tern" }
+F.grades = { "Common", "Rare", "Epic", "Legendary", "Unique" }
+F.parts = { "drive", "injector", "stator", "foil", "cooler", "cell" }
+function F.profile()
+	return {
+		version = 1,
+		hangar = {},
+		active = "Sable",
+		credits = 0,
+		premium = 0,
+		xp = 0,
+		grade = 1,
+		level = 1,
+		parts = { 0, 0, 0, 0, 0, 0 },
+		receipts = {},
+		skin = 1,
+		seasonClaim = false,
+		trail = "Ion",
+		owned = { Sable = true, Iris = true },
+	}
+end
+-- Store each owned chassis independently. Shared currency and receipts stay on the pilot.
+function F.switch(p, id)
+	if not F.craft[id] or not p.owned[id] then
+		return false
+	end
+	if p.active == id then
+		return true
+	end
+	p.hangar[p.active] = { level = p.level, grade = p.grade, parts = table.clone(p.parts), skin = p.skin }
+	local v = p.hangar[id] or { level = 1, grade = 1, parts = { 0, 0, 0, 0, 0, 0 }, skin = 1 }
+	p.level = v.level
+	p.grade = v.grade
+	p.parts = table.clone(v.parts)
+	p.skin = v.skin
+	p.active = id
+	return true
+end
+function F.award(p, id, rank)
+	if p.receipts[id] then
+		return false
+	end
+	p.receipts[id] = true
+	p.credits += 50 + math.max(0, 9 - rank) * 5
+	p.xp += 25
+	if p.xp >= 50 then
+		p.owned.Tern = true
+	end
+	return true
+end
+function F.shop(p, op, i, roll)
+	if op == "Season" and p.xp >= 75 and not p.seasonClaim then
+		p.seasonClaim = true
+		p.trail = "Amber"
+		p.credits += 75
+		return true
+	end
+	if op == "Skin" then
+		p.skin = p.skin % 3 + 1
+		return true
+	end
+	if op == "Level" and p.level < 10 and p.credits >= 80 then
+		p.credits -= 80
+		p.level += 1
+		return true
+	end
+	if
+		op == "Part"
+		and type(i) == "number"
+		and i % 1 == 0
+		and i >= 1
+		and i <= 6
+		and p.parts[i] < 5
+		and p.credits >= 60
+	then
+		p.credits -= 60
+		p.parts[i] += 1
+		return true
+	end
+	if op == "Promote" and p.grade < 5 and p.level >= 3 and p.credits >= 120 then
+		p.credits -= 120
+		if roll < 0.65 then
+			p.grade += 1
+			p.level = 1
+		end
+		return true
+	end
+	return false
+end
+function F.tune(base, p, id, ranked)
+	local c = table.clone(base)
+	local h = assert(F.craft[id])
+	local level = if ranked then 1 else p.level
+	c.top *= h.top * (1 + 0.018 * (p.grade - 1) + 0.003 * (level - 1) + p.parts[1] * 0.004)
+	c.acceleration *= h.acc * (1 + 0.007 * p.parts[2])
+	c.grip *= h.grip * (1 + 0.008 * p.parts[3])
+	c.slideSteering *= 1 + 0.004 * p.parts[4]
+	c.boostTime += 0.015 * p.parts[5]
+	c.chargeRate *= 1 + 0.008 * p.parts[6]
+	return c
+end
+function F.roster(mode, ids, profiles)
+	if #ids == 0 or #ids > 8 then
+		return false
+	end
+	if mode == "Trial" or mode == "Practice" then
+		return #ids == 1
+	end
+	if mode == "Team" or mode == "TeamItem" then
+		return #ids >= 4 and #ids % 2 == 0
+	end
+	if mode == "Rank" then
+		for _, id in ipairs(ids) do
+			if profiles[id].grade ~= profiles[ids[1]].grade then
+				return false
+			end
+		end
+	end
+	return #ids >= 2 and (mode == "Speed" or mode == "Item" or mode == "Rank")
+end
+return F
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="7">
+        <Properties>
+          <string name="Name">League</string>
+          <string name="Source"><![CDATA[-- All rules below operate on server-created entries. A client selects a mode or presses an input.
+local L = {}
+function L.pilot(sim, t)
+	local c = sim.car
+	local p = t.sample(t.arcAt(c.x, c.z) + 23)
+	local d = math.atan2(p.z - c.z, p.x - c.x) - c.yaw
+	d = math.atan2(math.sin(d), math.cos(d))
+	local v = math.sqrt(c.vx ^ 2 + c.vz ^ 2)
+	return (if v < 62 then 1 elseif v > 67 then 2 else 0) + (if d > 0.028 then 8 elseif d < -0.028 then 4 else 0)
+end
+function L.order(entries, t, R)
+	local rows = {}
+	for id, e in pairs(entries) do
+		local r = e.sim.race
+		table.insert(rows, {
+			id = id,
+			status = if e.left then "DNF" elseif r.phase == "Countdown" then "Racing" else r.phase,
+			time = r.finish,
+			progress = R.progress(r, t.arcAt(e.sim.car.x, e.sim.car.z), t.length),
+		})
+	end
+	return R.ranking(rows)
+end
+function L.item(e, all, now)
+	if e.left or e.sim.race.phase ~= "Racing" or not e.item or now < (e.cool or 0) then
+		return false
+	end
+	if e.item == "Shield" then
+		e.shield = now + 4
+	else
+		local c = e.sim.car
+		local near, dist = nil, 65 ^ 2
+		for _, p in pairs(all) do
+			if p ~= e and not p.left and (not e.team or e.team ~= p.team) and p.sim.race.phase == "Racing" then
+				local k = p.sim.car
+				local x, z = k.x - c.x, k.z - c.z
+				local d = x * x + z * z
+				if d < dist and x * math.cos(c.yaw) + z * math.sin(c.yaw) > 0 then
+					near, dist = p, d
+				end
+			end
+		end
+		if not near then
+			return false
+		end
+		if (near.shield or 0) > now then
+			near.shield = 0
+		else
+			near.slow = now + 1.15
+		end
+	end
+	e.cool = now + 0.6
+	e.item = nil
+	return true
+end
+function L.bump(a, b)
+	local x, z = b.x - a.x, b.z - a.z
+	local len = math.sqrt(x * x + z * z)
+	if len >= 4 or math.abs(a.y - b.y) > 2.6 then
+		return
+	end
+	if len < 0.001 then
+		x, z = 1, 0
+	else
+		x /= len
+		z /= len
+	end
+	local closing = (a.vx - b.vx) * x + (a.vz - b.vz) * z
+	if closing <= 0 then
+		return
+	end
+	local impulse = math.min(12, closing * 0.42)
+	a.vx -= impulse * x
+	a.vz -= impulse * z
+	b.vx += impulse * x
+	b.vz += impulse * z
+end
+function L.teamPoints(rows, entries)
+	local scores = { 0, 0 }
+	for i, r in ipairs(rows) do
+		local team = entries[r.id].team
+		if team and r.status == "Finished" then
+			scores[team] += 9 - i
+		end
+	end
+	return scores
+end
+return L
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="8">
+        <Properties>
+          <string name="Name">Predict</string>
+          <string name="Source"><![CDATA[-- Local visual prediction only. Each sample restarts from the authoritative body.
+-- Replay a short, time-stamped input history; bounded decaying correction is display-only.
+local P = {}
+function P.new()
+	return { keys = {}, off = { 0, 0, 0 }, epoch = -1 }
+end
+function P.key(p, time, mask)
+	table.insert(p.keys, { time, mask })
+	if #p.keys > 64 then
+		table.remove(p.keys, 1)
+	end
+end
+function P.pose(p, now, step)
+	if not p.base then
+		return
+	end
+	local s = table.clone(p.base)
+	s.path = {}
+	local elapsed = math.clamp(now - p.stamp, 0, 0.16)
+	if p.active then
+		local n = math.floor(elapsed * 60)
+		local prev
+		for k = 1, n + 1 do
+			local m = p.mask or 0
+			local t = p.stamp + (k - 1) / 60
+			for _, v in ipairs(p.keys) do
+				if v[1] <= t then
+					m = v[2]
+				end
+			end
+			if k == n + 1 then
+				prev = { s.x, s.y, s.z, s.yaw, s.slip }
+			end
+			step(s, m)
+		end
+		local u = elapsed * 60 - n
+		s.x = prev[1] + (s.x - prev[1]) * u
+		s.y = prev[2] + (s.y - prev[2]) * u
+		s.z = prev[3] + (s.z - prev[3]) * u
+		s.yaw = prev[4] + (s.yaw - prev[4]) * u
+		s.slip = prev[5] + (s.slip - prev[5]) * u
+	end
+	local decay = math.exp(-18 * math.max(0, now - p.arrival))
+	s.x += p.off[1] * decay
+	s.y += p.off[2] * decay
+	s.z += p.off[3] * decay
+	return s
+end
+function P.accept(p, body, s, now, mask, step)
+	if p.epoch == s.epoch and p.stamp and s.stamp <= p.stamp then
+		return
+	end
+	local old = p.epoch == s.epoch and P.pose(p, now, step)
+	p.base = body
+	p.mask = mask
+	p.stamp = s.stamp
+	p.arrival = now
+	p.epoch = s.epoch
+	p.active = s.phase == "Racing"
+	p.off = { 0, 0, 0 }
+	if old then
+		local cur = P.pose(p, now, step)
+		local dx, dy, dz = old.x - cur.x, old.y - cur.y, old.z - cur.z
+		local d = math.sqrt(dx ^ 2 + dy ^ 2 + dz ^ 2)
+		p.error = d
+		if d < 12 then
+			local n = math.min(1, 2.5 / math.max(0.001, d))
+			p.off = { dx * n, dy * n, dz * n }
+		end
+	end
+end
+return P
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="9">
+        <Properties>
+          <string name="Name">Presentation</string>
+          <string name="Source"><![CDATA[-- Samples are labelled in the server clock domain, never arrival time.
+local P = {}
+function P.new()
+	return { q = {}, epoch = nil, last = -math.huge }
+end
+function P.push(b, s)
+	if b.epoch ~= s.epoch then
+		table.clear(b.q)
+		b.epoch = s.epoch
+		b.last = -math.huge
+	end
+	local q = b.q
+	if #q > 0 and s.stamp <= q[#q].stamp then
+		return
+	end
+	q[#q + 1] = s
+	if #q > 24 then
+		table.remove(q, 1)
+	end
+end
+function P.at(b, now)
+	local q = b.q
+	if #q == 0 then
+		return
+	end
+	local t = math.max(b.last, now - 0.105)
+	b.last = t
+	while #q > 2 and q[2].stamp <= t do
+		table.remove(q, 1)
+	end
+	local a = q[1]
+	local c = q[2] or a
+	local u = math.clamp((t - a.stamp) / math.max(0.00001, c.stamp - a.stamp), 0, 1)
+	local ext = math.clamp(t - c.stamp, 0, 0.055)
+	local r = {}
+	for _, k in ipairs({ "x", "y", "z", "slip", "speed", "pitch", "roll" }) do
+		r[k] = (a[k] or 0) + ((c[k] or 0) - (a[k] or 0)) * u
+	end
+	local dy = c.yaw - a.yaw
+	r.yaw = a.yaw + math.atan2(math.sin(dy), math.cos(dy)) * u + (c.turn or 0) * ext
+	r.x += (c.vx or 0) * ext
+	r.y += (c.vy or 0) * ext
+	r.z += (c.vz or 0) * ext
+	return r
+end
+return P
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="10">
+        <Properties>
+          <string name="Name">Scenery</string>
+          <string name="Source"><![CDATA[-- Compact instance kit, shared with Blender. Cube/cylinder shape local Y is up.
+return function(t)
+	local out = {}
+	local function prop(n, x, y, z, sx, sy, sz, mat, a, shape)
+		table.insert(out, { n, x, y, z, sx, sy, sz, mat, a or 0, shape or "box" })
+	end
+	for i = 0, 61 do
+		local p = t.sample(t.length * i / 62)
+		local side = if i % 3 == 0 then -1 else 1
+		local off = side * (52 + (i * 53) % 96)
+		local x, z = p.x - p.dz * off, p.z + p.dx * off
+		if i % 4 == 0 then
+			local h = 30 + (i * 13) % 38
+			prop("Kiln", x, h / 2 - 5, z, 20, h, 20, "metal", 0, "tank")
+			prop("Collar", x, h - 8, z, 21, 2, 21, "gold", 0, "tank")
+			prop("Vent", x, h - 1, z, 11, 9, 11, "oxide", 0, "tank")
+		else
+			local h = 20 + (i * 23) % 54
+			local w = 23 + (i * 7) % 27
+			prop("Basalt", x, h / 2 - 14, z, w, h, w * 0.76, "rock", i * 0.84, "crag")
+			prop("Stratum", x, h * 0.78 - 13, z, w * 0.9, h * 0.12, w * 0.71, "oxide", i * 0.84, "crag")
+		end
+	end
+	for i = 0, 47 do
+		local p = t.sample(t.length * i / 48)
+		local side = if i % 2 == 0 then 1 else -1
+		local x, z = p.x - p.dz * 23.6 * side, p.z + p.dx * 23.6 * side
+		local a = math.atan2(-p.dx, -p.dz)
+		prop("Signal", x, p.y + 2, z, 1.1, 6, 1.4, "metal", a)
+		prop("SignalLamp", x, p.y + 5, z, 1.3, 0.65, 1.6, "lamp", a)
+	end
+	for i = 0, 25 do
+		local p = t.sample(t.length * i / 26)
+		local rot = math.atan2(-p.dx, -p.dz)
+		for _, k in ipairs({ -1, 1 }) do
+			local x, z = p.x - p.dz * 15 * k, p.z + p.dx * 15 * k
+			local h = p.y + 11
+			prop("Viaduct", x, h / 2 - 12, z, 2.5, h, 4.6, "metal", rot)
+		end
+		prop("Crossmember", p.x, p.y - 1.2, p.z, 40, 1.5, 3.7, "oxide", rot)
+		if i % 5 == 2 then
+			for _, k in ipairs({ -1, 1 }) do
+				prop("TrussFoot", p.x - p.dz * k * 27, p.y + 5, p.z + p.dx * k * 27, 2.5, 13, 3.1, "metal", rot)
+			end
+			prop("TransitBeam", p.x, p.y + 12, p.z, 56, 1.5, 2.4, "metal", rot)
+			prop("TransitID", p.x, p.y + 11.1, p.z, 17, 0.32, 2.6, "gold", rot)
+		end
+	end
+	local p = t.sample(0)
+	local a = math.atan2(-p.dx, -p.dz)
+	for _, s in ipairs({ -1, 1 }) do
+		prop("GridPier", p.x - p.dz * s * 24, p.y + 7, p.z + p.dx * s * 24, 3, 17, 4, "metal", a)
+	end
+	prop("GridBridge", p.x, p.y + 15, p.z, 52, 3, 3.5, "oxide", a)
+	prop("StartLight", p.x, p.y + 13.3, p.z, 36, 0.4, 1, "lamp", a)
+	for i = 0, 11 do
+		local k = (i - 5.5) * 3
+		prop(
+			"Grid",
+			p.x - p.dz * k,
+			p.y + 0.07,
+			p.z + p.dx * k,
+			2.98,
+			0.08,
+			1.2,
+			if i % 2 == 0 then "ceramic" else "metal",
+			a
+		)
+	end
+	return out
+end
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="11">
+        <Properties>
+          <string name="Name">SurfaceDrive</string>
+          <string name="Source"><![CDATA[-- Analytical surface contact. Use slope times horizontal velocity for supported
+-- vertical motion. A crest that would need more downward acceleration than gravity releases the chassis.
+return function(D, T)
+	local W = { new = D.new }
+	function W.step(s, i, c, dt, ground, sweep, policy)
+		local supported = s.ground
+		local x, z = s.x, s.z
+		local gx, gz = T.grade(x, z)
+		local vx, vz = s.vx, s.vz
+		local vy = gx * vx + gz * vz
+		local nx, nz = T.grade(x + vx * dt, z + vz * dt)
+		local crest = ((nx - gx) * vx + (nz - gz) * vz) / dt
+		if supported then
+			s.vy = vy
+			if crest < -c.gravity then
+				s.ground = false
+			end
+		end
+		D.step(s, i, c, dt, ground, sweep, policy)
+		local floor = ground(s.x, s.z)
+		if floor and (s.ground or (supported and crest >= -c.gravity and math.abs(s.y - floor - c.hover) < 0.45)) then
+			local ax, az = T.grade(s.x, s.z)
+			s.ground = true
+			s.y = floor + c.hover
+			s.vy = ax * s.vx + az * s.vz
+		end
+	end
+	return W
+end
+]]></string>
+        </Properties>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="12">
+      <Properties>
+        <string name="Name">GR_Phase1</string>
+      </Properties>
+      <Item class="ModuleScript" referent="13">
+        <Properties>
+          <string name="Name">Controls</string>
+          <string name="Source"><![CDATA[--!strict
+local C = {}
+C.defaults = table.freeze({
+	Gas = "Up",
+	Brake = "Down",
+	Left = "Left",
+	Right = "Right",
+	Drift = "LeftShift",
+	Boost = "LeftControl",
+	Reset = "R",
+	Restart = "Return",
+	Camera = "C",
+	Settings = "K",
+	Trace = "T",
+})
+C.order = { "Gas", "Brake", "Left", "Right", "Drift", "Boost", "Reset", "Restart", "Camera", "Settings", "Trace" }
+function C.bind(map: { [string]: string }, action: string, key: string): boolean
+	if not (C.defaults :: { [string]: string })[action] or key == "" or key == "Unknown" or key == "Escape" then
+		return false
+	end
+	for a, k in pairs(map) do
+		if k == key and a ~= action then
+			return false
+		end
+	end
+	map[action] = key
+	return true
+end
+-- Client may send a sequence and six held keys ONLY; never a transform, clock or checkpoint.
+function C.valid(seq: any, mask: any, last: number): boolean
+	return typeof(seq) == "number"
+		and seq > last
+		and seq <= 2147483647
+		and seq % 1 == 0
+		and typeof(mask) == "number"
+		and mask >= 0
+		and mask <= 255
+		and mask % 1 == 0
+end
+function C.decode(mask: number)
+	local function on(bit: number)
+		return bit32.band(mask, bit) ~= 0
+	end
+	return {
+		gas = on(1),
+		brake = on(2),
+		steer = (if on(8) then 1 else 0) - (if on(4) then 1 else 0),
+		drift = on(16),
+		boost = on(32),
+		reset = on(64),
+		restart = on(128),
+	}
+end
+return C
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="14">
+        <Properties>
+          <string name="Name">Driving</string>
+          <string name="Source"><![CDATA[--!strict
+local M = {}
+export type Input = { gas: boolean, brake: boolean, steer: number, drift: boolean, boost: boolean }
+export type Leg = { ax: number, az: number, bx: number, bz: number, dt: number }
+export type Policy = (number, number) -> number -- fresh acceleration at current speed and sim time; server-selected
+function M.new(x: number, z: number, y: number, heading: number)
+	return {
+		x = x,
+		z = z,
+		y = y,
+		yaw = heading,
+		vx = 0,
+		vz = 0,
+		vy = 0,
+		slip = 0,
+		turn = 0,
+		ground = true,
+		drifting = false,
+		dir = 0,
+		slideTime = 0,
+		charge = 0,
+		boost = 0,
+		kind = "None",
+		window = 0,
+		prevGas = false,
+		prevBoost = false,
+		prevDrift = false,
+		collision = false,
+		age = 0,
+		contactGrace = 0,
+		impact = 0,
+		wallStamp = -1,
+		wallAngle = 0,
+		wallKeep = 0,
+		wallPeak = 0,
+		path = {} :: { Leg },
+	}
+end
+export type State = typeof(M.new(0, 0, 0, 0))
+function M.step(
+	s: State,
+	i: Input,
+	c: { [string]: any },
+	dt: number,
+	groundAt: (number, number) -> number?,
+	sweep: (number, number, number, number, number) -> (number, number, number, number, boolean, number?),
+	extra: Policy?
+)
+	local fx, fz = math.cos(s.yaw), math.sin(s.yaw)
+	local f = s.vx * fx + s.vz * fz
+	local l = -s.vx * fz + s.vz * fx
+	local speed = math.sqrt(f * f + l * l)
+	local steer = math.clamp(i.steer, -1, 1)
+	if not s.drifting and i.drift and not s.prevDrift and math.abs(steer) > 0.2 and f >= c.entry and s.ground then
+		s.drifting = true
+		s.dir = math.sign(steer)
+		s.slideTime = 0
+	end
+	if s.drifting then
+		-- Only free, moving slide time makes a release eligible for an instant boost.
+		if
+			f < c.exit
+			or not s.ground
+			or (not i.drift and (s.dir * steer < -0.35 or (math.abs(steer) < 0.12 and math.abs(s.slip) < 0.13)))
+		then
+			s.drifting = false
+			if s.slideTime >= 0.17 and f >= c.exit and s.ground and (not s.collision or s.dir * steer < -0.35) then
+				s.window = c.instantWindow
+			end
+		end
+	end
+	if i.boost and not s.prevBoost and s.charge >= 1 and s.boost <= 0 and s.ground then
+		s.boost = c.boostTime
+		s.kind = "Boost"
+		s.charge = 0
+	elseif i.gas and not s.prevGas and s.window > 0 and s.boost <= 0 and s.ground then
+		s.boost = c.instantTime
+		s.kind = "Instant"
+		s.window = 0
+	end
+	local steeringGain = math.clamp(f / 24, -1, 1)
+	if s.contactGrace > 0 and math.abs(f) < 24 and (i.gas or i.brake) then
+		local direction = if i.brake then -1 else 1
+		steeringGain = direction * math.max(math.abs(steeringGain), c.wallCrawlSteer)
+	end
+	s.contactGrace = math.max(0, s.contactGrace - dt)
+	local target = (if s.drifting then c.slideSteering else c.steering) * steer * steeringGain / (1 + speed * 0.003)
+	s.turn += (target - s.turn) * (1 - math.exp(-dt * (if s.drifting then 8 else 12)))
+	s.yaw += s.turn * dt * (if s.ground then 1 else 0.14)
+	local nx: number, nz: number = math.cos(s.yaw), math.sin(s.yaw)
+	f = s.vx * nx + s.vz * nz
+	l = -s.vx * nz + s.vz * nx
+	local push = if i.brake
+		then (if f > 1 then -c.brake else -c.acceleration * 0.48)
+		elseif i.gas then c.acceleration
+		else 0
+	if s.boost > 0 and not i.brake then
+		push += c.boostAccel
+	end
+	if extra and s.ground then
+		push += math.clamp(extra(speed, s.age), 0, 30)
+	end
+	local h = groundAt(s.x, s.z)
+	local ahead = groundAt(s.x + nx, s.z + nz)
+	local slope = if s.ground and h and ahead then math.clamp(ahead - h, -0.5, 0.5) else 0
+	local resist = (c.rolling + c.drag * f * f + (if s.drifting then math.min(12, math.abs(l) * 0.18) else 0))
+	local drive = f + (push * (if s.ground then 1 else 0.08) - c.gravity * slope) * dt
+	f = math.sign(drive) * math.max(0, math.abs(drive) - resist * dt)
+	f = math.clamp(
+		f,
+		-c.reverse,
+		if s.boost > 0 then c.boostTop else math.max(c.top, math.abs(s.vx * nx + s.vz * nz) - 24 * dt)
+	)
+	l *= math.exp(-dt * (if not s.ground then 0.05 elseif s.drifting then c.slideGrip else c.grip))
+	s.vx = f * nx - l * nz
+	s.vz = f * nz + l * nx
+	local x, z = s.x, s.z
+	local left = dt
+	local hit = false
+	table.clear(s.path)
+	s.impact = 0
+	-- Consume only time actually travelled. Seam corrections are not scoreable motion.
+	for _ = 1, c.wallSweeps do
+		local dx, dz = s.vx * left, s.vz * left
+		local ex, ez, wx, wz, touch, frac = sweep(x, z, dx, dz, c.radius)
+		local fraction = if touch then math.clamp(frac or 0, 0, 1) else 1
+		if touch or hit then
+			table.insert(
+				s.path,
+				{ ax = x, az = z, bx = x + dx * fraction, bz = z + dz * fraction, dt = left * fraction }
+			)
+		end
+		left *= 1 - fraction
+		x, z = ex, ez
+		if not touch then
+			break
+		end
+		hit = true
+		s.contactGrace = c.wallSteerGrace
+		local normal = s.vx * wx + s.vz * wz
+		if normal < 0 then
+			local before = math.sqrt(s.vx * s.vx + s.vz * s.vz)
+			local incidence = -normal / math.max(before, 1e-8)
+			s.impact = math.max(s.impact, -normal)
+			local heavy = math.clamp((incidence - 0.25) / 0.75, 0, 1) * math.clamp(-normal / 32, 0, 1)
+			local tangentKeep = 1 - c.wallScrub * heavy * heavy
+			local outward = -normal * c.wallRebound * heavy * heavy
+			s.vx = (s.vx - normal * wx) * tangentKeep + outward * wx
+			s.vz = (s.vz - normal * wz) * tangentKeep + outward * wz
+			if s.age - s.wallStamp > 0.40 or -normal > s.wallPeak then
+				s.wallAngle = math.deg(math.asin(math.clamp(incidence, 0, 1)))
+				s.wallKeep = 100 * math.sqrt(s.vx * s.vx + s.vz * s.vz) / before
+				s.wallPeak = -normal
+			end
+			s.wallStamp = s.age
+			if -normal >= c.wallBreakSpeed and incidence >= c.wallBreakAngle then
+				s.drifting = false
+				s.window = 0
+			end
+			-- Small passive yaw alignment when pushing along a rail. Never inject propulsion.
+			local tx, tz = -wz, wx
+			local parallel = s.vx * tx + s.vz * tz
+			if math.abs(parallel) > 3 and nx * wx + nz * wz < 0 and f > 0 then
+				local goal = math.atan2(tz * math.sign(parallel), tx * math.sign(parallel))
+				local err = math.atan2(math.sin(goal - s.yaw), math.cos(goal - s.yaw))
+				local rate = if s.drifting then c.wallDriftAlign else c.wallAlign
+				s.yaw += math.clamp(err, -rate * dt, rate * dt)
+				nx, nz = math.cos(s.yaw), math.sin(s.yaw)
+			end
+		end
+		if left < 1e-10 then
+			break
+		end
+	end
+	if hit and left > 1e-10 then
+		table.insert(s.path, { ax = x, az = z, bx = x, bz = z, dt = left })
+	end
+	s.x = x
+	s.z = z
+	s.collision = hit
+	if hit then
+		local hx, hz = math.cos(s.yaw), math.sin(s.yaw)
+		f = s.vx * hx + s.vz * hz
+		l = -s.vx * hz + s.vz * hx
+		if f < c.exit or (not i.drift and math.abs(steer) < 0.12 and math.abs(l) < 0.05 * math.abs(f)) then
+			s.drifting = false
+		end
+	end
+	local surface = groundAt(x, z)
+	local floor = if surface then surface + c.hover else -math.huge
+	s.vy -= c.gravity * dt
+	if s.y + s.vy * dt <= floor + 0.045 then
+		s.vy = math.clamp((floor - s.y) / dt, -25, 29)
+		s.y = floor
+		s.ground = true
+	else
+		s.y += s.vy * dt
+		s.ground = false
+	end
+	s.slip = math.atan2(l, math.max(1, math.abs(f)))
+	if s.drifting and s.ground and not hit and f >= c.exit then
+		s.slideTime += dt
+		s.charge =
+			math.min(1, s.charge + c.chargeRate * math.max(0, math.abs(s.slip) - c.minSlip) * math.min(1, f / 60) * dt)
+	end
+	s.boost = math.max(0, s.boost - dt)
+	if s.boost == 0 then
+		s.kind = "None"
+	end
+	s.window = math.max(0, s.window - dt)
+	s.age += dt
+	s.prevGas = i.gas
+	s.prevBoost = i.boost
+	s.prevDrift = i.drift
+end
+return M
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="15">
+        <Properties>
+          <string name="Name">Race</string>
+          <string name="Source"><![CDATA[--!strict
+local Race = {}
+export type Gate = { x: number, z: number, dx: number, dz: number, y: number, w: number, s: number }
+function Race.new(gates: { Gate }, start: Gate, laps: number, mode: string, delay: number, timeout: number)
+	assert(#gates > 0 and laps >= 1 and (mode == "Circuit" or mode == "Segment"))
+	return {
+		phase = "Idle",
+		next = 1,
+		passed = 0,
+		lap = 1,
+		laps = if mode == "Segment" then 1 else laps,
+		gates = gates,
+		mode = mode,
+		anchor = start,
+		start = start,
+		clock = 0,
+		wait = delay,
+		delay = delay,
+		timeout = timeout,
+		finish = -1,
+		rank = 1,
+	}
+end
+type Run = typeof(Race.new({} :: { Gate }, {} :: Gate, 1, "Circuit", 3, 200))
+function Race.begin(r: Run)
+	r.phase = "Countdown"
+	r.next = 1
+	r.passed = 0
+	r.lap = 1
+	r.anchor = r.start
+	r.clock = 0
+	r.wait = r.delay
+	r.finish = -1
+end
+function Race.count(r: Run, dt: number)
+	if r.phase == "Countdown" then
+		r.wait = math.max(0, r.wait - dt)
+		if r.wait < 1e-8 then
+			r.wait = 0
+			r.phase = "Racing"
+		end
+	end
+end
+function Race.advance(r: Run, dt: number, ax: number, az: number, bx: number, bz: number, y: number)
+	if r.phase ~= "Racing" then
+		return
+	end
+	local g = r.gates[r.next]
+	local a = (ax - g.x) * g.dx + (az - g.z) * g.dz
+	local b = (bx - g.x) * g.dx + (bz - g.z) * g.dz
+	if a < 0 and b >= 0 and b > a then
+		local k = -a / (b - a)
+		local offset = -(ax + (bx - ax) * k - g.x) * g.dz + (az + (bz - az) * k - g.z) * g.dx
+		if math.abs(offset) <= g.w and math.abs(y - g.y) < 10 and r.clock + dt * k <= r.timeout then
+			r.anchor = g
+			r.passed += 1
+			r.next += 1
+			if r.next > #r.gates then
+				if r.lap == r.laps then
+					r.next = #r.gates
+					r.finish = r.clock + dt * k
+					r.clock = r.finish
+					r.phase = "Finished"
+					return
+				end
+				r.next = 1
+				r.lap += 1
+			end
+		end
+	end
+	r.clock += dt
+	if r.clock >= r.timeout then
+		r.clock = r.timeout
+		r.phase = "DNF"
+	end
+end
+-- Use swept movement legs, not the chord between start and end or the skin offsets.
+function Race.advancePath(r: Run, path: { { ax: number, az: number, bx: number, bz: number, dt: number } }, y: number)
+	local passed = r.passed
+	for _, leg in ipairs(path) do
+		if leg.dt <= 0 then
+			continue
+		end
+		if passed == r.passed then
+			Race.advance(r, leg.dt, leg.ax, leg.az, leg.bx, leg.bz, y)
+		else
+			Race.advance(r, leg.dt, leg.bx, leg.bz, leg.bx, leg.bz, y)
+		end
+	end
+end
+function Race.progress(r: Run, arc: number, length: number)
+	if r.phase == "Finished" then
+		return r.passed
+	end
+	local d = arc - r.anchor.s
+	local span = r.gates[r.next].s - r.anchor.s
+	if r.mode == "Circuit" then
+		if span <= 0 then
+			span += length
+		end
+		if d < -length / 2 then
+			d += length
+		end
+	end
+	return r.passed + math.clamp(d / math.max(0.001, span), 0, 0.9999)
+end
+type Entry = { id: string, status: string, time: number, progress: number }
+function Race.ranking(rows: { Entry }): { Entry }
+	local a = table.clone(rows)
+	local bucket: { [string]: number } = { Finished = 1, Racing = 2, DNF = 3 }
+	table.sort(a, function(l: Entry, r: Entry)
+		if l.status ~= r.status then
+			return bucket[l.status] < bucket[r.status]
+		end
+		if l.status == "Finished" then
+			if l.time ~= r.time then
+				return l.time < r.time
+			end
+		elseif l.progress ~= r.progress then
+			return l.progress > r.progress
+		end
+		return l.id < r.id
+	end)
+	return a
+end
+function Race.roster(ids: { string }, teams: { [string]: string }?): boolean
+	if #ids < 2 or #ids > 8 then
+		return false
+	end
+	local used: { [string]: boolean } = {}
+	local red, blue = 0, 0
+	for _, id in ipairs(ids) do
+		if id == "" or used[id] then
+			return false
+		end
+		used[id] = true
+		if teams then
+			if teams[id] == "R" then
+				red += 1
+			elseif teams[id] == "B" then
+				blue += 1
+			else
+				return false
+			end
+		end
+	end
+	if teams then
+		for id in pairs(teams) do
+			if not used[id] then
+				return false
+			end
+		end
+	end
+	return not teams or (red == blue and red >= 2)
+end
+return Race
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="16">
+        <Properties>
+          <string name="Name">Session</string>
+          <string name="Source"><![CDATA[-- Both CLI and Studio run this exact integration path. No engine/platform global dependencies.
+return function(D, R, K, c, track)
+	local self = {
+		race = R.new(track.gates, track.sample(0), c.laps, "Circuit", c.countdown, c.timeout),
+		ticks = 0,
+		lag = 0,
+		dropped = 0,
+		resets = 0,
+		hits = 0,
+		epoch = 0,
+		launchArmed = false,
+		lastGas = false,
+		lastReset = false,
+		lastStart = false,
+	}
+	local function place(g)
+		self.car = D.new(g.x + g.dx, g.z + g.dz, g.y + c.hover, math.atan2(g.dz, g.dx))
+	end
+	local function begin()
+		R.begin(self.race)
+		place(self.race.start)
+		self.epoch += 1
+		self.resets = 0
+		self.hits = 0
+		self.launchArmed = false
+		self.lastGas = false
+		self.lastReset = false
+		self.lastStart = false
+		self.launchOpen = true
+	end
+	function self.tick(mask)
+		local i = K.decode(mask)
+		local r = self.race
+		local s = self.car
+		self.ticks += 1
+		if (r.phase == "Finished" or r.phase == "DNF") and i.restart and not self.lastStart then
+			begin()
+		elseif r.phase == "Countdown" then
+			if i.gas and not self.lastGas then
+				self.launchArmed = r.wait <= c.launchWindow
+			end
+			if not i.gas then
+				self.launchArmed = false
+			end
+			R.count(r, c.step)
+		elseif r.phase == "Racing" then
+			if self.launchOpen and (self.launchArmed or (i.gas and not self.lastGas and r.clock < c.launchWindow)) then
+				s.boost = c.launchTime
+				s.kind = "Launch"
+				self.launchOpen = false
+			end
+			self.launchArmed = false
+			if r.clock >= c.launchWindow then
+				self.launchOpen = false
+			end
+			if (i.reset and not self.lastReset) or s.y < -24 then
+				place(r.anchor)
+				self.resets += 1
+				self.epoch += 1
+				R.advance(r, c.step, self.car.x, self.car.z, self.car.x, self.car.z, self.car.y)
+			else
+				local x, z = s.x, s.z
+				D.step(s, i, c, c.step, track.ground, track.sweep, self.policy)
+				if s.collision then
+					self.hits += 1
+				end
+				if s.collision then
+					R.advancePath(r, s.path, s.y)
+				else
+					R.advance(r, c.step, x, z, s.x, s.z, s.y)
+				end
+			end
+		end
+		self.lastGas = i.gas
+		self.lastReset = i.reset
+		self.lastStart = i.restart
+	end
+	function self.frame(dt, input)
+		-- Bound work on severe debugger stalls; dropped time is visible in telemetry.
+		local budget = math.min(dt, 0.25)
+		self.dropped += dt - budget
+		self.lag += budget
+		while self.lag + 1e-9 >= c.step do
+			self.lag -= c.step
+			self.tick(input())
+		end
+	end
+	function self.snapshot(mask)
+		local s = self.car
+		local r = self.race
+		local rank = R.ranking({
+			{
+				id = "driver",
+				status = if r.phase == "Countdown" then "Racing" else r.phase,
+				time = r.finish,
+				progress = R.progress(r, track.arcAt(s.x, s.z), track.length),
+			},
+		})
+		return {
+			tick = self.ticks,
+			epoch = self.epoch,
+			x = s.x,
+			y = s.y,
+			z = s.z,
+			yaw = s.yaw,
+			speed = math.sqrt(s.vx ^ 2 + s.vz ^ 2),
+			turn = s.turn,
+			steer = K.decode(mask).steer,
+			slip = s.slip,
+			drift = s.drifting,
+			charge = s.charge,
+			boost = s.kind,
+			air = not s.ground,
+			hits = self.hits,
+			resets = self.resets,
+			phase = r.phase,
+			clock = r.clock,
+			count = r.wait,
+			lap = r.lap,
+			laps = r.laps,
+			cp = r.next,
+			n = #r.gates,
+			rank = if rank[1].id == "driver" then 1 else 0,
+			progress = rank[1].progress,
+			finish = r.finish,
+			dropped = self.dropped,
+			wallAngle = s.wallAngle,
+			wallKeep = s.wallKeep,
+			wallSeen = s.wallStamp >= 0,
+		}
+	end
+	begin()
+	return self
+end
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="17">
+        <Properties>
+          <string name="Name">Track</string>
+          <string name="Source"><![CDATA[-- Geometry contract: XZ course in studs, increasing ordered arc distance. Render and solver share rails.
+local Track = {}
+function Track.build(width)
+	local pts = {}
+	local function pt(x, z)
+		table.insert(pts, { x = x, z = z })
+	end
+	pt(0, 0)
+	local poly = {
+		{ 0, 0, 0 },
+		{ 180, 0, 65 },
+		{ 238, 125, 53 },
+		{ 165, 260, 60 },
+		{ -20, 245, 65 },
+		{ -66, 152, 32 },
+		{
+			-185,
+			151,
+			36,
+		},
+		{
+			-225,
+			0,
+			68,
+		},
+	}
+	for i = 2, #poly do
+		local p, a, b = poly[i], poly[i - 1], poly[i % #poly + 1]
+		local function trim(q)
+			local x, z = q[1] - p[1], q[2] - p[2]
+			local d = math.sqrt(x * x + z * z)
+			return p[1] + p[3] * x / d, p[2] + p[3] * z / d
+		end
+		local ax, az = trim(a)
+		local bx, bz = trim(b)
+		for k = 0, 8 do
+			local t = k / 8
+			local j = 1 - t
+			pt(j * j * ax + 2 * t * j * p[1] + t * t * bx, j * j * az + 2 * t * j * p[2] + t * t * bz)
+		end
+	end
+	local segs, rails, gates = {}, {}, {}
+	local total = 0
+	for i, a in ipairs(pts) do
+		local b = pts[i % #pts + 1]
+		local dx, dz = b.x - a.x, b.z - a.z
+		local len = math.sqrt(dx * dx + dz * dz)
+		a.s = total
+		segs[i] = { a = a, b = b, dx = dx / len, dz = dz / len, len = len, s = total }
+		total += len
+	end
+	-- An up-ramp, short crest and descent. No flight input.
+	for _, p in ipairs(pts) do
+		p.y = 3 + math.clamp(math.min((p.s - total * 0.15) * 0.17, (total * 0.46 - p.s) * 0.24), 0, 18)
+	end
+	for i, p in ipairs(pts) do
+		local prev, cur = segs[(i - 2) % #pts + 1], segs[i]
+		local nx, nz = -(prev.dz + cur.dz), prev.dx + cur.dx
+		local k = width / (nx * -cur.dz + nz * cur.dx)
+		p.lx = p.x + nx * k
+		p.lz = p.z + nz * k
+		p.rx = p.x - nx * k
+		p.rz = p.z - nz * k
+	end
+	for _, s in ipairs(segs) do
+		for _, side in ipairs({ "l", "r" }) do
+			local ax, az = s.a[side .. "x"], s.a[side .. "z"]
+			local bx, bz = s.b[side .. "x"], s.b[side .. "z"]
+			table.insert(
+				rails,
+				{ ax = ax, az = az, bx = bx, bz = bz, ay = s.a.y, by = s.b.y, inside = if side == "l" then -1 else 1 }
+			)
+		end
+	end
+	local function nearest(x, z)
+		local best, bestT, dist = nil, 0, math.huge
+		for _, s in ipairs(segs) do
+			local t = math.clamp((x - s.a.x) * s.dx + (z - s.a.z) * s.dz, 0, s.len)
+			local d = (x - s.a.x - t * s.dx) ^ 2 + (z - s.a.z - t * s.dz) ^ 2
+			if d < dist then
+				best = s
+				bestT = t
+				dist = d
+			end
+		end
+		return best, bestT, dist
+	end
+	local function sample(arc)
+		arc = arc % total
+		for _, s in ipairs(segs) do
+			if arc <= s.s + s.len then
+				local t = arc - s.s
+				return {
+					x = s.a.x + t * s.dx,
+					z = s.a.z + t * s.dz,
+					y = s.a.y + (s.b.y - s.a.y) * t / s.len,
+					dx = s.dx,
+					dz = s.dz,
+					s = arc,
+					w = width,
+				}
+			end
+		end
+		error("arc outside course")
+	end
+	for i = 1, 8 do
+		gates[i] = sample(total * i / 8)
+	end
+	local function ground(x, z)
+		local s, t, d = nearest(x, z)
+		if d > (width + 2) ^ 2 then
+			return nil
+		end
+		return s.a.y + (s.b.y - s.a.y) * t / s.len
+	end
+	-- Earliest continuous disc vs capsule contact (strip + its two rounded ends).
+	local function sweep(x, z, dx, dz, r)
+		local best, nx, nz = 1, 0, 0
+		local vv = dx * dx + dz * dz
+
+		for _, w in ipairs(rails) do
+			if
+				math.max(x, x + dx) + r < math.min(w.ax, w.bx)
+				or math.min(x, x + dx) - r > math.max(w.ax, w.bx)
+				or math.max(z, z + dz) + r < math.min(w.az, w.bz)
+				or math.min(z, z + dz) - r > math.max(w.az, w.bz)
+			then
+				continue
+			end
+			local ax, az = w.bx - w.ax, w.bz - w.az
+			local length = math.sqrt(ax * ax + az * az)
+			ax /= length
+			az /= length
+			local px, pz = x - w.ax, z - w.az
+			local normal = -az * px + ax * pz
+			local vn = -az * dx + ax * dz
+			-- Starting very near a seam can place us slightly inside its capsule.
+			-- Push position out at t=0, never count that displacement as race travel.
+			local proj = math.clamp(px * ax + pz * az, 0, length)
+			local ox, oz = px - proj * ax, pz - proj * az
+			local d = math.sqrt(ox * ox + oz * oz)
+			if d < r - 1e-8 then
+				local ix, iz = -az * (w.inside or 1), ax * (w.inside or 1)
+				if d > 1e-7 then
+					ix, iz = ox / d, oz / d
+					if proj > 0 and proj < length and w.inside and normal * w.inside < 0 then
+						ix, iz = -az * w.inside, ax * w.inside
+					end
+				end
+				return w.ax + proj * ax + (r + 0.002) * ix, w.az + proj * az + (r + 0.002) * iz, ix, iz, true, 0
+			end
+			if vv < 1e-14 then
+				continue
+			end
+			for _, sign in ipairs({ -1, 1 }) do
+				if vn * sign >= -1e-9 then
+					continue
+				end
+				local t = (r * sign - normal) / vn
+				local a = (px + dx * t) * ax + (pz + dz * t) * az
+				if t >= 0 and t < best and a >= 0 and a <= length then
+					best = t
+					nx = -az * sign
+					nz = ax * sign
+				end
+			end
+			for j = 0, 1 do
+				local ex, ez = x - (w.ax + j * (w.bx - w.ax)), z - (w.az + j * (w.bz - w.az))
+				local b = ex * dx + ez * dz
+				local disc = b * b - vv * (ex * ex + ez * ez - r * r)
+				if b < 0 and disc >= 0 then
+					local t = (-b - math.sqrt(disc)) / vv
+					if t >= 0 and t < best then
+						best = t
+						nx = (ex + dx * t) / r
+						nz = (ez + dz * t) / r
+					end
+				end
+			end
+		end
+		return x + dx * best + 0.002 * nx, z + dz * best + 0.002 * nz, nx, nz, best < 1, best
+	end
+	return {
+		length = total,
+		width = width,
+		segments = segs,
+		rails = rails,
+		gates = gates,
+		sample = sample,
+		ground = ground,
+		sweep = sweep,
+		arcAt = function(x, z)
+			local s, t = nearest(x, z)
+			return s.s + t
+		end,
+	}
+end
+return Track
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="18">
+        <Properties>
+          <string name="Name">Tune</string>
+          <string name="Source"><![CDATA[--!strict
+-- Laboratory units: studs, seconds and radians. No retail-game constants.
+return table.freeze({
+	id = "Kestrel-G0",
+	step = 1 / 60,
+	top = 99,
+	reverse = 22,
+	acceleration = 47,
+	brake = 72,
+	drag = 0.0034,
+	rolling = 2.8,
+	grip = 8.5,
+	slideGrip = 1.75,
+	steering = 1.5,
+	slideSteering = 2.14,
+	entry = 23,
+	exit = 13,
+	minSlip = 0.035,
+	chargeRate = 0.96,
+	boostTime = 1.55,
+	boostTop = 134,
+	boostAccel = 76,
+	instantTime = 0.36,
+	instantWindow = 0.30,
+	launchTime = 0.52,
+	launchWindow = 0.20,
+	hover = 2.4,
+	gravity = 82,
+	radius = 2.25,
+	wallSweeps = 5,
+	wallScrub = 0.15,
+	wallRebound = 0.16,
+	wallBreakSpeed = 28,
+	wallBreakAngle = 0.55,
+	wallCrawlSteer = 1,
+	wallSteerGrace = 0.40,
+	wallAlign = 2.4,
+	wallDriftAlign = 1.25,
+	halfWidth = 20,
+	laps = 6,
+	timeout = 240,
+	countdown = 3,
+})
+]]></string>
+        </Properties>
+      </Item>
+    </Item>
+  </Item>
+  <Item class="ServerScriptService" referent="19">
+    <Properties>
+      <string name="Name">ServerScriptService</string>
+    </Properties>
+    <Item class="Folder" referent="20">
+      <Properties>
+        <string name="Name">Foundry</string>
+      </Properties>
+      <Item class="Script" referent="21">
+        <Properties>
+          <string name="Name">Director</string>
+          <token name="RunContext">0</token>
+          <string name="Source"><![CDATA[local run = game:GetService("RunService")
+if not run:IsStudio() or not script.Parent:FindFirstChild("CandidateOnly") then
+	return
+end
+local rs = game:GetService("ReplicatedStorage")
+local players = game:GetService("Players")
+local http = game:GetService("HttpService")
+players.CharacterAutoLoads = false
+local common = rs:WaitForChild("GR_Phase1")
+local lib = rs:WaitForChild("Foundry")
+local base, drive, race, keys, session =
+	require(common.Tune),
+	require(common.Driving),
+	require(common.Race),
+	require(common.Controls),
+	require(common.Session)
+local course, league, fleet = require(lib.Course), require(lib.League), require(lib.Fleet)
+drive = require(lib.SurfaceDrive)(drive, course)
+local circuits = { Loop = course.build(require(common.Track), false), Run = course.build(require(common.Track), true) }
+local net = Instance.new("Folder")
+net.Name = "FoundryNet"
+local function remote(name)
+	local e = Instance.new("RemoteEvent")
+	e.Name = name
+	e.Parent = net
+	return e
+end
+local cmd, input, news, frames = remote("Command"), remote("Input"), remote("State"), remote("Frame")
+local profiles, clients, rooms, matches, bests = {}, {}, {}, {}, {}
+local adapter
+local allow = script.Parent:GetAttribute("PrivateQAPlaceId")
+if type(allow) == "number" and allow > 0 and game.PlaceId == allow then
+	adapter = require(script.Parent.PrivateProfiles).new(
+		game:GetService("DataStoreService"):GetDataStore("GR_FOUNDRY_PRIVATE_QA_1"),
+		os.time,
+		http:GenerateGUID(false),
+		task.wait
+	)
+end
+local store = require(lib.DevStore).new(fleet, adapter)
+local loading = {}
+local function save(id)
+	local p = profiles[id]
+	if not p then
+		return false
+	end
+	local ok, err = pcall(store.save, id, p)
+	if not ok then
+		warn("[GR] UNSAVED " .. id .. " " .. tostring(err))
+	end
+	return ok
+end
+local seqId = 0
+local function info(p)
+	local c = clients[p]
+	local room = c.room and rooms[c.room]
+	news:FireClient(p, {
+		stage = c.stage,
+		craft = c.craft,
+		course = c.course,
+		mode = c.mode,
+		room = room and #room.list or 0,
+		host = room and room.list[1] == p,
+		profile = (function()
+			local src = profiles[p.UserId]
+			return {
+				credits = src.credits,
+				owned = src.owned,
+				xp = src.xp,
+				grade = src.grade,
+				level = src.level,
+				parts = src.parts,
+				skin = src.skin,
+			}
+		end)(),
+		notice = c.notice,
+	})
+	c.notice = nil
+end
+local function notice(p, msg)
+	clients[p].notice = msg
+	info(p)
+end
+local function removeRoom(p)
+	local c = clients[p]
+	local r = rooms[c.room]
+	if r then
+		local k = table.find(r.list, p)
+		if k then
+			table.remove(r.list, k)
+		end
+		if #r.list == 0 then
+			rooms[c.room] = nil
+		else
+			for _, v in ipairs(r.list) do
+				info(v)
+			end
+		end
+	end
+	c.room = nil
+end
+local function leave(p)
+	local c = clients[p]
+	if not c then
+		return
+	end
+	removeRoom(p)
+	if c.match then
+		local m = matches[c.match]
+		if m and m.entries[tostring(p.UserId)] then
+			m.entries[tostring(p.UserId)].left = true
+		end
+	end
+	c.stage = "Lobby"
+	c.match = nil
+	c.mask = 0
+	table.clear(c.queue)
+end
+local function init(p)
+	if clients[p] or loading[p] then
+		return
+	end
+	loading[p] = true
+	local ok, profile = pcall(store.load, p.UserId)
+	loading[p] = nil
+	if not ok then
+		p:Kick("테스트 프로필을 열 수 없습니다. 잠시 후 다시 시도하세요.")
+		return
+	end
+	profiles[p.UserId] = profile
+	clients[p] = {
+		stage = "Lobby",
+		craft = profile.active,
+		course = "Loop",
+		mode = "Trial",
+		mask = 0,
+		seq = -1,
+		queue = {},
+		credit = 48,
+		last = os.clock(),
+		lastCmd = -1,
+	}
+end
+local function start(ps, mode, trackKey)
+	local ids = {}
+	for _, p in ipairs(ps) do
+		table.insert(ids, p.UserId)
+	end
+	if not fleet.roster(mode, ids, profiles) then
+		notice(ps[1], "개인전 2–8명 · 팀전 4/6/8명 · 랭크는 같은 등급")
+		return
+	end
+	seqId += 1
+	local uid = http:GenerateGUID(false)
+	local t = circuits[trackKey]
+	local m = {
+		uid = uid,
+		entries = {},
+		t = t,
+		mode = mode,
+		key = trackKey,
+		age = 0,
+		tick = 0,
+		acc = 0,
+		record = {},
+		ghost = nil,
+	}
+	matches[uid] = m
+	local function entrant(id, p, craft, profile, i, bot)
+		local cfg = fleet.tune(base, profile, craft, mode == "Rank")
+		cfg.laps = if trackKey == "Run" then 1 else 6
+		cfg.timeout = 320
+		local sim = session(drive, race, keys, cfg, t)
+		if t.sprint then
+			sim.race.mode = "Segment"
+		end
+		local at = t.sample(0)
+		local off = ((i - 1) % 2 - 0.5) * 6
+		sim.car.x += -at.dz * off - at.dx * math.floor((i - 1) / 2) * 7
+		sim.car.z += at.dx * off - at.dz * math.floor((i - 1) / 2) * 7
+		local e = {
+			id = id,
+			p = p,
+			craft = craft,
+			sim = sim,
+			cfg = cfg,
+			skin = profile.skin,
+			trail = profile.trail,
+			bot = bot,
+			award = false,
+			gate = 0,
+		}
+		if mode == "Team" or mode == "TeamItem" then
+			e.team = (i - 1) % 2 + 1
+		end
+		m.entries[id] = e
+		sim.policy = function(speed)
+			return if speed > 55 and speed < 80 then fleet.craft[craft].special else 0
+		end
+		return e
+	end
+	for i, p in ipairs(ps) do
+		local c = clients[p]
+		c.room = nil
+		c.stage = "Race"
+		c.match = uid
+		c.mask = 0
+		table.clear(c.queue)
+		entrant(tostring(p.UserId), p, c.craft, profiles[p.UserId], i, false)
+		info(p)
+	end
+	if mode == "Practice" then
+		entrant("pace", nil, "Iris", fleet.profile(), 2, true)
+	end
+	if mode == "Trial" then
+		m.ghost = bests[tostring(ids[1]) .. trackKey]
+	end
+end
+cmd.OnServerEvent:Connect(function(p, op, v)
+	init(p)
+	local c = clients[p]
+	if not c then
+		return
+	end
+	local now = os.clock()
+	if type(op) ~= "string" or now - c.lastCmd < 0.10 then
+		return
+	end
+	c.lastCmd = now
+	if op == "Hello" then
+		info(p)
+		return
+	end
+	if op == "Leave" then
+		leave(p)
+		info(p)
+		return
+	end
+	if op == "Item" and c.match then
+		local m = matches[c.match]
+		if m and (m.mode == "Item" or m.mode == "TeamItem") then
+			league.item(m.entries[tostring(p.UserId)], m.entries, m.age)
+		end
+		return
+	end
+	if c.stage == "Queue" and op == "Start" then
+		local r = rooms[c.room]
+		if r and r.list[1] == p then
+			local ids = {}
+			for _, q in ipairs(r.list) do
+				table.insert(ids, q.UserId)
+			end
+			if fleet.roster(c.mode, ids, profiles) then
+				rooms[c.room] = nil
+				start(r.list, c.mode, c.course)
+			else
+				notice(p, "시작 인원 부족 · 팀전은 양팀 동수")
+			end
+		end
+		return
+	end
+	if c.stage ~= "Lobby" then
+		return
+	end
+	if op == "Craft" and type(v) == "string" and fleet.craft[v] then
+		if fleet.switch(profiles[p.UserId], v) then
+			c.craft = v
+		else
+			c.notice = "두 번 완주하여 턴 해금"
+		end
+	elseif op == "Course" and (v == "Loop" or v == "Run") then
+		c.course = v
+	elseif op == "Mode" and table.find({ "Trial", "Practice", "Speed", "Item", "Team", "TeamItem", "Rank" }, v) then
+		c.mode = v
+	elseif op == "Shop" and type(v) == "table" then
+		fleet.shop(profiles[p.UserId], v[1], v[2], math.random())
+	elseif op == "Join" then
+		if c.mode == "Trial" or c.mode == "Practice" then
+			start({ p }, c.mode, c.course)
+			return
+		end
+		local k = c.mode .. ":" .. c.course .. (if c.mode == "Rank" then ":" .. profiles[p.UserId].grade else "")
+		local r = rooms[k] or { list = {} }
+		rooms[k] = r
+		if #r.list >= 8 then
+			return
+		end
+		table.insert(r.list, p)
+		c.room = k
+		c.stage = "Queue"
+		if #r.list == 8 then
+			rooms[k] = nil
+			start(r.list, c.mode, c.course)
+		else
+			for _, q in ipairs(r.list) do
+				info(q)
+			end
+		end
+		return
+	else
+		return
+	end
+	info(p)
+end)
+input.OnServerEvent:Connect(function(p, seq, mask)
+	local c = clients[p]
+	if not c or c.stage ~= "Race" or c.credit < 1 or not keys.valid(seq, mask, c.seq) or mask >= 128 then
+		return
+	end
+	c.credit -= 1
+	c.seq = seq
+	c.last = os.clock()
+	if #c.queue < 12 and (#c.queue == 0 and c.mask or c.queue[#c.queue]) ~= mask then
+		table.insert(c.queue, mask)
+	end
+end)
+local function tick(m)
+	m.tick += 1
+	m.age += base.step
+	local alive = 0
+	local cars = {}
+	for _, e in pairs(m.entries) do
+		if not e.left then
+			if not e.bot then
+				alive += 1
+			end
+			local c = e.p and clients[e.p]
+			local mask = 0
+			if e.bot then
+				mask = league.pilot(e.sim, m.t)
+			elseif c then
+				c.credit = math.min(48, c.credit + 45 / 60)
+				if os.clock() - c.last > 0.65 then
+					table.clear(c.queue)
+					c.mask = 0
+				end
+				if #c.queue > 0 then
+					c.mask = table.remove(c.queue, 1)
+				end
+				mask = c.mask
+			end
+			local old = e.sim.car.kind
+			e.sim.tick(mask)
+			local car = e.sim.car
+			if (e.slow or 0) > m.age then
+				car.vx *= 0.986
+				car.vz *= 0.986
+			end
+			if m.mode == "Team" and car.kind == "Boost" and old ~= "Boost" then
+				for _, mate in pairs(m.entries) do
+					if mate ~= e and mate.team == e.team and not mate.left then
+						mate.sim.car.charge = math.min(1, mate.sim.car.charge + 0.12)
+					end
+				end
+			end
+			if (m.mode == "Item" or m.mode == "TeamItem") and e.sim.race.passed > e.gate then
+				e.gate = e.sim.race.passed
+				e.item = e.item or (if e.gate % 2 == 0 then "Shield" else "Pulse")
+			end
+			if e.sim.race.phase == "Racing" then
+				table.insert(cars, car)
+			end
+		end
+	end
+	if alive == 0 then
+		return false
+	end
+	for i = 1, #cars do
+		for j = i + 1, #cars do
+			league.bump(cars[i], cars[j])
+		end
+	end
+	if m.tick % 3 ~= 0 then
+		return true
+	end
+	local order = league.order(m.entries, m.t, race)
+	local poses = {}
+	local stamp = workspace:GetServerTimeNow() - m.acc
+	local scores = league.teamPoints(order, m.entries)
+	for rank, row in ipairs(order) do
+		local e = m.entries[row.id]
+		local s = e.sim.snapshot(0)
+		local car = e.sim.car
+		local gx, gz = course.grade(s.x, s.z)
+		s.pitch = math.atan(gx * math.cos(s.yaw) + gz * math.sin(s.yaw))
+		s.roll = -math.clamp(s.slip * 0.38, -0.17, 0.17)
+		s.vx = car.vx
+		s.vy = car.vy
+		s.vz = car.vz
+		s.stamp = stamp
+		s.rank = rank
+		s.id = row.id
+		s.team = e.team
+		s.model = e.craft
+		s.skin = e.skin
+		s.trail = e.trail
+		s.item = e.item
+		s.shield = (e.shield or 0) > m.age
+		if not e.left then
+			table.insert(poses, s)
+		end
+		if e.p and not e.left and s.phase == "Finished" and not e.award then
+			e.award = true
+			fleet.award(profiles[e.p.UserId], m.uid, rank)
+			if m.mode == "Trial" then
+				local key = row.id .. m.key
+				if not bests[key] or s.finish < bests[key].time then
+					bests[key] = { time = s.finish, poses = m.record }
+				end
+			end
+		end
+	end
+	if m.mode == "Trial" and poses[1] and poses[1].phase == "Racing" and m.tick % 6 == 0 then
+		local s = poses[1]
+		table.insert(m.record, { s.x, s.y, s.z, s.yaw })
+	end
+	local ghost = m.ghost and m.ghost.poses[math.floor(math.max(0, m.age - base.countdown) * 10) + 1]
+	for _, e in pairs(m.entries) do
+		if e.p and not e.left then
+			local car = table.clone(e.sim.car)
+			car.path = nil
+			frames:FireClient(e.p, {
+				match = m.uid,
+				id = e.id,
+				mode = m.mode,
+				course = m.key,
+				poses = poses,
+				body = car,
+				ghost = ghost,
+				scores = scores,
+				credits = profiles[e.p.UserId].credits,
+				ack = clients[e.p].seq,
+				cfg = e.cfg,
+			})
+		end
+	end
+	return true
+end
+players.PlayerAdded:Connect(init)
+for _, p in ipairs(players:GetPlayers()) do
+	init(p)
+end
+players.PlayerRemoving:Connect(function(p)
+	leave(p)
+	if profiles[p.UserId] then
+		if save(p.UserId) and adapter then
+			local ok, err = pcall(adapter.release, p.UserId)
+			if not ok then
+				warn(err)
+			end
+		end
+		profiles[p.UserId] = nil
+	end
+	clients[p] = nil
+end)
+run.Heartbeat:Connect(function(dt)
+	for id, m in pairs(matches) do
+		m.acc += math.min(dt, 0.2)
+		while m.acc >= base.step do
+			m.acc -= base.step
+			if not tick(m) then
+				matches[id] = nil
+				break
+			end
+		end
+	end
+end)
+if adapter then
+	task.spawn(function()
+		while true do
+			task.wait(35)
+			for id in pairs(profiles) do
+				save(id)
+			end
+		end
+	end)
+	game:BindToClose(function()
+		for id in pairs(profiles) do
+			if save(id) then
+				pcall(adapter.release, id)
+			end
+		end
+	end)
+end
+net.Parent = rs
+print("[GR] FOUNDRY READY | Studio candidate | profile adapter active")
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="22">
+        <Properties>
+          <string name="Name">PrivateProfiles</string>
+          <string name="Source"><![CDATA[-- Opt-in for an owner's separate private QA place only; candidate contains no allowlisted PlaceId.
+-- Lease identity and version fence stale concurrent writers. A failed call never certifies a save.
+local M = {}
+function M.new(ds, clock, token, waitFn)
+	local prefix = "pilot:"
+	local api = {}
+	local function update(id, fn)
+		local err = ""
+		for n = 1, 3 do
+			local ok, result = pcall(function()
+				return ds:UpdateAsync(prefix .. id, fn)
+			end)
+			if ok then
+				return result
+			end
+			err = tostring(result)
+			if n < 3 then
+				waitFn(n * 0.3)
+			end
+		end
+		error("private QA store unavailable: " .. err)
+	end
+	function api.get(id)
+		local now = clock()
+		local row = update(id, function(v)
+			if v and (v.version ~= 1 or (v.owner ~= token and (v.expires or 0) > now)) then
+				return nil
+			end
+			return { version = 1, owner = token, expires = now + 120, profile = v and v.profile }
+		end)
+		assert(row and row.owner == token, "private QA profile busy or unsupported")
+		return row.profile
+	end
+	function api.put(id, p)
+		local row = update(id, function(v)
+			if not v or v.owner ~= token then
+				return nil
+			end
+			return { version = 1, owner = token, expires = clock() + 120, profile = p }
+		end)
+		assert(row and row.owner == token, "private QA lease lost")
+	end
+	function api.release(id)
+		update(id, function(v)
+			if not v or v.owner ~= token then
+				return nil
+			end
+			return { version = 1, expires = 0, profile = v.profile }
+		end)
+	end
+	return api
+end
+return M
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="BoolValue" referent="23">
+        <Properties>
+          <string name="Name">CandidateOnly</string>
+          <bool name="Value">true</bool>
+        </Properties>
+      </Item>
+    </Item>
+  </Item>
+  <Item class="StarterPlayer" referent="24">
+    <Properties>
+      <string name="Name">StarterPlayer</string>
+    </Properties>
+    <Item class="StarterPlayerScripts" referent="25">
+      <Properties>
+        <string name="Name">StarterPlayerScripts</string>
+      </Properties>
+      <Item class="Folder" referent="26">
+        <Properties>
+          <string name="Name">Foundry</string>
+        </Properties>
+        <Item class="LocalScript" referent="27">
+          <Properties>
+            <string name="Name">Flight</string>
+            <string name="Source"><![CDATA[if not game:GetService("RunService"):IsStudio() or not script.Parent:FindFirstChild("CandidateOnly") then
+	return
+end
+local run = game:GetService("RunService")
+local rs = game:GetService("ReplicatedStorage")
+local uis = game:GetService("UserInputService")
+local cas = game:GetService("ContextActionService")
+local player = game:GetService("Players").LocalPlayer
+local net = rs:WaitForChild("FoundryNet")
+local cmd, input, news, frames = net.Command, net.Input, net.State, net.Frame
+local common = rs:WaitForChild("GR_Phase1")
+local lib = rs:WaitForChild("Foundry")
+local C, K, D = require(common.Tune), require(common.Controls), require(common.Driving)
+local A, T, F, P, N =
+	require(lib.Art), require(lib.Course), require(lib.Fleet), require(lib.Presentation), require(lib.Predict)
+D = require(lib.SurfaceDrive)(D, T)
+local view = require(script.Parent.MeshView)
+local route = { Loop = T.build(require(common.Track), false), Run = T.build(require(common.Track), true) }
+local V = Vector3.new
+local function color(r, g, b)
+	return Color3.fromRGB(r, g, b)
+end
+local moveGates
+local stage = "Loading"
+local group
+local last
+local me
+local buffers = {}
+local bodies = {}
+local templates = {}
+local snap
+local prediction = N.new()
+local mask, seq = 0, 0
+local cfg = C
+local t = route.Loop
+local mid
+local camera = 1
+local screen = Instance.new("ScreenGui")
+screen.Name = "FoundryFlight"
+screen.ResetOnSpawn = false
+screen.Parent = player:WaitForChild("PlayerGui")
+local function ui(class, parent, x, y, w, h, txt)
+	local v = Instance.new(class)
+	v.Position = UDim2.fromScale(x, y)
+	v.Size = UDim2.fromScale(w, h)
+	v.BorderSizePixel = 0
+	v.BackgroundColor3 = color(20, 33, 40)
+	v.BackgroundTransparency = 0.08
+	if class == "TextButton" or class == "TextLabel" then
+		v.Text = txt or ""
+		v.TextColor3 = color(221, 241, 227)
+		v.Font = Enum.Font.GothamMedium
+		v.TextScaled = true
+		v.TextWrapped = true
+		local cs = Instance.new("UITextSizeConstraint")
+		cs.MinTextSize = 9
+		cs.MaxTextSize = 20
+		cs.Parent = v
+	end
+	v.Parent = parent
+	return v
+end
+local function btn(parent, x, y, w, h, txt, fn)
+	local b = ui("TextButton", parent, x, y, w, h, txt)
+	b.Activated:Connect(fn)
+	return b
+end
+local lobby = ui("Frame", screen, 0.06, 0.12, 0.48, 0.76)
+local function title(parent, x, y, w, h, s)
+	local z = ui("TextLabel", parent, x, y, w, h, s)
+	z.BackgroundTransparency = 1
+	return z
+end
+title(lobby, 0.05, 0.035, 0.90, 0.07, "F I L A M E N T      /      F O U N D R Y   0 7")
+local head = title(lobby, 0.05, 0.107, 0.9, 0.12, "궤도 주조소   /   비행 차고")
+local opts = {
+	Trial = "타임어택",
+	Practice = "연습 · 페이스 기체",
+	Speed = "개인 스피드",
+	Team = "팀 스피드",
+	Item = "개인 아이템",
+	TeamItem = "팀 아이템",
+	Rank = "동급 랭크",
+}
+local function cycle(list, key)
+	return list[(table.find(list, key) or 0) % #list + 1]
+end
+local function send(op, arg)
+	cmd:FireServer(op, arg)
+end
+local mode = btn(lobby, 0.05, 0.27, 0.9, 0.09, "모드", function()
+	if last then
+		send("Mode", cycle({ "Trial", "Practice", "Speed", "Team", "Item", "TeamItem", "Rank" }, last.mode))
+	end
+end)
+local course = btn(lobby, 0.05, 0.38, 0.9, 0.09, "코스", function()
+	if last then
+		send("Course", cycle({ "Loop", "Run" }, last.course))
+	end
+end)
+local craft = btn(lobby, 0.05, 0.49, 0.9, 0.09, "기체", function()
+	if last then
+		local list = if last.profile.owned.Tern then F.ids else { "Sable", "Iris" }
+		send("Craft", cycle(list, last.craft))
+	end
+end)
+local garage = ui("Frame", screen, 0.56, 0.12, 0.40, 0.76)
+garage.Visible = false
+local details = title(garage, 0.06, 0.03, 0.88, 0.27, "")
+local part = 1
+local selectPart
+selectPart = btn(garage, 0.06, 0.32, 0.88, 0.09, "부품  /  drive", function()
+	part = part % 6 + 1
+	selectPart.Text = "부품  /  " .. F.parts[part]
+end)
+btn(garage, 0.06, 0.43, 0.88, 0.09, "선택 부품 강화  ·  60 CR", function()
+	send("Shop", { "Part", part })
+end)
+btn(garage, 0.06, 0.54, 0.88, 0.09, "레벨 강화  ·  80 CR", function()
+	send("Shop", { "Level" })
+end)
+btn(garage, 0.06, 0.65, 0.88, 0.10, "승급 65% · Lv3 · 실패해도 120 CR 소비", function()
+	send("Shop", { "Promote" })
+end)
+btn(garage, 0.06, 0.77, 0.88, 0.09, "도장 변경", function()
+	send("Shop", { "Skin" })
+end)
+btn(garage, 0.06, 0.88, 0.60, 0.07, "시즌 보상 · 75 XP", function()
+	send("Shop", { "Season" })
+end)
+btn(garage, 0.69, 0.88, 0.25, 0.07, "닫기", function()
+	garage.Visible = false
+end)
+btn(lobby, 0.05, 0.60, 0.9, 0.09, "정비 및 도장", function()
+	garage.Visible = not garage.Visible
+end)
+local launch = btn(lobby, 0.05, 0.72, 0.9, 0.12, "출 격", function()
+	send(if stage == "Queue" then "Start" else "Join")
+end)
+launch.BackgroundColor3 = color(138, 69, 41)
+local hint = title(lobby, 0.05, 0.86, 0.9, 0.10, "")
+local cancel = btn(lobby, 0.55, 0.14, 0.4, 0.09, "대기 취소", function()
+	send("Leave")
+end)
+cancel.Visible = false
+local hud = ui("Frame", screen, 0, 0, 1, 1)
+hud.BackgroundTransparency = 1
+hud.Visible = false
+local timer = ui("TextLabel", hud, 0.25, 0.01, 0.5, 0.065, "")
+local tach = ui("TextLabel", hud, 0.02, 0.76, 0.29, 0.12, "")
+local notice = ui("TextLabel", hud, 0.32, 0.29, 0.36, 0.13, "")
+local map = ui("Frame", hud, 0.825, 0.03, 0.155, 0.23)
+local dots = {}
+local tip = ui("TextLabel", hud, 0.80, 0.265, 0.19, 0.055, "")
+local function mapxy(x, z)
+	return (x + 485) / 930, (z + 270) / 620
+end
+for i = 1, #t.sections - 1, 2 do
+	local p = t.sections[i]
+	local x, y = mapxy(p.x, p.z)
+	local d = ui("Frame", map, x, y, 0.027, 0.024)
+	d.BackgroundColor3 = color(95, 124, 121)
+end
+local result = ui("Frame", hud, 0.28, 0.26, 0.44, 0.40)
+local resultText = title(result, 0.06, 0.08, 0.88, 0.46, "")
+local retry = false
+btn(result, 0.05, 0.62, 0.43, 0.23, "다시 경기", function()
+	retry = true
+	send("Leave")
+end)
+btn(result, 0.52, 0.62, 0.43, 0.23, "차고 복귀", function()
+	retry = false
+	send("Leave")
+end)
+result.Visible = false
+local trace = title(hud, 0.03, 0.10, 0.42, 0.13, "")
+trace.Visible = false
+local settings = ui("Frame", screen, 0.21, 0.14, 0.58, 0.69)
+settings.Visible = false
+local config = table.clone(K.defaults)
+local binding = nil
+local keysUI = {}
+local function transmit()
+	seq += 1
+	input:FireServer(seq, mask)
+	N.key(prediction, workspace:GetServerTimeNow(), mask)
+end
+local function clear()
+	mask = 0
+	transmit()
+end
+local function toggle()
+	settings.Visible = not settings.Visible
+	binding = nil
+	clear()
+end
+local bits = { Gas = 1, Brake = 2, Left = 4, Right = 8, Drift = 16, Boost = 32, Reset = 64 }
+local function action(a, down)
+	if stage ~= "Race" or settings.Visible then
+		return
+	end
+	if bits[a] then
+		local b = if down then bit32.bor(mask, bits[a]) else bit32.band(mask, bit32.bnot(bits[a]))
+		if b ~= mask then
+			mask = b
+			transmit()
+		end
+	elseif down then
+		if a == "Camera" then
+			camera = camera % 3 + 1
+		elseif a == "Trace" then
+			trace.Visible = not trace.Visible
+		elseif a == "Restart" and result.Visible then
+			retry = true
+			send("Leave")
+		end
+	end
+end
+local function bind()
+	for _, a in ipairs(K.order) do
+		cas:UnbindAction("GR" .. a)
+		cas:BindActionAtPriority("GR" .. a, function(_, st)
+			if binding or uis:GetFocusedTextBox() or stage ~= "Race" then
+				return Enum.ContextActionResult.Pass
+			end
+			if a == "Settings" and st == Enum.UserInputState.Begin then
+				toggle()
+			else
+				action(a, st == Enum.UserInputState.Begin)
+			end
+			return Enum.ContextActionResult.Sink
+		end, false, 4100, Enum.KeyCode[config[a]])
+	end
+end
+for i, a in ipairs(K.order) do
+	keysUI[a] = btn(
+		settings,
+		0.04 + ((i - 1) % 2) * 0.47,
+		0.08 + math.floor((i - 1) / 2) * 0.12,
+		0.44,
+		0.1,
+		a .. " : " .. config[a],
+		function()
+			binding = a
+			keysUI[a].Text = "키 입력…"
+		end
+	)
+end
+btn(settings, 0.05, 0.83, 0.42, 0.12, "차고로 이탈", function()
+	settings.Visible = false
+	send("Leave")
+end)
+btn(settings, 0.53, 0.83, 0.42, 0.12, "닫기", toggle)
+uis.InputBegan:Connect(function(io, gp)
+	if binding and io.UserInputType == Enum.UserInputType.Keyboard then
+		if io.KeyCode ~= Enum.KeyCode.X and K.bind(config, binding, io.KeyCode.Name) then
+			keysUI[binding].Text = binding .. " : " .. config[binding]
+			binding = nil
+			bind()
+		end
+	elseif not gp and not settings.Visible and stage == "Race" and io.KeyCode == Enum.KeyCode.X then
+		send("Item")
+	end
+end)
+btn(hud, 0.01, 0.015, 0.105, 0.055, "설정 K", toggle)
+local use = btn(hud, 0.73, 0.84, 0.24, 0.08, "아이템 X", function()
+	send("Item")
+end)
+local function touch(a, x, y, label)
+	local b = ui("TextButton", hud, x, y, 0.105, 0.095, label)
+	local held
+	b.InputBegan:Connect(function(io)
+		if io.UserInputType == Enum.UserInputType.Touch and not held then
+			held = io
+			action(a, true)
+		end
+	end)
+	uis.InputEnded:Connect(function(io)
+		if io == held then
+			held = nil
+			action(a, false)
+		end
+	end)
+end
+if uis.TouchEnabled then
+	for _, k in ipairs({
+		{ "Left", 0.02, 0.89, "◀" },
+		{ "Right", 0.135, 0.89, "▶" },
+		{ "Gas", 0.88, 0.87, "가속" },
+		{ "Brake", 0.765, 0.87, "제동" },
+		{ "Drift", 0.65, 0.87, "슬립" },
+		{ "Boost", 0.535, 0.87, "니트로" },
+		{ "Reset", 0.42, 0.87, "복구" },
+	}) do
+		touch(table.unpack(k))
+	end
+	use.Position = UDim2.fromScale(0.73, 0.74)
+end
+uis.WindowFocusReleased:Connect(clear)
+bind()
+local function template(id)
+	if not templates[id] then
+		templates[id] = view.mesh(id, A.ship(id), A.colors, nil)
+	end
+	return templates[id]
+end
+local function body(id, craftId, skin, trail)
+	if not bodies[id] then
+		local m = template(craftId):Clone()
+		m.Name = "Pilot_" .. id
+		for _, p in ipairs(m:GetChildren()) do
+			if p:IsA("BasePart") then
+				if id == "ghost" then
+					p.Transparency = math.max(p.Transparency, 0.65)
+				elseif p.Name == "gold" and skin == 2 then
+					p.Color = color(89, 225, 203)
+				elseif p.Name == "gold" and skin == 3 then
+					p.Color = color(220, 116, 194)
+				end
+			end
+		end
+		if id ~= "display" and id ~= "ghost" then
+			for _, side in ipairs({ -1, 1 }) do
+				local tr = Instance.new("Trail")
+				for j = 0, 1 do
+					local a = Instance.new("Attachment")
+					a.Position = V(side * 1.57, (j - 0.5) * 0.43, 3.43)
+					a.Parent = m.PrimaryPart
+					if j == 0 then
+						tr.Attachment0 = a
+					else
+						tr.Attachment1 = a
+					end
+				end
+				tr.Color = ColorSequence.new(
+					if trail == "Amber" then color(255, 192, 66) else color(99, 255, 215),
+					color(44, 107, 200)
+				)
+				tr.Lifetime = 0.17
+				tr.Enabled = false
+				tr.Name = "Wake"
+				tr.Parent = m.PrimaryPart
+			end
+		end
+		m.Parent = workspace
+		bodies[id] = m
+	end
+	return bodies[id]
+end
+local function clean()
+	for _, m in pairs(bodies) do
+		m:Destroy()
+	end
+	for _, d in pairs(dots) do
+		d:Destroy()
+	end
+	table.clear(dots)
+	table.clear(bodies)
+	table.clear(buffers)
+	snap = nil
+	me = nil
+	group = nil
+	mid = nil
+	prediction = N.new()
+	mask = 0
+end
+local function pose(m, x, y, z, yaw, pitch, roll)
+	local pos = V(x, y, z)
+	m:PivotTo(CFrame.lookAt(pos, pos + V(math.cos(yaw), 0, math.sin(yaw))) * CFrame.Angles(pitch, 0, roll))
+end
+local function step(s, b)
+	D.step(s, K.decode(b), cfg, C.step, t.ground, t.sweep, function(v)
+		return if v > 55 and v < 80 then F.craft[last.craft].special else 0
+	end)
+end
+news.OnClientEvent:Connect(function(s)
+	last = s
+	stage = s.stage
+	lobby.Visible = stage ~= "Race"
+	hud.Visible = not lobby.Visible
+	settings.Visible = false
+	garage.Visible = garage.Visible and stage == "Lobby"
+	if stage ~= "Race" then
+		clean()
+	end
+	mode.Text = "방식    /    " .. opts[s.mode]
+	course.Text = "항로    /    "
+		.. (if s.course == "Loop" then "주조소 순환 · 6랩" else "화물 수송로 · 구간")
+	craft.Text = "기체    /    " .. F.craft[s.craft].title
+	head.Text = if stage == "Queue"
+		then "출격 대기   " .. s.room .. " / 8"
+		else "궤도 주조소   /   비행 차고"
+	cancel.Visible = stage == "Queue"
+	launch.Text = if stage == "Queue" then (if s.host then "방장 출발" else "방장 대기") else "출 격"
+	hint.Text = s.notice
+		or (
+			if s.mode == "Trial" or s.mode == "Practice"
+				then "개인 출격   /   ↑ 가속 · ← → 조향 · Shift 드리프트"
+				else "개인 2–8인 · 팀전 4/6/8인 · AI 충원 없음"
+		)
+	details.Text = string.format(
+		"%s   ·   Lv.%d   ·   %d CR\nXP %d   /   부품 %s",
+		F.grades[s.profile.grade],
+		s.profile.level,
+		s.profile.credits,
+		s.profile.xp,
+		table.concat(s.profile.parts, " / ")
+	)
+	if retry and stage == "Lobby" then
+		retry = false
+		task.delay(0.18, function()
+			if stage == "Lobby" then
+				send("Join")
+			end
+		end)
+	end
+end)
+-- Optional owner-imported original cue kit. No fabricated asset IDs.
+local audio = rs:FindFirstChild("FoundryCues")
+local prevCue
+local function cue(name)
+	local sound = audio and audio:FindFirstChild(name)
+	if sound and sound:IsA("Sound") then
+		game:GetService("SoundService"):PlayLocalSound(sound)
+	end
+end
+frames.OnClientEvent:Connect(function(packet)
+	if stage ~= "Race" then
+		return
+	end
+	if group ~= packet.match then
+		clean()
+		group = packet.match
+		t = route[packet.course]
+		if moveGates then
+			moveGates(t)
+		end
+	end
+	cfg = packet.cfg
+	local seen = {}
+	for _, s in ipairs(packet.poses) do
+		seen[s.id] = true
+		buffers[s.id] = buffers[s.id] or P.new()
+		P.push(buffers[s.id], s)
+		if s.id == packet.id then
+			me = s
+			N.accept(prediction, packet.body, s, workspace:GetServerTimeNow(), mask, step)
+		end
+	end
+	for id in pairs(buffers) do
+		if not seen[id] then
+			buffers[id] = nil
+			if bodies[id] then
+				bodies[id]:Destroy()
+				bodies[id] = nil
+			end
+			if dots[id] then
+				dots[id]:Destroy()
+				dots[id] = nil
+			end
+		end
+	end
+	snap = packet
+	if not me then
+		return
+	end
+	if prevCue and prevCue.match == packet.match then
+		if prevCue.phase == "Countdown" and me.phase == "Racing" then
+			cue("Launch")
+		elseif me.phase == "Finished" and prevCue.phase ~= "Finished" then
+			cue("Finish")
+		elseif me.boost ~= "None" and prevCue.boost == "None" then
+			cue("Boost")
+		elseif me.cp ~= prevCue.cp then
+			cue("Gate")
+		end
+	end
+	prevCue = { match = packet.match, phase = me.phase, boost = me.boost, cp = me.cp }
+	timer.Text = string.format(
+		"%02d:%05.2f     •     LAP  %d/%d     •     POS  %d/%d",
+		me.clock // 60,
+		me.clock % 60,
+		me.lap,
+		me.laps,
+		me.rank,
+		#packet.poses
+	)
+	tach.Text = string.format(
+		"%03d  stud/s   /   %s\nNITRO  %d%%   ·   %s",
+		me.speed,
+		if me.drift then "SLIDE" else "DRIVE",
+		me.charge * 100,
+		me.boost
+	)
+	notice.Visible = me.phase == "Countdown" or me.phase == "Racing" and me.clock < 0.7
+	notice.Text = if me.phase == "Countdown" then tostring(math.ceil(me.count)) else "GO"
+	result.Visible = me.phase == "Finished" or me.phase == "DNF"
+	resultText.Text = string.format(
+		"%s    %d위\n%.2f s   ·   %d CR%s",
+		me.phase,
+		me.rank,
+		me.clock,
+		packet.credits,
+		if me.team then string.format("   팀 %d:%d", packet.scores[1], packet.scores[2]) else ""
+	)
+	use.Visible = packet.mode == "Item" or packet.mode == "TeamItem"
+	use.Text = me.item or "다음 게이트"
+	local a = t.arcAt(me.x, me.z)
+	local near, far = t.sample(a + 6), t.sample(a + 82)
+	local bend = near.dx * far.dz - near.dz * far.dx
+	tip.Text = string.format(
+		"G%02d    %s",
+		me.cp,
+		if bend > 0.18 then "우회전 ›" elseif bend < -0.18 then "‹ 좌회전" else "직선 ↑"
+	)
+end)
+local function mark(id, x, z, own)
+	if not dots[id] then
+		dots[id] = ui("Frame", map, 0, 0, 0.045, 0.045)
+		dots[id].BackgroundColor3 = if own then color(255, 175, 66) else color(76, 255, 219)
+	end
+	local a, b = mapxy(x, z)
+	dots[id].Position = UDim2.fromScale(a, b)
+end
+local time = 0
+local garageCraft
+local nextLog = 0
+local lastVy = 0
+-- Load before joining or receiving race packets. No render callback performs mesh generation.
+for _, id in ipairs(F.ids) do
+	template(id)
+end
+moveGates = view.world(route.Loop, A, T, require(lib.Scenery), workspace)
+send("Hello")
+task.spawn(function()
+	while not last do
+		task.wait(2)
+		if not last then
+			send("Hello")
+		end
+	end
+end)
+run:BindToRenderStep("FoundryFlight", Enum.RenderPriority.Camera.Value + 1, function(dt)
+	local cam = workspace.CurrentCamera
+	if not cam then
+		return
+	end
+	cam.CameraType = Enum.CameraType.Scriptable
+	local now = workspace:GetServerTimeNow()
+	if stage ~= "Race" or not me or not snap then
+		local id = if last then last.craft else "Sable"
+		if garageCraft ~= id or not bodies.display then
+			if bodies.display then
+				bodies.display:Destroy()
+				bodies.display = nil
+			end
+			garageCraft = id
+		end
+		pose(body("display", id, if last then last.profile.skin else 1), -6, 5, 0, now * 0.21, 0, 0)
+		cam.CFrame = CFrame.lookAt(V(12, 10, 22), V(-11, 4, -2))
+		cam.FieldOfView = 52
+		return
+	end
+	if bodies.display then
+		bodies.display:Destroy()
+		bodies.display = nil
+	end
+	time += dt
+	if time > 0.20 then
+		time = 0
+		transmit()
+	end
+	for _, s in ipairs(snap.poses) do
+		local q
+		if s.id == me.id then
+			q = N.pose(prediction, now, step)
+			local gx, gz = T.grade(q.x, q.z)
+			q.pitch = math.atan(gx * math.cos(q.yaw) + gz * math.sin(q.yaw))
+			q.roll = -math.clamp(q.slip * 0.38, -0.17, 0.17)
+			q.speed = math.sqrt(q.vx ^ 2 + q.vz ^ 2)
+		else
+			q = P.at(buffers[s.id], now)
+		end
+		if q then
+			local m = body(s.id, s.model, s.skin, s.trail)
+			pose(m, q.x, q.y, q.z, q.yaw, q.pitch, q.roll)
+			for _, v in ipairs(m.PrimaryPart:GetChildren()) do
+				if v:IsA("Trail") then
+					v.Enabled = s.boost ~= "None" or s.shield == true
+				end
+			end
+			mark(s.id, q.x, q.z, s.id == me.id)
+			if s.id == me.id then
+				local cf = m:GetPivot()
+				local dist = ({ 16, 10, 22 })[camera]
+				local anchor = cf.Position
+				local dir = cf.LookVector
+				local goal = anchor - dir * dist + V(0, dist * 0.39, 0)
+				mid = if mid and (mid - goal).Magnitude < 35 then mid:Lerp(goal, 1 - math.exp(-dt * 15)) else goal
+				local focus = anchor + dir * 5 + V(0, 0.7, 0)
+				cam.CFrame = CFrame.lookAt(mid, focus)
+				cam.Focus = CFrame.new(focus)
+				cam.FieldOfView = 70 + math.min(8, q.speed / 16)
+				if trace.Visible and now >= nextLog then
+					nextLog = now + 0.1
+					local gx, gz = T.grade(q.x, q.z)
+					local n = V(-gx, 1, -gz).Unit
+					local look = cam.CFrame.LookVector
+					print(
+						string.format(
+							"GR_RENDER,%.6f,%.6f,%.6f,%.4f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%s,%.4f,%.4f,%.4f,%.2f,%.2f,%.2f,%.3f,%.3f,%.3f",
+							now,
+							s.stamp,
+							dt,
+							prediction.error or 0,
+							q.x,
+							q.y,
+							q.z,
+							q.vx,
+							q.vy,
+							q.vz,
+							q.yaw,
+							(q.vy - lastVy) / math.max(0.001, dt),
+							tostring(s.hits),
+							n.X,
+							n.Y,
+							n.Z,
+							mid.X,
+							mid.Y,
+							mid.Z,
+							look.X,
+							look.Y,
+							look.Z
+						)
+					)
+				end
+				lastVy = q.vy
+				if trace.Visible then
+					trace.Text = string.format(
+						"frame %.1f ms   sample age %.0f ms\ncorrection %.2f stud  ·  contact %d\nxyz %.1f %.1f %.1f   yaw %.2f",
+						dt * 1000,
+						(now - s.stamp) * 1000,
+						prediction.error or 0,
+						s.hits,
+						q.x,
+						q.y,
+						q.z,
+						q.yaw
+					)
+				end
+			end
+		end
+	end
+	local g = snap.ghost
+	if g then
+		pose(body("ghost", last.craft, 1), g[1], g[2], g[3], g[4], 0, 0)
+	elseif bodies.ghost then
+		bodies.ghost:Destroy()
+		bodies.ghost = nil
+	end
+end)
+]]></string>
+          </Properties>
+        </Item>
+        <Item class="ModuleScript" referent="28">
+          <Properties>
+            <string name="Name">MeshView</string>
+            <string name="Source"><![CDATA[local asset = game:GetService("AssetService")
+local V = Vector3.new
+local View = {}
+local meshOK = true
+local function paint(p, col, mat)
+	p.Anchored = true
+	p.CanCollide = false
+	p.CanTouch = false
+	p.CanQuery = false
+	p.Color = Color3.fromRGB(table.unpack(col[mat]))
+	p.Material = if mat == "lamp"
+		then Enum.Material.Neon
+		elseif mat == "metal" or mat == "gold" then Enum.Material.Metal
+		else Enum.Material.SmoothPlastic
+end
+local function wedge(a, b, c, parent, col, mat)
+	local ab, ac, bc = b - a, c - a, c - b
+	if ab:Dot(ab) > ac:Dot(ac) and ab:Dot(ab) > bc:Dot(bc) then
+		c, a = a, c
+	elseif ac:Dot(ac) > bc:Dot(bc) then
+		a, b = b, a
+	end
+	ab, ac, bc = b - a, c - a, c - b
+	local cross = ac:Cross(ab)
+	if cross.Magnitude < 0.00001 then
+		return
+	end
+	local right, back = cross.Unit, bc.Unit
+	local up = back:Cross(right)
+	for k = 1, 2 do
+		local endp = if k == 1 then b else c
+		local len = math.abs((endp - a):Dot(back))
+		if len < 0.001 then
+			continue
+		end
+		local w = Instance.new("WedgePart")
+		paint(w, col, mat)
+		w.Name = mat
+		w.Size = V(0.05, math.max(0.05, math.abs(ab:Dot(up))), math.max(0.05, len))
+		w.CFrame =
+			CFrame.fromMatrix((a + endp) / 2, if k == 1 then right else -right, up, if k == 1 then back else -back)
+		w.Parent = parent
+	end
+end
+local function group(parent, faces, verts, col, mat)
+	if meshOK then
+		local em
+		local ok, err = pcall(function()
+			em = assert(asset:CreateEditableMesh(), "EditableMesh unavailable")
+			local map = {}
+			local lo, hi = V(math.huge, math.huge, math.huge), V(-math.huge, -math.huge, -math.huge)
+			for _, f in ipairs(faces) do
+				for j = 1, 3 do
+					local p = verts[f[j]]
+					lo = lo:Min(p)
+					hi = hi:Max(p)
+				end
+			end
+			local mid = (lo + hi) / 2
+			for _, f in ipairs(faces) do
+				for j = 1, 3 do
+					local i = f[j]
+					if not map[i] then
+						map[i] = em:AddVertex(verts[i] - mid)
+					end
+				end
+				em:AddTriangle(map[f[1]], map[f[2]], map[f[3]])
+			end
+			local p = asset:CreateMeshPartAsync(Content.fromObject(em))
+			paint(p, col, mat)
+			p.Name = mat
+			p.CFrame = CFrame.new(mid)
+			p.Parent = parent
+		end)
+		if ok then
+			return
+		end
+		if em then
+			em:Destroy()
+		end
+		meshOK = false
+		warn("[GR] Local mesh unavailable; using authored triangles: " .. tostring(err))
+	end
+	for _, f in ipairs(faces) do
+		wedge(verts[f[1]], verts[f[2]], verts[f[3]], parent, col, mat)
+	end
+end
+function View.mesh(name, data, col, parent)
+	local m = Instance.new("Model")
+	m.Name = name
+	local root = Instance.new("Part")
+	root.Name = "Origin"
+	root.Size = V(0.1, 0.1, 0.1)
+	root.Transparency = 1
+	paint(root, col, "metal")
+	root.Parent = m
+	m.PrimaryPart = root
+	local groups, points = {}, {}
+	for i, p in ipairs(data.v) do
+		points[i] = V(table.unpack(p))
+	end
+	for _, f in ipairs(data.faces) do
+		groups[f[4]] = groups[f[4]] or {}
+		table.insert(groups[f[4]], f)
+	end
+	for mat, faces in pairs(groups) do
+		group(m, faces, points, col, mat)
+	end
+	m.Parent = parent
+	return m
+end
+function View.world(t, Art, Course, props, parent)
+	local world = Instance.new("Folder")
+	world.Name = "OrbitalFoundry"
+	world.Parent = parent
+	if meshOK then
+		View.mesh("Basin", Art.basin(), Art.colors, world)
+	else
+		local floor = Instance.new("Part")
+		paint(floor, Art.colors, "dust")
+		floor.Name = "BasinFloor"
+		floor.Size = V(1480, 4, 1152)
+		floor.CFrame = CFrame.new(0, -14, 0)
+		floor.Parent = world
+	end
+	View.mesh("KilnRibbon", Art.road(t, Course.surface), Art.colors, world)
+	for _, v in ipairs(props(t)) do
+		local p = Instance.new(if v[10] == "crag" then "WedgePart" else "Part")
+		p.Name = v[1]
+		paint(p, Art.colors, v[8])
+		local cf = CFrame.new(v[2], v[3], v[4]) * CFrame.Angles(0, v[9], 0)
+		if v[10] == "tank" then
+			p.Shape = Enum.PartType.Cylinder
+			p.Size = V(v[6], v[5], v[7])
+			p.CFrame = cf * CFrame.Angles(0, 0, math.pi / 2)
+		else
+			p.Size = V(v[5], v[6], v[7])
+			p.CFrame = cf
+		end
+		p.Parent = world
+	end
+	local gates = {}
+	for i, g in ipairs(t.gates) do
+		local pole = Instance.new("Part")
+		paint(pole, Art.colors, "metal")
+		pole.Transparency = 1
+		pole.Position = V(g.x - g.dz * 24, g.y + 8, g.z + g.dx * 24)
+		pole.Parent = world
+		gates[i] = pole
+		local b = Instance.new("BillboardGui")
+		b.Adornee = pole
+		b.Size = UDim2.fromOffset(100, 30)
+		b.MaxDistance = 150
+		b.Parent = pole
+		local label = Instance.new("TextLabel")
+		label.Size = UDim2.fromScale(1, 1)
+		label.Text = if i == 8 then "FINISH" else string.format("SECTOR  %02d  ›", i)
+		label.TextScaled = true
+		label.Font = Enum.Font.GothamBold
+		label.BackgroundColor3 = Color3.fromRGB(22, 37, 42)
+		label.TextColor3 = Color3.fromRGB(119, 244, 214)
+		label.Parent = b
+	end
+	return function(course)
+		for i, g in ipairs(course.gates) do
+			gates[i].Position = V(g.x - g.dz * 24, g.y + 8, g.z + g.dx * 24)
+		end
+	end
+end
+return View
+]]></string>
+          </Properties>
+        </Item>
+        <Item class="BoolValue" referent="29">
+          <Properties>
+            <string name="Name">CandidateOnly</string>
+            <bool name="Value">true</bool>
+          </Properties>
+        </Item>
+      </Item>
+    </Item>
+  </Item>
+  <Item class="Workspace" referent="30">
+    <Properties>
+      <string name="Name">Workspace</string>
+      <bool name="NeedsPivotMigration">false</bool>
+    </Properties>
+    <Item class="Model" referent="31">
+      <Properties>
+        <string name="Name">FoundryGarage</string>
+        <bool name="NeedsPivotMigration">false</bool>
+      </Properties>
+      <Item class="Part" referent="32">
+        <Properties>
+          <string name="Name">Apron</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>0</X>
+            <Y>-2</Y>
+            <Z>0</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">2899782</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>105</X>
+            <Y>3</Y>
+            <Z>86</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="33">
+        <Properties>
+          <string name="Name">Flight plinth</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>-6</X>
+            <Y>0.25</Y>
+            <Z>0</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">4937557</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>17</X>
+            <Y>0.7</Y>
+            <Z>16</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="34">
+        <Properties>
+          <string name="Name">Bay0_-1</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>-28</X>
+            <Y>0</Y>
+            <Z>-9</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">15308353</Color3uint8>
+          <token name="Material">288</token>
+          <Vector3 name="size">
+            <X>3</X>
+            <Y>0.1</Y>
+            <Z>0.3</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="35">
+        <Properties>
+          <string name="Name">Bay0_1</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>-28</X>
+            <Y>0</Y>
+            <Z>9</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">15308353</Color3uint8>
+          <token name="Material">288</token>
+          <Vector3 name="size">
+            <X>3</X>
+            <Y>0.1</Y>
+            <Z>0.3</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="36">
+        <Properties>
+          <string name="Name">Bay1_-1</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>-22</X>
+            <Y>0</Y>
+            <Z>-9</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">15308353</Color3uint8>
+          <token name="Material">288</token>
+          <Vector3 name="size">
+            <X>3</X>
+            <Y>0.1</Y>
+            <Z>0.3</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="37">
+        <Properties>
+          <string name="Name">Bay1_1</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>-22</X>
+            <Y>0</Y>
+            <Z>9</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">15308353</Color3uint8>
+          <token name="Material">288</token>
+          <Vector3 name="size">
+            <X>3</X>
+            <Y>0.1</Y>
+            <Z>0.3</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="38">
+        <Properties>
+          <string name="Name">Bay2_-1</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>-16</X>
+            <Y>0</Y>
+            <Z>-9</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">15308353</Color3uint8>
+          <token name="Material">288</token>
+          <Vector3 name="size">
+            <X>3</X>
+            <Y>0.1</Y>
+            <Z>0.3</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="39">
+        <Properties>
+          <string name="Name">Bay2_1</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>-16</X>
+            <Y>0</Y>
+            <Z>9</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">15308353</Color3uint8>
+          <token name="Material">288</token>
+          <Vector3 name="size">
+            <X>3</X>
+            <Y>0.1</Y>
+            <Z>0.3</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="40">
+        <Properties>
+          <string name="Name">Bay3_-1</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>-10</X>
+            <Y>0</Y>
+            <Z>-9</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">15308353</Color3uint8>
+          <token name="Material">288</token>
+          <Vector3 name="size">
+            <X>3</X>
+            <Y>0.1</Y>
+            <Z>0.3</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="41">
+        <Properties>
+          <string name="Name">Bay3_1</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>-10</X>
+            <Y>0</Y>
+            <Z>9</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">15308353</Color3uint8>
+          <token name="Material">288</token>
+          <Vector3 name="size">
+            <X>3</X>
+            <Y>0.1</Y>
+            <Z>0.3</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="42">
+        <Properties>
+          <string name="Name">Bay4_-1</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>-4</X>
+            <Y>0</Y>
+            <Z>-9</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">15308353</Color3uint8>
+          <token name="Material">288</token>
+          <Vector3 name="size">
+            <X>3</X>
+            <Y>0.1</Y>
+            <Z>0.3</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="43">
+        <Properties>
+          <string name="Name">Bay4_1</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>-4</X>
+            <Y>0</Y>
+            <Z>9</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">15308353</Color3uint8>
+          <token name="Material">288</token>
+          <Vector3 name="size">
+            <X>3</X>
+            <Y>0.1</Y>
+            <Z>0.3</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="44">
+        <Properties>
+          <string name="Name">Bay5_-1</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>2</X>
+            <Y>0</Y>
+            <Z>-9</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">15308353</Color3uint8>
+          <token name="Material">288</token>
+          <Vector3 name="size">
+            <X>3</X>
+            <Y>0.1</Y>
+            <Z>0.3</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="45">
+        <Properties>
+          <string name="Name">Bay5_1</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>2</X>
+            <Y>0</Y>
+            <Z>9</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">15308353</Color3uint8>
+          <token name="Material">288</token>
+          <Vector3 name="size">
+            <X>3</X>
+            <Y>0.1</Y>
+            <Z>0.3</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="46">
+        <Properties>
+          <string name="Name">Bay6_-1</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>8</X>
+            <Y>0</Y>
+            <Z>-9</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">15308353</Color3uint8>
+          <token name="Material">288</token>
+          <Vector3 name="size">
+            <X>3</X>
+            <Y>0.1</Y>
+            <Z>0.3</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="47">
+        <Properties>
+          <string name="Name">Bay6_1</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>8</X>
+            <Y>0</Y>
+            <Z>9</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">15308353</Color3uint8>
+          <token name="Material">288</token>
+          <Vector3 name="size">
+            <X>3</X>
+            <Y>0.1</Y>
+            <Z>0.3</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="48">
+        <Properties>
+          <string name="Name">Bay7_-1</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>14</X>
+            <Y>0</Y>
+            <Z>-9</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">15308353</Color3uint8>
+          <token name="Material">288</token>
+          <Vector3 name="size">
+            <X>3</X>
+            <Y>0.1</Y>
+            <Z>0.3</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="49">
+        <Properties>
+          <string name="Name">Bay7_1</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>14</X>
+            <Y>0</Y>
+            <Z>9</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">15308353</Color3uint8>
+          <token name="Material">288</token>
+          <Vector3 name="size">
+            <X>3</X>
+            <Y>0.1</Y>
+            <Z>0.3</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="50">
+        <Properties>
+          <string name="Name">Bay8_-1</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>20</X>
+            <Y>0</Y>
+            <Z>-9</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">15308353</Color3uint8>
+          <token name="Material">288</token>
+          <Vector3 name="size">
+            <X>3</X>
+            <Y>0.1</Y>
+            <Z>0.3</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="51">
+        <Properties>
+          <string name="Name">Bay8_1</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>20</X>
+            <Y>0</Y>
+            <Z>9</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">15308353</Color3uint8>
+          <token name="Material">288</token>
+          <Vector3 name="size">
+            <X>3</X>
+            <Y>0.1</Y>
+            <Z>0.3</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="52">
+        <Properties>
+          <string name="Name">Bay9_-1</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>26</X>
+            <Y>0</Y>
+            <Z>-9</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">15308353</Color3uint8>
+          <token name="Material">288</token>
+          <Vector3 name="size">
+            <X>3</X>
+            <Y>0.1</Y>
+            <Z>0.3</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="53">
+        <Properties>
+          <string name="Name">Bay9_1</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>26</X>
+            <Y>0</Y>
+            <Z>9</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">15308353</Color3uint8>
+          <token name="Material">288</token>
+          <Vector3 name="size">
+            <X>3</X>
+            <Y>0.1</Y>
+            <Z>0.3</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="54">
+        <Properties>
+          <string name="Name">Spine0</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>-27</X>
+            <Y>6</Y>
+            <Z>-17</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">2899782</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>1.25</X>
+            <Y>14</Y>
+            <Z>2</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="55">
+        <Properties>
+          <string name="Name">Beacon0</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>-27</X>
+            <Y>11</Y>
+            <Z>-15.9</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">4255698</Color3uint8>
+          <token name="Material">288</token>
+          <Vector3 name="size">
+            <X>0.8</X>
+            <Y>2</Y>
+            <Z>0.3</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="56">
+        <Properties>
+          <string name="Name">Spine1</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>-15</X>
+            <Y>6</Y>
+            <Z>-17</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">2899782</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>1.25</X>
+            <Y>14</Y>
+            <Z>2</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="57">
+        <Properties>
+          <string name="Name">Beacon1</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>-15</X>
+            <Y>11</Y>
+            <Z>-15.9</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">4255698</Color3uint8>
+          <token name="Material">288</token>
+          <Vector3 name="size">
+            <X>0.8</X>
+            <Y>2</Y>
+            <Z>0.3</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="58">
+        <Properties>
+          <string name="Name">Spine2</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>-3</X>
+            <Y>6</Y>
+            <Z>-17</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">2899782</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>1.25</X>
+            <Y>14</Y>
+            <Z>2</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="59">
+        <Properties>
+          <string name="Name">Beacon2</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>-3</X>
+            <Y>11</Y>
+            <Z>-15.9</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">4255698</Color3uint8>
+          <token name="Material">288</token>
+          <Vector3 name="size">
+            <X>0.8</X>
+            <Y>2</Y>
+            <Z>0.3</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="60">
+        <Properties>
+          <string name="Name">Spine3</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>9</X>
+            <Y>6</Y>
+            <Z>-17</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">2899782</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>1.25</X>
+            <Y>14</Y>
+            <Z>2</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="61">
+        <Properties>
+          <string name="Name">Beacon3</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>9</X>
+            <Y>11</Y>
+            <Z>-15.9</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">4255698</Color3uint8>
+          <token name="Material">288</token>
+          <Vector3 name="size">
+            <X>0.8</X>
+            <Y>2</Y>
+            <Z>0.3</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="62">
+        <Properties>
+          <string name="Name">Spine4</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>21</X>
+            <Y>6</Y>
+            <Z>-17</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">2899782</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>1.25</X>
+            <Y>14</Y>
+            <Z>2</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="63">
+        <Properties>
+          <string name="Name">Beacon4</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>21</X>
+            <Y>11</Y>
+            <Z>-15.9</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">4255698</Color3uint8>
+          <token name="Material">288</token>
+          <Vector3 name="size">
+            <X>0.8</X>
+            <Y>2</Y>
+            <Z>0.3</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="64">
+        <Properties>
+          <string name="Name">Lintel</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>-3</X>
+            <Y>13</Y>
+            <Z>-17</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">2899782</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>53</X>
+            <Y>2.2</Y>
+            <Z>2</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="65">
+        <Properties>
+          <string name="Name">Architectural light</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>-3</X>
+            <Y>11.8</Y>
+            <Z>-16.6</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">4255698</Color3uint8>
+          <token name="Material">288</token>
+          <Vector3 name="size">
+            <X>48</X>
+            <Y>0.16</Y>
+            <Z>1</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="WedgePart" referent="66">
+        <Properties>
+          <string name="Name">Wing-1</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>-8</X>
+            <Y>3</Y>
+            <Z>8</Z>
+            <R00>0.97366637</R00>
+            <R01>0</R01>
+            <R02>-0.22797753</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>0.22797753</R20>
+            <R21>0</R21>
+            <R22>0.97366637</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">14013111</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>0.6</Y>
+            <Z>4</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="67">
+        <Properties>
+          <string name="Name">Thruster-1</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>-7.6</X>
+            <Y>3</Y>
+            <Z>9.5</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">4255698</Color3uint8>
+          <token name="Material">288</token>
+          <Vector3 name="size">
+            <X>0.6</X>
+            <Y>0.25</Y>
+            <Z>0.3</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="WedgePart" referent="68">
+        <Properties>
+          <string name="Name">Wing1</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>-4</X>
+            <Y>3</Y>
+            <Z>8</Z>
+            <R00>0.97366637</R00>
+            <R01>0</R01>
+            <R02>0.22797753</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0.22797753</R20>
+            <R21>0</R21>
+            <R22>0.97366637</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">14013111</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>1</X>
+            <Y>0.6</Y>
+            <Z>4</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="Part" referent="69">
+        <Properties>
+          <string name="Name">Thruster1</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>-4.4</X>
+            <Y>3</Y>
+            <Z>9.5</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">4255698</Color3uint8>
+          <token name="Material">288</token>
+          <Vector3 name="size">
+            <X>0.6</X>
+            <Y>0.25</Y>
+            <Z>0.3</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+      <Item class="WedgePart" referent="70">
+        <Properties>
+          <string name="Name">Model study</string>
+          <bool name="Anchored">true</bool>
+          <CoordinateFrame name="CFrame">
+            <X>-6</X>
+            <Y>3</Y>
+            <Z>7.8</Z>
+            <R00>1</R00>
+            <R01>0</R01>
+            <R02>0</R02>
+            <R10>0</R10>
+            <R11>1</R11>
+            <R12>0</R12>
+            <R20>-0</R20>
+            <R21>0</R21>
+            <R22>1</R22>
+          </CoordinateFrame>
+          <bool name="CanCollide">false</bool>
+          <bool name="CanQuery">false</bool>
+          <bool name="CanTouch">false</bool>
+          <Color3uint8 name="Color3uint8">2899782</Color3uint8>
+          <token name="Material">1088</token>
+          <Vector3 name="size">
+            <X>2.4</X>
+            <Y>0.85</Y>
+            <Z>6</Z>
+          </Vector3>
+        </Properties>
+      </Item>
+    </Item>
+  </Item>
+</roblox>
