@@ -6,21 +6,25 @@ def run(*cmd,capture=False):
  return sp.run(list(map(str,cmd)),check=True,text=True,stdout=sp.PIPE if capture else None).stdout
 def tool(k):return P('.tools')/k
 scripts=sorted(P('expanse').rglob('*.luau'))
-xtra=sorted(P('scripts').glob('meridian*.luau'))+[P('tests/meridian.luau')]
+xtra=sorted(P('scripts').glob('meridian*.luau'))+[P('tests/meridian.luau'),P('tests/chase_camera.luau')]
 run(tool('stylua'),'--check','--syntax','Luau','expanse',*xtra)
 run(tool('luau-analyze'),*scripts,*xtra)
 for p in scripts+xtra:sp.run([tool('luau-compile'),p],check=True,stdout=sp.DEVNULL)
+run('sha256sum','-c','evidence/meridian-sha256.txt') # Retain the owner's previous trial.
+camera=run(tool('luau'),'tests/chase_camera.luau',capture=True)
+camera+=run('python3','scripts/camera_fx_fixture.py',capture=True)
+print(camera);P('evidence/chase-camera.txt').write_text(camera)
 out=run(tool('luau'),'tests/meridian.luau',capture=True)+run(tool('luau'),'scripts/meridian_replay.luau',capture=True)+run('python3','scripts/meridian_room_fixture.py',capture=True)
-print(out);P('evidence/meridian-runs.txt').write_text(out)
-samples=run(tool('luau'),'scripts/meridian_motion.luau',capture=True);P('evidence/meridian-motion.csv').write_text(samples)
+print(out);assert P('evidence/meridian-runs.txt').read_text()==out, 'gameplay replay changed'
+samples=run(tool('luau'),'scripts/meridian_motion.luau',capture=True);assert P('evidence/meridian-motion.csv').read_text()==samples, 'motion baseline changed'
 rows=list(csv.DictReader(io.StringIO(samples)));assert len(rows)==36
 current=[r for r in rows if r['course']=='Meridian'];assert len(current)==18
 for r in current:
  assert float(r['new_display_vel_error'])<.16*float(r['old_display_vel_error']) and float(r['peak_local_correction'])<1.5,r
  if r['scenario']=='wall':assert int(r['wall_ticks'])>0
  if r['scenario']=='drift':assert int(r['drift_ticks'])>35
-for ext in ['rbxl','rbxlx']:run(tool('rojo'),'build','meridian.project.json','-o','build/GalacticRacing-Meridian.'+ext)
-xml=P('build/GalacticRacing-Meridian.rbxlx')
+for ext in ['rbxl','rbxlx']:run(tool('rojo'),'build','meridian.project.json','-o','build/GalacticRacing-Meridian-Camera.'+ext)
+xml=P('build/GalacticRacing-Meridian-Camera.rbxlx')
 manifest={};poses={}
 def visit(node,path=''):
  for item in node.findall('Item'):
@@ -34,7 +38,7 @@ visit(E.parse(xml).getroot());garage=json.loads(P('expanse/editor/Garage.model.j
 assert len(poses)==len(garage['Children'])
 for o in garage['Children']:assert all(math.isclose(a,b,abs_tol=.0006) for a,b in zip(poses[o['Name']],o['Properties']['CFrame']))
 with tempfile.TemporaryDirectory(dir='build') as td:
- f=P(td)/'check.json';run(tool('rbxmk'),'run','scripts/readplace.lua','build/GalacticRacing-Meridian.rbxl',f)
+ f=P(td)/'check.json';run(tool('rbxmk'),'run','scripts/readplace.lua','build/GalacticRacing-Meridian-Camera.rbxl',f)
  binary={r['path']:(r['kind'],r.get('source')) for r in json.loads(f.read_text())};assert manifest==binary
 expected=scripts+list(P('src/shared').glob('*.luau'))+[P('candidate/shared')/(n+'.luau') for n in ['Fleet','DevStore','Predict','Presentation']]+[P('candidate/server/PrivateProfiles.luau')]
 assert sorted(v[1] for v in manifest.values() if v[1])==sorted(p.read_text() for p in expected)

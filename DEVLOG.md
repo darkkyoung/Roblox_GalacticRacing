@@ -1,5 +1,8 @@
 # Development Log
 
+**2026-12-11 · Phase 2R-A.** 소유자가 Copper Meridian의 전반적인 방향에 만족했으며 기본 시점을 2~2.5배 가깝게, 가속·부스터 시 더 멀게 요청했다. 거리/FOV/가림 처리와 로컬 속도 효과를 교체했다. [수치·회귀 결과·실기 대기 항목](docs/MERIDIAN_CAMERA.md).
+
+
 **2026-12-10 · Phase 2R 구현.** D-048~052 적용. 물리·경로·차고를 분리한 2랩 염전 환경, 3종 기체, 열·펄스·능력 및 Blender 원본 인도. Sable 일반 조향: 140.29초(기본) / 134.06초(지름길). 고정틱 모의 시험, Blender 렌더, RBXL/XML 비교 수행. Studio 및 실기 FPS는 BLOCKED. [RBXL](build/GalacticRacing-Meridian.rbxl) · [RBXLX](build/GalacticRacing-Meridian.rbxlx) · [검증 결과](docs/MERIDIAN_REPORT.md) · [F5 시승표](docs/MERIDIAN_STUDIO.md)
 
 

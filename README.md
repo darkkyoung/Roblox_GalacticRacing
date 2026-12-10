@@ -1,5 +1,8 @@
 # Galactic Racing — Roblox
 
+**최신 시승 파일: [Copper Meridian Camera · RBXL](build/GalacticRacing-Meridian-Camera.rbxl)** · [RBXLX](build/GalacticRacing-Meridian-Camera.rbxlx) · [카메라 전후 비교 및 F5 검수표](docs/MERIDIAN_CAMERA.md). F5 → 출격. 기본 후방 9 stud, 일반 최고속도 16, 펄스 23, 지속 추진 28. 아래 Meridian은 비교용 이전 빌드다.
+
+
 **현재 시승판: Copper Meridian (Phase 2R)** · [RBXL](build/GalacticRacing-Meridian.rbxl) · [RBXLX](build/GalacticRacing-Meridian.rbxlx) · [검증 결과](docs/MERIDIAN_REPORT.md) · [F5 시승표](docs/MERIDIAN_STUDIO.md)
 
 Studio에서 RBXL을 열고 F5 → 출격. 2랩의 청록 기본선과 금색 지름길을 비교할 수 있다. 자유 탐사에서는 경로와 제한시간이 없다. 아래 Foundry/P1A/P1은 보존된 이전 후보들이다.

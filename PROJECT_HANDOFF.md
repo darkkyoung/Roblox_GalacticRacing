@@ -1,5 +1,8 @@
 # Galactic Racing — Phase 1 인수인계
 
+**현재 인계: [2R-A 카메라 후보](docs/MERIDIAN_CAMERA.md)**. 기준 시승 86dd46e5ac2016f0f79a6f8611f542f86f3db550, 지시문/PR 시작 HEAD 59297d68672d065f24dd640598b0595785f89d02. 기존 빌드 보존. 다음 관문: 원본/Camera를 같은 직선과 암주에서 F5 비교. 실기·출시 승인은 아직 없다.
+
+
 **현재 인계: Copper Meridian 2R, 시승 승인 대기.** PR #1의 구성 기준 `fcee7e7f2e387cfd6f8fb2edf35106c53d226c34`, 이전 시승 기준 `a70d680a5c8a4b6bc6b9a8e9be6fc946d948c30d`. 배포 식별자는 해당 PR 커밋과 evidence/meridian-sha256.txt를 사용한다. [RBXL](build/GalacticRacing-Meridian.rbxl) · [RBXLX](build/GalacticRacing-Meridian.rbxlx) · [검증 결과](docs/MERIDIAN_REPORT.md) · [F5 시승표](docs/MERIDIAN_STUDIO.md)
 
 다음 작업: Windows/macOS F5에서 초기 로딩·슬립·분기·반중력 지면·카메라를 먼저 검사하고 2인/4인/8인 세션을 확인한다. 실기 전 통과/출시로 판정하지 않는다.

@@ -1,5 +1,8 @@
 # Technical Design — v0.2
 
+**2R-A 카메라:** 예측된 바디의 실제 추진 상태 → 클라이언트 ChaseRig → CameraClearance → 로컬 Camera/SpeedFX. 권위 판정에는 피드백하지 않는다. [수치·설정·가림·검증](MERIDIAN_CAMERA.md).
+
+
 현재 2R 후보: `Course`가 지면·미분·암주·분기를 공유하고 `Sectors`가 순방향 증거면을 검증한다. `Arcade`는 트랙 방향을 입력받지 않는다. `Contact`는 잔여시간 스윕, `OpenSession`은 복구/종료를 담당한다. Foundry 예측·보간·프로필을 합성해 사용한다. [구현/오차/미검증 범위](MERIDIAN_REPORT.md).
 
 

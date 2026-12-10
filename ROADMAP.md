@@ -1,5 +1,8 @@
 # Galactic Racing Roadmap
 
+**2R-A**: 주행과 지형을 보존한 [동적 카메라 시승 후보](docs/MERIDIAN_CAMERA.md). 소유자 F5 검수 전 병합하지 않는다.
+
+
 **2R 구현 체크포인트: Copper Meridian 시승본 인도.** 넓은 지형/분기/세 기체/초열추진/자유 탐사와 기존 경기·차고가 연결되었다. 다음 관문은 [실기 시승](docs/MERIDIAN_STUDIO.md)과 주행감 승인이다. 과거 단계의 종료 조건은 역사로 남긴다.
 
 
