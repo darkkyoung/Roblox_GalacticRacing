@@ -1,5 +1,7 @@
 # Galactic Racing — Game Design Document v0.4
 
+후속 개발 후보는 [Orbital Foundry 통합 상태](FOUNDRY_VALIDATION.md)를 참조한다. 팀 점수·아이템·승급·보상은 시승용 임시값이며 기존 확정 결정과 구별한다.
+
 2026-12-10 · Phase 0.4 · 핵심 기획 확정 / 수치 및 후속 상세 설계 미확정
 
 ## 1. 비전 및 승인 사양

@@ -1,5 +1,7 @@
 # Technical Design — v0.2
 
+통합 후보: 기존 공통 주행/레이스 모듈을 수정하지 않고 별도 foundry.project.json에서 서버 Director, 폐곡선/해석 노면, 시간 버퍼·예측, 같은 정점의 Blender/Studio 렌더를 연결했다. [측정 결과 및 한계](FOUNDRY_VALIDATION.md).
+
 2026-12-10 · Phase 0.4 확정 방향 및 Phase 1 실행 설계
 
 ## 목표와 경계

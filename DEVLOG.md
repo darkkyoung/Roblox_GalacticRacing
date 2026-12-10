@@ -16,3 +16,6 @@
 
 ## 2026-12-10 — Phase 1A: 벽 스침과 정면 복구
 같은 PR의 원격 기준 0c8ca2a에서 시작해 bf1dd48 시승판을 보존했다. 접선 속도·잔여 틱을 살리고, 충격 세기에 따라 드리프트/순부 창을 처리하며 실제 이동 경로로 게이트를 검사한다. 실제 트랙 10° 가속의 1초 전진 거리 4.34 → 92.76 stud. 기존 17그룹·새 6그룹 및 비교 36쌍, 원인별 108회 통과. [보고서](docs/PHASE_1A_HANDLING_REPORT.md) · [새 빌드 시승표](docs/STUDIO_PHASE_1A.md). 새 Studio 실기 BLOCKED; 병합·게시·Phase 2 없음.
+
+## 2026-12-10 — Orbital Foundry 통합 후보
+PR #1 8d66b58에서 P1A 회귀를 보존. 증거: 48 stud/s 노면 중앙 가속도 RMS 18.20→1.25, 새 6랩/48게이트 완주, 모의 8인 4:4 및 별도 매치 완주/저장 어댑터. Blender 4.3.2에서 자체 기체 3종·환경·편집 원본·두 렌더를 생성. fal 계정은 연결되었지만 생성 불가로 비용 0. python3 scripts/check.py 및 scripts/check_foundry.py 수행. [결과/미실기](docs/FOUNDRY_VALIDATION.md). 새 Studio·실기 승인/출시 NO-GO.

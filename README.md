@@ -1,5 +1,9 @@
 # Galactic Racing — Roblox
 
+**현재 시승 후보: [Orbital Foundry RBXL](build/GalacticRacing-Foundry.rbxl)** · [XML](build/GalacticRacing-Foundry.rbxlx) · [시승 방법](docs/FOUNDRY_STUDIO.md) · [검증 결과](docs/FOUNDRY_VALIDATION.md) · [Blender 에셋](docs/FOUNDRY_ART.md). Studio F5 → 차고 → 출격. 아래 P1A/P1은 이전 빌드다.
+
+![Orbital Foundry · Blender 제작 렌더](art/Foundry-preview.jpg)
+
 **현재 시승판: [GalacticRacing-P1A.rbxl](build/GalacticRacing-P1A.rbxl)** — Studio에서 열고 F5. [XML](build/GalacticRacing-P1A.rbxlx) · [충돌 전후 비교](docs/PHASE_1A_HANDLING_REPORT.md) · [한 바퀴 시승표](docs/STUDIO_PHASE_1A.md). 아래 P1 파일은 비교용 원본이다.
 
 > Phase 1 · PC 단독 테스트 빌드 / 실제 Studio 검수·소유자 승인 대기

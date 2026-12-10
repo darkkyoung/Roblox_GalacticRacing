@@ -1,5 +1,7 @@
 # Galactic Racing — Phase 1 인수인계
 
+**최신: [Orbital Foundry 후보](build/GalacticRacing-Foundry.rbxl)**. 원격 main cef79d1, PR 작업 시작 8d66b58, 소유자 충돌 승인 기준 dc3d3ef. 같은 Draft PR의 최종 HEAD가 인도 기준이다. [검증/재현](docs/FOUNDRY_VALIDATION.md) · [F5/멀티 검수](docs/FOUNDRY_STUDIO.md). 아래 P1A와 P1은 보존된 기준선.
+
 **현재 인도판은 [P1A RBXL](build/GalacticRacing-P1A.rbxl)**. [전후 결과](docs/PHASE_1A_HANDLING_REPORT.md)와 [한 바퀴 A/B 절차](docs/STUDIO_PHASE_1A.md)를 먼저 확인한다. 다음 작업은 Windows/macOS Studio 시승과 소유자 판정이다. 아래는 P1 기준선 인수인계다.
 
 **상태: 테스트 빌드 제공, Phase 1 유지.** [Draft PR #1](https://github.com/darkkyoung/Roblox_GalacticRacing/pull/1), 브랜치 `phase/1-driving-race-core`; main 기준 `cef79d141ce6f08a93c015863d1cccacf308428f`. [검증된 실행 소스/빌드 SHA](https://github.com/darkkyoung/Roblox_GalacticRacing/commit/1f1cf6a6016ae6ee3aea4c0bbcc1030768bac03e): `1f1cf6a6016ae6ee3aea4c0bbcc1030768bac03e`. 전달 문서까지 포함한 최신 SHA는 PR Head에서 확인한다.

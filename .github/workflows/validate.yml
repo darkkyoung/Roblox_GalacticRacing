@@ -10,3 +10,5 @@ jobs:
       - run: python3 scripts/install.py
       - run: python3 scripts/check.py
       - run: git diff --exit-code -- evidence/handling.csv evidence/session.csv evidence/contact-ab.csv evidence/contact-ablation.csv
+      - run: python3 scripts/check_foundry.py
+      - run: git diff --exit-code -- evidence/foundry-motion.csv foundry.project.json candidate/editor/Garage.model.json
