@@ -1,5 +1,7 @@
 # Galactic Racing — Roblox
 
+**최신 시승: Grand Tour (Phase 3)** · [바로 여는 RBXL](build/GalacticRacing-GrandTour.rbxl) · [RBXLX](build/GalacticRacing-GrandTour.rbxlx) · [편집 원본](production/art) · [검증 보고서](docs/GRAND_TOUR.md) · [Studio 시승표](docs/GRAND_TOUR_STUDIO.md). F5 → 차고 → 항로·기체 → 출격. 아래 자료는 이전 시승판이다.
+
 **최신 시승 파일: [Copper Meridian Camera · RBXL](build/GalacticRacing-Meridian-Camera.rbxl)** · [RBXLX](build/GalacticRacing-Meridian-Camera.rbxlx) · [카메라 전후 비교 및 F5 검수표](docs/MERIDIAN_CAMERA.md). F5 → 출격. 기본 후방 9 stud, 일반 최고속도 16, 펄스 23, 지속 추진 28. 아래 Meridian은 비교용 이전 빌드다.
 
 

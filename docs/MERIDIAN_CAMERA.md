@@ -1,5 +1,7 @@
 # Copper Meridian · 2R-A 카메라 시승
 
+**후속 시승 기록:** 소유자는 기본 거리·속도 변화·코너링 안정성에 만족했다. Ctrl/Space 속도감은 보통, 흐림·주변 속도선은 불만족. [Grand Tour](GRAND_TOUR.md)는 렌즈·카메라 동역학을 그대로 두고 시각 및 청각 단서를 교체한다. 아래 수치는 2R-A 시점의 기록이다.
+
 [Studio용 RBXL](../build/GalacticRacing-Meridian-Camera.rbxl) · [XML](../build/GalacticRacing-Meridian-Camera.rbxlx) · [자동 계측](../evidence/chase-camera.txt) · [SHA256](../evidence/chase-camera-sha256.txt)
 
 소유자는 2R의 주행 방향을 긍정적으로 평가했지만 저속 기본 시점은 멀고 부스터가 일반 고속 주행처럼 보인다고 했다. 새 기본 후방 거리는 **20 → 9 stud**(기존의 45%). 아래 값은 장애물 없는 일반 가로 화면, 기본 카메라의 **수평 후방 거리**와 수직 FOV 목표다. 기체 중심과 카메라 사이의 3D 대각 거리가 아니다. 시승용 튜닝이므로 정식 출시 승인과 구분한다.
