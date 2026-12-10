@@ -47,3 +47,6 @@ with zipfile.ZipFile('art/Foundry-exports.zip') as z:
   assert all('POSITION' in p['attributes'] and 'NORMAL' in p['attributes'] and 'TEXCOORD_0' in p['attributes'] for m in desc['meshes'] for p in m['primitives'])
 print('PASS self-contained GLB meshes, normals and UVs; Studio import not executed')
 print('BLOCKED Studio F5, networked clients/devices, actual GPU performance, live Rojo sentinel and DataStore. No publish or purchase.')
+
+# The existing push/PR workflow also gates the successor while preserving the historical checks above.
+run("python3","scripts/check_meridian.py")

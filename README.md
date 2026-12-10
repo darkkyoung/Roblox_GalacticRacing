@@ -1,5 +1,10 @@
 # Galactic Racing — Roblox
 
+**현재 시승판: Copper Meridian (Phase 2R)** · [RBXL](build/GalacticRacing-Meridian.rbxl) · [RBXLX](build/GalacticRacing-Meridian.rbxlx) · [검증 결과](docs/MERIDIAN_REPORT.md) · [F5 시승표](docs/MERIDIAN_STUDIO.md)
+
+Studio에서 RBXL을 열고 F5 → 출격. 2랩의 청록 기본선과 금색 지름길을 비교할 수 있다. 자유 탐사에서는 경로와 제한시간이 없다. 아래 Foundry/P1A/P1은 보존된 이전 후보들이다.
+
+
 > **2026-12-10 — Phase 2R 방향 전환 (소유자 결정).** [새 작업 지시문](work/PHASE_2R_OPEN_TERRAIN.md)이 카트라이더 물리 재현 요구에 우선한다. 새 목표: Mario Kart World의 접근성/개방감과 Galactic Racer의 고속 지면 부양, 광대한 지형 및 분기 경로. 아래 기존 내용은 변경 전 기준이며 충돌하는 조작·물리·트랙 조건은 더 이상 필수가 아니다. 나머지 기획 유지.
 
 

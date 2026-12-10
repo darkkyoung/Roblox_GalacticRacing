@@ -1,5 +1,8 @@
 # Technical Design — v0.2
 
+현재 2R 후보: `Course`가 지면·미분·암주·분기를 공유하고 `Sectors`가 순방향 증거면을 검증한다. `Arcade`는 트랙 방향을 입력받지 않는다. `Contact`는 잔여시간 스윕, `OpenSession`은 복구/종료를 담당한다. Foundry 예측·보간·프로필을 합성해 사용한다. [구현/오차/미검증 범위](MERIDIAN_REPORT.md).
+
+
 > **2026-12-10 — Phase 2R 방향 전환 (소유자 결정).** [새 작업 지시문](../work/PHASE_2R_OPEN_TERRAIN.md)이 카트라이더 물리 재현 요구에 우선한다. 새 목표: Mario Kart World의 접근성/개방감과 Galactic Racer의 고속 지면 부양, 광대한 지형 및 분기 경로. 아래 기존 내용은 변경 전 기준이며 충돌하는 조작·물리·트랙 조건은 더 이상 필수가 아니다. 나머지 기획 유지.
 
 

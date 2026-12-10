@@ -1,5 +1,10 @@
 # Galactic Racing — Phase 1 인수인계
 
+**현재 인계: Copper Meridian 2R, 시승 승인 대기.** PR #1의 구성 기준 `fcee7e7f2e387cfd6f8fb2edf35106c53d226c34`, 이전 시승 기준 `a70d680a5c8a4b6bc6b9a8e9be6fc946d948c30d`. 배포 식별자는 해당 PR 커밋과 evidence/meridian-sha256.txt를 사용한다. [RBXL](build/GalacticRacing-Meridian.rbxl) · [RBXLX](build/GalacticRacing-Meridian.rbxlx) · [검증 결과](docs/MERIDIAN_REPORT.md) · [F5 시승표](docs/MERIDIAN_STUDIO.md)
+
+다음 작업: Windows/macOS F5에서 초기 로딩·슬립·분기·반중력 지면·카메라를 먼저 검사하고 2인/4인/8인 세션을 확인한다. 실기 전 통과/출시로 판정하지 않는다.
+
+
 > **2026-12-10 — Phase 2R 방향 전환 (소유자 결정).** [새 작업 지시문](work/PHASE_2R_OPEN_TERRAIN.md)이 카트라이더 물리 재현 요구에 우선한다. 새 목표: Mario Kart World의 접근성/개방감과 Galactic Racer의 고속 지면 부양, 광대한 지형 및 분기 경로. 아래 기존 내용은 변경 전 기준이며 충돌하는 조작·물리·트랙 조건은 더 이상 필수가 아니다. 나머지 기획 유지.
 
 

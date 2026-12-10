@@ -1,5 +1,8 @@
 # Galactic Racing Roadmap
 
+**2R 구현 체크포인트: Copper Meridian 시승본 인도.** 넓은 지형/분기/세 기체/초열추진/자유 탐사와 기존 경기·차고가 연결되었다. 다음 관문은 [실기 시승](docs/MERIDIAN_STUDIO.md)과 주행감 승인이다. 과거 단계의 종료 조건은 역사로 남긴다.
+
+
 > **2026-12-10 — Phase 2R 방향 전환 (소유자 결정).** [새 작업 지시문](work/PHASE_2R_OPEN_TERRAIN.md)이 카트라이더 물리 재현 요구에 우선한다. 새 목표: Mario Kart World의 접근성/개방감과 Galactic Racer의 고속 지면 부양, 광대한 지형 및 분기 경로. 아래 기존 내용은 변경 전 기준이며 충돌하는 조작·물리·트랙 조건은 더 이상 필수가 아니다. 나머지 기획 유지.
 
 
