@@ -1,5 +1,7 @@
 # Galactic Racing — Roblox
 
+**현재 시승판: [GalacticRacing-P1A.rbxl](build/GalacticRacing-P1A.rbxl)** — Studio에서 열고 F5. [XML](build/GalacticRacing-P1A.rbxlx) · [충돌 전후 비교](docs/PHASE_1A_HANDLING_REPORT.md) · [한 바퀴 시승표](docs/STUDIO_PHASE_1A.md). 아래 P1 파일은 비교용 원본이다.
+
 > Phase 1 · PC 단독 테스트 빌드 / 실제 Studio 검수·소유자 승인 대기
 
 **바로 주행:** [GalacticRacing-P1.rbxl](build/GalacticRacing-P1.rbxl)을 다운로드해 Studio에서 **F5**. 편집 모드에서는 빈 Place이며 Play에서만 전용 트랙과 기체를 생성한다. ↑ 가속, ←/→ 조향, ↓ 제동/후진, 왼쪽 Shift 드리프트, 왼쪽 Ctrl 니트로, R 복구, C 카메라, K 키 설정, T 계측, Enter 결과 후 재시작.

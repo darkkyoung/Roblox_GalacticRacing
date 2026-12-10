@@ -24,6 +24,9 @@ from course_plot import render
 render(env)
 for line in out.splitlines():
     if not line.startswith(('TRACE,','CSV,')): print(line,flush=True)
+run("luau","tests/wall_rules.luau")
+from compare import compare
+compare()
 for f in ('default','sandbox'):
     tree=json.loads(p(f+'.project.json').read_text())['tree']
     assert {k for k in tree if not k.startswith('$')}=={'ServerScriptService','ReplicatedStorage','StarterPlayer'}
@@ -46,9 +49,9 @@ with tempfile.TemporaryDirectory(dir='build') as tmp:
     tmp=p(tmp)
     run('rojo','build','default.project.json','-o',tmp/'managed.rbxlx')
     assert not any(k.endswith('.EnableTest') for k in manifest(tmp/'managed.rbxlx'))
-    for ext in ('rbxl','rbxlx'):run('rojo','build','sandbox.project.json','-o','build/GalacticRacing-P1.'+ext)
-    run('rbxmk','run','scripts/readplace.lua','build/GalacticRacing-P1.rbxl',tmp/'binary.json')
-    actual=manifest('build/GalacticRacing-P1.rbxlx')
+    for ext in ('rbxl','rbxlx'):run('rojo','build','sandbox.project.json','-o','build/GalacticRacing-P1A.'+ext)
+    run('rbxmk','run','scripts/readplace.lua','build/GalacticRacing-P1A.rbxl',tmp/'binary.json')
+    actual=manifest('build/GalacticRacing-P1A.rbxlx')
     binary=json.loads((tmp/'binary.json').read_text())
     for row in binary:
         k=row['path'];kind,source,value=actual[k];assert kind==row['kind']

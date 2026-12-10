@@ -74,6 +74,20 @@ function Race.advance(r: Run, dt: number, ax: number, az: number, bx: number, bz
 		r.phase = "DNF"
 	end
 end
+-- Use swept movement legs, not the chord between start and end or the skin offsets.
+function Race.advancePath(r: Run, path: { { ax: number, az: number, bx: number, bz: number, dt: number } }, y: number)
+	local passed = r.passed
+	for _, leg in ipairs(path) do
+		if leg.dt <= 0 then
+			continue
+		end
+		if passed == r.passed then
+			Race.advance(r, leg.dt, leg.ax, leg.az, leg.bx, leg.bz, y)
+		else
+			Race.advance(r, leg.dt, leg.bx, leg.bz, leg.bx, leg.bz, y)
+		end
+	end
+end
 function Race.progress(r: Run, arc: number, length: number)
 	if r.phase == "Finished" then
 		return r.passed

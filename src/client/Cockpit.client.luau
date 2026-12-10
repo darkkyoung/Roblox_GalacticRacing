@@ -211,13 +211,14 @@ event.OnClientEvent:Connect(function(s)
 		elseif s.phase == "DNF" then "DNF  ·  " .. config.Restart
 		else string.format("%.2f s  ·  %s", s.finish, config.Restart)
 	trace.Text = string.format(
-		"%s   yaw %.2f   slip %+.2f\nhits %d   resets %d   dropped %.3fs",
+		"%s   yaw %.2f   slip %+.2f\nhits %d   resets %d   dropped %.3fs\n%s",
 		cameras[cameraMode].name,
 		s.yaw,
 		s.slip,
 		s.hits,
 		s.resets,
-		s.dropped
+		s.dropped,
+		if s.wallSeen then string.format("Wall %.0f°   retained %.0f%%", s.wallAngle, s.wallKeep) else "Wall —"
 	)
 	if trace.Visible and s.tick >= nextTrace then
 		nextTrace = s.tick + 12

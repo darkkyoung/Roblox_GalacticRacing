@@ -1,5 +1,7 @@
 # Galactic Racing Roadmap
 
+Phase 1A: 벽 접촉 및 수동 복구를 구현하고 자동 검사했다. 소유자 시승 승인 전까지 Phase 1에 머문다. [검증](docs/PHASE_1A_HANDLING_REPORT.md)
+
 2026-12-10 · Phase 0.0~0.4 기획 방향 확정. Phase 1 독립 테스트 빌드·코어 검증 완료, Studio 시승 및 소유자 승인 대기. 후속 단계 순서는 제안.
 
 | Phase | 목표 | 종료 조건 |

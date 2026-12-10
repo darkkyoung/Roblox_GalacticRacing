@@ -66,7 +66,10 @@ function Track.build(width)
 		for _, side in ipairs({ "l", "r" }) do
 			local ax, az = s.a[side .. "x"], s.a[side .. "z"]
 			local bx, bz = s.b[side .. "x"], s.b[side .. "z"]
-			table.insert(rails, { ax = ax, az = az, bx = bx, bz = bz, ay = s.a.y, by = s.b.y })
+			table.insert(
+				rails,
+				{ ax = ax, az = az, bx = bx, bz = bz, ay = s.a.y, by = s.b.y, inside = if side == "l" then -1 else 1 }
+			)
 		end
 	end
 	local function nearest(x, z)
@@ -114,9 +117,7 @@ function Track.build(width)
 	local function sweep(x, z, dx, dz, r)
 		local best, nx, nz = 1, 0, 0
 		local vv = dx * dx + dz * dz
-		if vv < 1e-14 then
-			return x, z, 0, 0, false
-		end
+
 		for _, w in ipairs(rails) do
 			if
 				math.max(x, x + dx) + r < math.min(w.ax, w.bx)
@@ -133,6 +134,24 @@ function Track.build(width)
 			local px, pz = x - w.ax, z - w.az
 			local normal = -az * px + ax * pz
 			local vn = -az * dx + ax * dz
+			-- Starting very near a seam can place us slightly inside its capsule.
+			-- Push position out at t=0, never count that displacement as race travel.
+			local proj = math.clamp(px * ax + pz * az, 0, length)
+			local ox, oz = px - proj * ax, pz - proj * az
+			local d = math.sqrt(ox * ox + oz * oz)
+			if d < r - 1e-8 then
+				local ix, iz = -az * (w.inside or 1), ax * (w.inside or 1)
+				if d > 1e-7 then
+					ix, iz = ox / d, oz / d
+					if proj > 0 and proj < length and w.inside and normal * w.inside < 0 then
+						ix, iz = -az * w.inside, ax * w.inside
+					end
+				end
+				return w.ax + proj * ax + (r + 0.002) * ix, w.az + proj * az + (r + 0.002) * iz, ix, iz, true, 0
+			end
+			if vv < 1e-14 then
+				continue
+			end
 			for _, sign in ipairs({ -1, 1 }) do
 				if vn * sign >= -1e-9 then
 					continue
@@ -159,7 +178,7 @@ function Track.build(width)
 				end
 			end
 		end
-		return x + dx * best + 0.002 * nx, z + dz * best + 0.002 * nz, nx, nz, best < 1
+		return x + dx * best + 0.002 * nx, z + dz * best + 0.002 * nz, nx, nz, best < 1, best
 	end
 	return {
 		length = total,

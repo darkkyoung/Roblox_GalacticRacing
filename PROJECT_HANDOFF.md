@@ -1,5 +1,7 @@
 # Galactic Racing — Phase 1 인수인계
 
+**현재 인도판은 [P1A RBXL](build/GalacticRacing-P1A.rbxl)**. [전후 결과](docs/PHASE_1A_HANDLING_REPORT.md)와 [한 바퀴 A/B 절차](docs/STUDIO_PHASE_1A.md)를 먼저 확인한다. 다음 작업은 Windows/macOS Studio 시승과 소유자 판정이다. 아래는 P1 기준선 인수인계다.
+
 **상태: 테스트 빌드 제공, Phase 1 유지.** [Draft PR #1](https://github.com/darkkyoung/Roblox_GalacticRacing/pull/1), 브랜치 `phase/1-driving-race-core`; main 기준 `cef79d141ce6f08a93c015863d1cccacf308428f`. [검증된 실행 소스/빌드 SHA](https://github.com/darkkyoung/Roblox_GalacticRacing/commit/1f1cf6a6016ae6ee3aea4c0bbcc1030768bac03e): `1f1cf6a6016ae6ee3aea4c0bbcc1030768bac03e`. 전달 문서까지 포함한 최신 SHA는 PR Head에서 확인한다.
 
 1. [실행 파일](build/GalacticRacing-P1.rbxl)을 Studio에서 F5. 첫 화면의 3초 카운트다운부터 한 대로 진행한다. 실제 입력·화면·서버 부팅은 이 환경에서 실행하지 못했으므로 READY와 한 랩을 먼저 확인한다.

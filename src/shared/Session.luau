@@ -64,7 +64,11 @@ return function(D, R, K, c, track)
 				if s.collision then
 					self.hits += 1
 				end
-				R.advance(r, c.step, x, z, s.x, s.z, s.y)
+				if s.collision then
+					R.advancePath(r, s.path, s.y)
+				else
+					R.advance(r, c.step, x, z, s.x, s.z, s.y)
+				end
 			end
 		end
 		self.lastGas = i.gas
@@ -120,6 +124,9 @@ return function(D, R, K, c, track)
 			progress = rank[1].progress,
 			finish = r.finish,
 			dropped = self.dropped,
+			wallAngle = s.wallAngle,
+			wallKeep = s.wallKeep,
+			wallSeen = s.wallStamp >= 0,
 		}
 	end
 	begin()

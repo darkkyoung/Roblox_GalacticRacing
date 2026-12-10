@@ -1,4 +1,7 @@
 # Phase 1 검증 보고 — Studio 및 소유자 승인 대기
+
+후속 P1A의 충돌 및 빌드 검증은 [별도 보고서](PHASE_1A_HANDLING_REPORT.md)에 기록했다. 아래는 기존 P1 기준선이다.
+
 기준 main cef79d141ce6f08a93c015863d1cccacf308428f. 2026-12-10 KST. Linux x86_64, Luau CLI 0.743, StyLua 2.3.1, Rojo 7.7.1, rbxmk 0.9.1. 상세 명령과 결과: [검사 로그](../evidence/checks.txt), [빌드 해시](../evidence/SHA256SUMS.txt). 빌드/모의 주행/엔진 실기는 서로 다른 판정이다.
 
 | 분류 | 기대 / 판정 기준 | 관찰 | 판정 |

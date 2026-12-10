@@ -13,3 +13,6 @@
 - [코어 체크포인트 d9ebfed](https://github.com/darkkyoung/Roblox_GalacticRacing/commit/d9ebfedc4c1861a71fe3ccf0262601cf7a1c8ccc): 고정 스텝 주행, 슬립·부스터, 연속 벽 접촉, 순서 있는 게이트·시간·순위.
 - [통합 빌드 1f1cf6a](https://github.com/darkkyoung/Roblox_GalacticRacing/commit/1f1cf6a6016ae6ee3aea4c0bbcc1030768bac03e): PC 키/카메라/HUD, 코드 소유 테스트 트랙/기체, 단독 서버 권위 루프, 검사와 CSV. 문서 커밋은 같은 소스/빌드를 가리킨다.
 - `python3 scripts/install.py`, `python3 scripts/check.py`: 17 Luau 그룹, 두 Place 포맷 비교, 48회 게이트/6랩 완주. [GitHub Actions core](https://github.com/darkkyoung/Roblox_GalacticRacing/actions/runs/48517723649) 성공. 실제 Studio와 owner 승인 BLOCKED/PENDING. 최종 맵·모델 미생성, 게시·병합 없음.
+
+## 2026-12-10 — Phase 1A: 벽 스침과 정면 복구
+같은 PR의 원격 기준 0c8ca2a에서 시작해 bf1dd48 시승판을 보존했다. 접선 속도·잔여 틱을 살리고, 충격 세기에 따라 드리프트/순부 창을 처리하며 실제 이동 경로로 게이트를 검사한다. 실제 트랙 10° 가속의 1초 전진 거리 4.34 → 92.76 stud. 기존 17그룹·새 6그룹 및 비교 36쌍, 원인별 108회 통과. [보고서](docs/PHASE_1A_HANDLING_REPORT.md) · [새 빌드 시승표](docs/STUDIO_PHASE_1A.md). 새 Studio 실기 BLOCKED; 병합·게시·Phase 2 없음.
