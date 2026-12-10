@@ -28,8 +28,18 @@
       "https://api.github.com/repos/JohnnyMorganz/StyLua/releases/assets/311297691?download=1"
     ],
     "files": {
-      "stylua": null
+      "stylua": "b7c93ce7f3e715d8da065fb6b626e74e2b11b12aee4aedf0c428aa8e5a31c873"
     },
     "archive": "f0cfea40b3d72223497fa1650061f866e0d19a93a871aae22d3849f1bc9c2722"
+  },
+  {
+    "version": "Anaminus/rbxmk v0.9.1",
+    "urls": [
+      "https://github.com/Anaminus/rbxmk/releases/download/v0.9.1/rbxmk-v0.9.1-linux-amd64.zip",
+      "https://api.github.com/repos/Anaminus/rbxmk/releases/assets/62690891?download=1"
+    ],
+    "files": {
+      "rbxmk": "057c4b3e70c928af73646975d1df11579b0a5ccfa72f274af8c6d135fc9f4d34"
+    }
   }
 ]
