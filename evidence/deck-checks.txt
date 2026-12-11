@@ -1,0 +1,15 @@
+PASS formatting, analysis and compilation: 6 new Luau files
+PASS full room rollover, join exclusivity, grade and route revision isolation, private authority, consent and exactly one launch
+[GR] FLIGHT DECK READY | Studio candidate | profile adapter active
+PASS real avatar lifecycle under fake Character service: shared spawn/name, death retry, loading isolates only entrants, abort/return. Private code, stale version, readiness toggle, odd roster, host transfer.
+PASS 2/3/4/6/8 human rosters, team and team-item balance, no fillers, same/different track match IDs, scoped input/leave, rate limit
+PASS full solo sprint, credited exactly once, PB/ghost, podium, timed common-lobby return, requeue, profile restoration, disconnect/DNF and receipt replay
+PASS actual menu callbacks at 16:9, 4:3, portrait, short landscape: garage/rotate/zoom/equip, route/room selection, ready/leave, settings focus and return. Layout bounds, not engine text or pixels.
+Building project 'FILAMENT | Flight Deck | Phase 4'
+Built project to GalacticRacing-FlightDeck.rbxl
+Building project 'FILAMENT | Flight Deck | Phase 4'
+Built project to GalacticRacing-FlightDeck.rbxlx
+Building project 'FlightDeck'
+Built project to FlightDeck.rbxmx
+PASS 149 binary/XML instances; 90 serialized hub transforms; 35 matching sources; reusable script-free hangar kit
+BLOCKED: Roblox Studio F5, 2/4/6/8 real clients, avatar movement/visibility, real audio, frame time, published services.

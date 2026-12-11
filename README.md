@@ -1,6 +1,8 @@
 # Galactic Racing — Roblox
 
-**최신 시승: Phase 3-A.** [Studio용 RBXL](build/GalacticRacing-GrandTour-3A.rbxl) · [RBXLX](build/GalacticRacing-GrandTour-3A.rbxlx) · [보고서](docs/PASSAGE_REPORT.md) · [F5 검수](docs/PASSAGE_STUDIO.md) · [Blender·GLB](passage/art) · [음향 원본 및 권한](passage/audio/README.md). F5 → 차고 미리보기 → 출격. K에서 전체/개별 음량과 테스트 소리를 확인할 수 있다. 아래는 보존된 이전 시승판이다.
+**최신 시승: Phase 4 · Flight Deck.** [RBXL](build/GalacticRacing-FlightDeck.rbxl) · [RBXLX](build/GalacticRacing-FlightDeck.rbxlx) · [공용 로비와 방 규칙](docs/FLIGHT_DECK.md) · [실제 2인 상호 가시성부터 검수](docs/FLIGHT_DECK_STUDIO.md). F5 → 공유 갑판. 경기(P) / 차고(G) / 설정(K). 이전 시승 파일은 아래에 보존한다.
+
+**이전 시승: Phase 3-A.** [Studio용 RBXL](build/GalacticRacing-GrandTour-3A.rbxl) · [RBXLX](build/GalacticRacing-GrandTour-3A.rbxlx) · [보고서](docs/PASSAGE_REPORT.md) · [F5 검수](docs/PASSAGE_STUDIO.md) · [Blender·GLB](passage/art) · [음향 원본 및 권한](passage/audio/README.md). F5 → 차고 미리보기 → 출격. K에서 전체/개별 음량과 테스트 소리를 확인할 수 있다. 아래는 보존된 이전 시승판이다.
 
 **이전 시승: Grand Tour (Phase 3)** · [바로 여는 RBXL](build/GalacticRacing-GrandTour.rbxl) · [RBXLX](build/GalacticRacing-GrandTour.rbxlx) · [편집 원본](production/art) · [검증 보고서](docs/GRAND_TOUR.md) · [Studio 시승표](docs/GRAND_TOUR_STUDIO.md). F5 → 차고 → 항로·기체 → 출격. 아래 자료는 이전 시승판이다.
 
