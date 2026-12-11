@@ -1,5 +1,22 @@
 # Technical Design — v0.2
 
+**Phase 4 실행 후보:** deck.project.json. 서버 Avatars/Rooms/Director와 로컬 Concourse/Flight를 분리. 영속 프로필·튜닝·트랙과 기존 SceneLease는 이전 모듈 사용. [상태/요청 검증 및 출시 경계](FLIGHT_DECK.md).
+
+**3-A 출격 계약:** passage.project.json의 격리된 후보는 route revision + course + match, 단일 생성/LOD 작업자, 서버 Ready 로스터 장벽 및 일반 Sound 믹서를 사용한다. 경계·높이·지붕·경로 인지의 공통 데이터와 서비스 대역/실기 경계는 [구현 보고서](PASSAGE_REPORT.md)에 기록했다.
+
+**Phase 3:** Series가 서버/예측/차고의 코스 메타데이터 및 동급 선체를 공유한다. 경기 소유권·점수·보상과 렌더링은 분리한다. 메시/대체 형상 계수, 지면 LOD 및 연출 예산은 [검증 보고서](GRAND_TOUR.md)에 기록했다.
+
+**2R-A 카메라:** 예측된 바디의 실제 추진 상태 → 클라이언트 ChaseRig → CameraClearance → 로컬 Camera/SpeedFX. 권위 판정에는 피드백하지 않는다. [수치·설정·가림·검증](MERIDIAN_CAMERA.md).
+
+
+현재 2R 후보: `Course`가 지면·미분·암주·분기를 공유하고 `Sectors`가 순방향 증거면을 검증한다. `Arcade`는 트랙 방향을 입력받지 않는다. `Contact`는 잔여시간 스윕, `OpenSession`은 복구/종료를 담당한다. Foundry 예측·보간·프로필을 합성해 사용한다. [구현/오차/미검증 범위](MERIDIAN_REPORT.md).
+
+
+> **2026-12-10 — Phase 2R 방향 전환 (소유자 결정).** [새 작업 지시문](../work/PHASE_2R_OPEN_TERRAIN.md)이 카트라이더 물리 재현 요구에 우선한다. 새 목표: Mario Kart World의 접근성/개방감과 Galactic Racer의 고속 지면 부양, 광대한 지형 및 분기 경로. 아래 기존 내용은 변경 전 기준이며 충돌하는 조작·물리·트랙 조건은 더 이상 필수가 아니다. 나머지 기획 유지.
+
+
+통합 후보: 기존 공통 주행/레이스 모듈을 수정하지 않고 별도 foundry.project.json에서 서버 Director, 폐곡선/해석 노면, 시간 버퍼·예측, 같은 정점의 Blender/Studio 렌더를 연결했다. [측정 결과 및 한계](FOUNDRY_VALIDATION.md).
+
 2026-12-10 · Phase 0.4 확정 방향 및 Phase 1 실행 설계
 
 ## 목표와 경계
@@ -49,3 +66,6 @@
 - 세부 실행 및 제출 계약: [../work/PHASE_1.md](../work/PHASE_1.md).
 
 종료: 코드·빌드·테스트 결과·실행 방법·한계 보고, 소유자 직접 플레이 승인. 원작 완전 동일성 및 실제 Studio 검증 없는 PASS 주장 금지.
+
+### Phase 1 반영
+이 문서의 후보 중 고정 스텝 운동학 + 연속 벽 충돌을 선정했다. [구현·교체 계약](DRIVING_AND_TRACK.md)과 [계측 및 한계](PHASE_1_VALIDATION.md)를 참고한다. 실제 Studio에서의 취급성·프레임 및 라이브 동기화는 아직 검수하지 않았다.

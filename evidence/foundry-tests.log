@@ -1,0 +1,29 @@
+$ .tools/stylua --check --syntax Luau candidate tests/foundry.luau scripts/motion_trials.luau scripts/artdump.luau
+$ .tools/luau-analyze candidate/client/Flight.client.luau candidate/client/MeshView.luau candidate/server/Director.server.luau candidate/server/PrivateProfiles.luau candidate/shared/Art.luau candidate/shared/Course.luau candidate/shared/DevStore.luau candidate/shared/Fleet.luau candidate/shared/League.luau candidate/shared/Predict.luau candidate/shared/Presentation.luau candidate/shared/Scenery.luau candidate/shared/SurfaceDrive.luau tests/foundry.luau scripts/motion_trials.luau scripts/artdump.luau
+$ .tools/luau tests/foundry.luau
+FULL	false	Finished	210.77795681127571	48	0	0	0.4155276050005341
+FULL	true	Finished	29.41146451318545	8	0	0	0.043208572000366985
+ALIGNMENT	128	2560	0.03810619200859833
+SURFACE fixed 48 stud/s rms_acc peak_acc peak_jerk	18.195585757987008	267.85532615852077	16071.319569512014	1.2528369264480972	12.533642556040547	676.5856180206526
+PASS migration / reload / receipt / six-part & rank snapshot / promotion / team size / practice isolation / item defense, range, double use / disconnect ordering
+NETWORK	30	44.5720390678581	1.1250384638797952e-12
+NETWORK	60	60.6630035524124	2.4652863625372908e-12
+NETWORK	144	80.49568656490567	6.201666494535803e-12
+PASS wrapped yaw / reset / local input visual prediction / no client transforms
+PASS opt-in private store: lease contention, stale write, release, retries and visible save failure (mock API)
+PASS chassis-specific garage, unlock requirement and one-time free season claim
+$ python3 scripts/session_fixture.py
+[GR] FOUNDRY READY | Studio candidate | profile adapter active
+PASS actual Director handlers under synthetic services: 8 join, 4:4, replay rejection, disconnect, concurrent solo sprint, ordered finish, single reward, reload, ghost retry, practice-only opponent
+$ .tools/luau scripts/motion_trials.luau
+$ python3 scripts/make_candidate.py
+$ .tools/rojo build foundry.project.json -o build/GalacticRacing-Foundry.rbxl
+Building project 'FILAMENT | Orbital Foundry | Studio Candidate'
+Built project to GalacticRacing-Foundry.rbxl
+$ .tools/rojo build foundry.project.json -o build/GalacticRacing-Foundry.rbxlx
+Building project 'FILAMENT | Orbital Foundry | Studio Candidate'
+Built project to GalacticRacing-Foundry.rbxlx
+$ .tools/rbxmk run scripts/readplace.lua build/GalacticRacing-Foundry.rbxl /workspace/scratch/0436aa892923/race/build/tmpo5y5ngcf/decoded.json
+PASS unique executable entry points, editor CFrames, binary and XML source parity; 71 instances
+PASS self-contained GLB meshes, normals and UVs; Studio import not executed
+BLOCKED Studio F5, networked clients/devices, actual GPU performance, live Rojo sentinel and DataStore. No publish or purchase.

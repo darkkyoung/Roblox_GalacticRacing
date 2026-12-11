@@ -1,0 +1,51 @@
+PIN VERIFIED rojo-rbx/rojo v7.7.1
+PIN VERIFIED luau-lang/luau 0.743
+PIN VERIFIED JohnnyMorganz/StyLua v2.3.1
+PIN VERIFIED Anaminus/rbxmk v0.9.1
+$ stylua --check --syntax Luau src tests
+$ luau-analyze src/client/Cockpit.client.luau src/server/Boot.server.luau src/server/Greybox.luau src/shared/Controls.luau src/shared/Driving.luau src/shared/Race.luau src/shared/Session.luau src/shared/Track.luau src/shared/Tune.luau
+$ luau-compile src/client/Cockpit.client.luau
+$ luau-compile src/server/Boot.server.luau
+$ luau-compile src/server/Greybox.luau
+$ luau-compile src/shared/Controls.luau
+$ luau-compile src/shared/Driving.luau
+$ luau-compile src/shared/Race.luau
+$ luau-compile src/shared/Session.luau
+$ luau-compile src/shared/Track.luau
+$ luau-compile src/shared/Tune.luau
+$ luau-compile tests/bench.luau
+$ luau-compile tests/layout.luau
+$ luau tests/bench.luau
+PASS	acceleration, coast, brake and reverse
+PASS	opposite steering mirrors path; grip aligns longitudinal motion
+PASS	stationary, airborne and reversed inputs cannot farm charge
+PASS	short / optimized / cutting / consecutive / tapping traces
+PASS	instant re-throttle, nitro saturation/expiration and no held autorepeat
+PASS	air gravity, rising grade and landing
+PASS	continuous high-speed rail and endpoint collision vs endpoint-only miss
+PASS	special acceleration policy isolated and bounded
+PASS	countdown gate, early hold vs timed launch
+PASS	ordered directional segment; skip, reverse, height, width and duplicate
+PASS	lap, valid anchor, reset integrity, start/finish and restart
+PASS	timeout/DNF beats late crossing, finish before deadline allowed
+PASS	progress, deterministic ranking/ties and synthetic roster boundaries
+PASS	validated input and editable conflict-free bindings
+PASS	30/60/144 FPS identical fixed ticks and stall accounting
+REPLAY phase=Finished seconds=121.187 passed=48 hits=0 resets=0 yRange=18.00 airTicks=96 length=1166.10
+PASS	full test circuit: drive from countdown to every gate and finish; no teleport or reset
+PASS	integrated physical wall and reset events reach HUD snapshot
+17 pure test groups passed; NOT Roblox Studio
+PASS ownership boundaries: default
+PASS ownership boundaries: sandbox
+$ rojo build default.project.json -o /workspace/scratch/0436aa892923/race/build/tmpqbiq8eqr/managed.rbxlx
+Building project 'Galactic Racing | Managed Code'
+Built project to managed.rbxlx
+$ rojo build sandbox.project.json -o build/GalacticRacing-P1.rbxl
+Building project 'Galactic Racing | Phase 1 Test'
+Built project to GalacticRacing-P1.rbxl
+$ rojo build sandbox.project.json -o build/GalacticRacing-P1.rbxlx
+Building project 'Galactic Racing | Phase 1 Test'
+Built project to GalacticRacing-P1.rbxlx
+$ rbxmk run scripts/readplace.lua build/GalacticRacing-P1.rbxl /workspace/scratch/0436aa892923/race/build/tmpqbiq8eqr/binary.json
+PASS RBXL independent decode == RBXLX: paths/classes, both test switches, all 9 exact program sources; one server and one client.
+BLOCKED Roblox Studio F5, real input/camera/HUD, live Rojo sentinel. NOT TESTED original numeric parity or real FPS. Owner handling approval PENDING.

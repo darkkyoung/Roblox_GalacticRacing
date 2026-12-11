@@ -1,0 +1,15 @@
+.tools/
+*.rbxl.lock
+*.rbxlx.lock
+__pycache__/
+art/*.glb
+art/brushed-roughness.png
+art/*.wav
+expanse/art/*.glb
+expanse/art/brushed-roughness.png
+
+production/art/*/*.glb
+production/art/*/brushed-roughness.png
+
+passage/art/*/*.glb
+passage/art/*/brushed-roughness.png

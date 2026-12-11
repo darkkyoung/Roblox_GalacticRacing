@@ -1,0 +1,193 @@
+PIN VERIFIED rojo-rbx/rojo v7.7.1
+PIN VERIFIED luau-lang/luau 0.743
+PIN VERIFIED JohnnyMorganz/StyLua v2.3.1
+PIN VERIFIED Anaminus/rbxmk v0.9.1
+$ stylua --check --syntax Luau src tests
+$ luau-analyze src/client/Cockpit.client.luau src/server/Boot.server.luau src/server/Greybox.luau src/shared/Controls.luau src/shared/Driving.luau src/shared/Race.luau src/shared/Session.luau src/shared/Track.luau src/shared/Tune.luau
+$ luau-compile src/client/Cockpit.client.luau
+$ luau-compile src/server/Boot.server.luau
+$ luau-compile src/server/Greybox.luau
+$ luau-compile src/shared/Controls.luau
+$ luau-compile src/shared/Driving.luau
+$ luau-compile src/shared/Race.luau
+$ luau-compile src/shared/Session.luau
+$ luau-compile src/shared/Track.luau
+$ luau-compile src/shared/Tune.luau
+$ luau-compile tests/bench.luau
+$ luau-compile tests/chase_camera.luau
+$ luau-compile tests/contact.luau
+$ luau-compile tests/foundry.luau
+$ luau-compile tests/layout.luau
+$ luau-compile tests/meridian.luau
+$ luau-compile tests/production.luau
+$ luau-compile tests/wall_rules.luau
+$ luau tests/bench.luau
+PASS	acceleration, coast, brake and reverse
+PASS	opposite steering mirrors path; grip aligns longitudinal motion
+PASS	stationary, airborne and reversed inputs cannot farm charge
+PASS	short / optimized / cutting / consecutive / tapping traces
+PASS	instant re-throttle, nitro saturation/expiration and no held autorepeat
+PASS	air gravity, rising grade and landing
+PASS	continuous high-speed rail and endpoint collision vs endpoint-only miss
+PASS	special acceleration policy isolated and bounded
+PASS	countdown gate, early hold vs timed launch
+PASS	ordered directional segment; skip, reverse, height, width and duplicate
+PASS	lap, valid anchor, reset integrity, start/finish and restart
+PASS	timeout/DNF beats late crossing, finish before deadline allowed
+PASS	progress, deterministic ranking/ties and synthetic roster boundaries
+PASS	validated input and editable conflict-free bindings
+PASS	30/60/144 FPS identical fixed ticks and stall accounting
+REPLAY phase=Finished seconds=121.187 passed=48 hits=0 resets=0 yRange=18.00 airTicks=96 length=1166.10
+PASS	full test circuit: drive from countdown to every gate and finish; no teleport or reset
+PASS	integrated physical wall and reset events reach HUD snapshot
+17 pure test groups passed; NOT Roblox Studio
+$ luau tests/wall_rules.luau
+PASS CONTACT	bounded residual sweep: two walls in one tick; no hidden chord or extra time
+PASS CONTACT	initial near/overlap: stationary correction is not scoreable; tangent survives a seam
+PASS CONTACT	swept path gates: skip false diagonal, accept real leg, ignore correction and double gate
+PASS CONTACT	real track: drift entry, carry through initial scrape, manual counter and re-throttle
+PASS CONTACT	scrapes preserve an earned window; hard impacts clear it; contact alone grants none
+PASS CONTACT	identical contact sequence at 30/60/144Hz; pinned nose escapes by steering or reversing
+PASS 36 paired wall trials: two rail fixtures, both sides, 3 angles x 3 drive states
+PASS 108 diagnostic runs: original minus one contact behavior at a time
+PASS ownership boundaries: default
+PASS ownership boundaries: sandbox
+$ rojo build default.project.json -o build/<temp>/managed.rbxlx
+Building project 'Galactic Racing | Managed Code'
+Built project to managed.rbxlx
+$ rojo build sandbox.project.json -o build/GalacticRacing-P1A.rbxl
+Building project 'Galactic Racing | Phase 1 Test'
+Built project to GalacticRacing-P1A.rbxl
+$ rojo build sandbox.project.json -o build/GalacticRacing-P1A.rbxlx
+Building project 'Galactic Racing | Phase 1 Test'
+Built project to GalacticRacing-P1A.rbxlx
+$ rbxmk run scripts/readplace.lua build/GalacticRacing-P1A.rbxl build/<temp>/binary.json
+PASS RBXL independent decode == RBXLX: paths/classes, both test switches, all 9 exact program sources; one server and one client.
+BLOCKED Roblox Studio F5, real input/camera/HUD, live Rojo sentinel. NOT TESTED original numeric parity or real FPS. Owner handling approval PENDING.
+
+$ .tools/stylua --check --syntax Luau candidate tests/foundry.luau scripts/motion_trials.luau scripts/artdump.luau
+$ .tools/luau-analyze candidate/client/Flight.client.luau candidate/client/MeshView.luau candidate/server/Director.server.luau candidate/server/PrivateProfiles.luau candidate/shared/Art.luau candidate/shared/Course.luau candidate/shared/DevStore.luau candidate/shared/Fleet.luau candidate/shared/League.luau candidate/shared/Predict.luau candidate/shared/Presentation.luau candidate/shared/Scenery.luau candidate/shared/SurfaceDrive.luau tests/foundry.luau scripts/motion_trials.luau scripts/artdump.luau
+$ .tools/luau tests/foundry.luau
+FULL	false	Finished	210.77795681127571	48	0	0	0.21927407900057005
+FULL	true	Finished	29.41146451318545	8	0	0	0.031827502999476565
+ALIGNMENT	128	2560	0.03810619200859833
+SURFACE fixed 48 stud/s rms_acc peak_acc peak_jerk	18.195585757987008	267.85532615852077	16071.319569512014	1.2528369264480972	12.533642556040547	676.5856180206526
+PASS migration / reload / receipt / six-part & rank snapshot / promotion / team size / practice isolation / item defense, range, double use / disconnect ordering
+NETWORK	30	44.5720390678581	1.1250384638797952e-12
+NETWORK	60	60.6630035524124	2.4652863625372908e-12
+NETWORK	144	80.49568656490567	6.201666494535803e-12
+PASS wrapped yaw / reset / local input visual prediction / no client transforms
+PASS opt-in private store: lease contention, stale write, release, retries and visible save failure (mock API)
+PASS chassis-specific garage, unlock requirement and one-time free season claim
+$ python3 scripts/session_fixture.py
+[GR] FOUNDRY READY | Studio candidate | profile adapter active
+PASS actual Director handlers under synthetic services: 8 join, 4:4, replay rejection, disconnect, concurrent solo sprint, ordered finish, single reward, reload, ghost retry, practice-only opponent
+$ .tools/luau scripts/motion_trials.luau
+$ python3 scripts/make_candidate.py
+$ .tools/rojo build foundry.project.json -o build/GalacticRacing-Foundry.rbxl
+Building project 'FILAMENT | Orbital Foundry | Studio Candidate'
+Built project to GalacticRacing-Foundry.rbxl
+$ .tools/rojo build foundry.project.json -o build/GalacticRacing-Foundry.rbxlx
+Building project 'FILAMENT | Orbital Foundry | Studio Candidate'
+Built project to GalacticRacing-Foundry.rbxlx
+$ .tools/rbxmk run scripts/readplace.lua build/GalacticRacing-Foundry.rbxl build/<temp>/decoded.json
+PASS unique executable entry points, editor CFrames, binary and XML source parity; 71 instances
+PASS self-contained GLB meshes, normals and UVs; Studio import not executed
+BLOCKED Studio F5, networked clients/devices, actual GPU performance, live Rojo sentinel and DataStore. No publish or purchase.
+$ python3 scripts/check_meridian.py
+$ .tools/stylua --check --syntax Luau expanse scripts/meridian_artdump.luau scripts/meridian_motion.luau scripts/meridian_replay.luau tests/meridian.luau tests/chase_camera.luau tests/production.luau scripts/series_artdump.luau
+$ .tools/luau-analyze expanse/client/CameraClearance.luau expanse/client/ChaseRig.luau expanse/client/Flight.client.luau expanse/client/Flux.luau expanse/client/MeshView.luau expanse/client/Resonator.luau expanse/client/SpeedFX.luau expanse/server/Director.server.luau expanse/shared/Arcade.luau expanse/shared/Art.luau expanse/shared/Contact.luau expanse/shared/Course.luau expanse/shared/FlightRules.luau expanse/shared/League.luau expanse/shared/Sectors.luau expanse/shared/Series.luau expanse/shared/Session.luau scripts/meridian_artdump.luau scripts/meridian_motion.luau scripts/meridian_replay.luau tests/meridian.luau tests/chase_camera.luau tests/production.luau scripts/series_artdump.luau
+$ sha256sum -c evidence/meridian-sha256.txt
+build/GalacticRacing-Meridian.rbxl: OK
+build/GalacticRacing-Meridian.rbxlx: OK
+expanse/art/CopperMeridian.blend: OK
+expanse/art/Meridian-import.zip: OK
+expanse/art/Meridian-driver-approach.jpg: OK
+expanse/art/Meridian-overview.jpg: OK
+$ sha256sum -c evidence/chase-camera-sha256.txt
+build/GalacticRacing-Meridian-Camera.rbxl: OK
+build/GalacticRacing-Meridian-Camera.rbxlx: OK
+$ .tools/luau tests/production.luau
+Metro main : 154.516s, 20 gates, 0 contacts, 0 resets, Finished
+Metro both shortcuts : 148.029s, 20 gates, 0 contacts, 0 resets, Finished
+Fjord main : 139.924s, 20 gates, 0 contacts, 0 resets, Finished
+Fjord both shortcuts : 133.923s, 20 gates, 0 contacts, 0 resets, Finished
+Six hulls: legacy tuning/framing families, per-chassis garage, Tern unlock and reward idempotency PASS
+
+$ .tools/luau tests/chase_camera.luau
+$ python3 scripts/camera_fx_fixture.py
+PASS	fleet-relative profile: monotone, bounded, boost precedence in all modes
+PASS	actual authoritative drive body: rejected input, overlap, release, expiry, overheat and class
+TRANSITION,30,22.91644,16.82027,82.93745
+TRANSITION,60,22.91644,16.82027,82.93745
+TRANSITION,144,22.91644,16.82027,82.93745
+PASS	30/60/144 Hz pullback and return: identical at common time, no overshoot
+PASS	actual hull mesh projection for every chassis/Lens/C mode and portrait/landscape
+PASS	course rocks and CanQuery=false structures constrain boom; terrain, bounded release, epoch cleanup
+PASS	visual levels and independent comfort; no effects at rest or Off
+CURVE,30,15.96537,5.07834,-0.07340
+CURVE,60,15.96537,5.07356,-0.07328
+CURVE,144,15.96537,5.07045,-0.07321
+PASS	bank/crest and wrapped yaw: stable horizon and tracking on a moving render pose
+PASS client FX adapter: pooled 20/10 edge streaks; no central streaks; independent switches; camera replacement, reset, disposal
+
+$ .tools/luau tests/meridian.luau
+$ .tools/luau scripts/meridian_replay.luau
+$ python3 scripts/meridian_room_fixture.py
+PASS branches: unordered, reverse, teleport, mixed witnesses rejected; normalized progress, recovery, survey and timeout
+FIELD	31680	0.12637209850340625
+ROCK_KEEP_PCT	98.48077530122082	66.90286955425576	15.999999999999996
+STEER	Foundry	false	28.29753592686519	81.3872736692693	94.98679158106431	7.281987686042403
+STEER	Foundry	true	36.633492614064586	23.3772355447661	29.73837598137573	64.7164794970648
+STEER	Meridian	false	21.601189752337245	172.17209509250574	166.48206051070443	5.143689015567335
+STEER	Meridian	true	28.10288561016253	78.37926883545757	124.2388006554274	30.773879433082858
+PASS fleet resources, no held-key pulse farming, cooldown, burn, 2–8 roster and bounded 8-pilot contacts
+MAIN_LENGTH	12069.66517153187
+FORK	Sable	false	2	8.350000000000039
+FORK	Sable	false	6	9.333333333332803
+REPLAY	Sable	false	false	false	Finished	140.2907984943713	18	0	0	173.59248589123268	9	nil	0	0
+FORK	Sable	true	2	6.600000000000138
+FORK	Sable	true	6	7.966666666666214
+REPLAY	Sable	true	false	false	Finished	134.0591025663236	18	0	0	173.5630386851357	9	nil	0	0
+FORK	Iris	true	2	6.316666666666864
+FORK	Iris	true	6	7.7499999999995595
+REPLAY	Iris	true	true	true	Finished	129.989755086162	18	0	0	215.17560946103208	9	nil	0	0
+FORK	Tern	false	2	7.583333333333501
+FORK	Tern	false	6	8.599999999999511
+REPLAY	Tern	false	true	true	Finished	128.92187970781717	18	0	0	225.18596353955482	9	nil	0	0
+[GR] MERIDIAN READY | Studio candidate | profile adapter active
+PASS actual Director handlers under synthetic services: 8 join, 4:4, replay rejection, disconnect, concurrent solo sprint, ordered finish, single reward, reload, ghost retry, practice-only opponent
+
+$ .tools/luau scripts/meridian_motion.luau
+$ .tools/rojo build series.project.json -o build/GalacticRacing-GrandTour.rbxl
+Building project 'FILAMENT | Grand Tour | Phase 3'
+Built project to GalacticRacing-GrandTour.rbxl
+$ .tools/rojo build series.project.json -o build/GalacticRacing-GrandTour.rbxlx
+Building project 'FILAMENT | Grand Tour | Phase 3'
+Built project to GalacticRacing-GrandTour.rbxlx
+$ .tools/rbxmk run scripts/readplace.lua build/GalacticRacing-GrandTour.rbxl build/<temp>/check.json
+GLB triangles COL_Field.glb 1320
+GLB triangles CopperMeridian.glb 37496
+GLB triangles Iris.glb 264
+GLB triangles Sable.glb 272
+GLB triangles Tern.glb 232
+$ python3 scripts/tour_soundcheck.py
+$ python3 scripts/tour_art_check.py
+$ python3 scripts/tour_scene_fixture.py
+$ python3 scripts/tour_fx_fixture.py
+cruise 48kHz PCM RMS 0.05177
+pulse 48kHz PCM RMS 0.05255
+sustain 48kHz PCM RMS 0.05375
+Loop GLB triangles {'Anvil.glb': 424, 'COL_Field.glb': 1320, 'Iris.glb': 360, 'Loop.glb': 23528, 'Manta.glb': 400, 'Sable.glb': 368, 'Tern.glb': 328, 'Vector.glb': 400}
+Metro GLB triangles {'Anvil.glb': 424, 'COL_Field.glb': 1320, 'Iris.glb': 360, 'Manta.glb': 400, 'Metro.glb': 28912, 'Sable.glb': 368, 'Tern.glb': 328, 'Vector.glb': 400}
+Fjord GLB triangles {'Anvil.glb': 424, 'COL_Field.glb': 1320, 'Fjord.glb': 21894, 'Iris.glb': 360, 'Manta.glb': 400, 'Sable.glb': 368, 'Tern.glb': 328, 'Vector.glb': 400}
+Steady LOD maximum terrain triangles 2280 tiles 165
+Loop	mesh	1651	instances on initial course construction (excluding ships, UI, service internals)
+Metro	mesh	1363	instances on initial course construction (excluding ships, UI, service internals)
+Fjord	mesh	1409	instances on initial course construction (excluding ships, UI, service internals)
+Loop	fallback	3769	instances on initial course construction (excluding ships, UI, service internals)
+Metro	fallback	6714	instances on initial course construction (excluding ships, UI, service internals)
+Fjord	fallback	7899	instances on initial course construction (excluding ships, UI, service internals)
+FX object adapter: cruise/pulse/thrust lengths, six/16 ground pool, off/low/reset/dispose, slope alignment and zero new Instances per frame PASS
+
+PASS 28 source modules/scripts; 71 serialized garage transforms; 112 matching binary/XML instances; 36 telemetry rows; Studio F5/multi/GPU/online services BLOCKED.

@@ -1,5 +1,8 @@
 # Agent Instructions — Galactic Racing
 
+> Phase 2R owner pivot: D-048~052 supersede conflicting D-001~047; read [work/PHASE_2R_OPEN_TERRAIN.md](work/PHASE_2R_OPEN_TERRAIN.md) before implementing. KartRider parity and mandatory advanced techniques are no longer targets. Keep all unrelated rules and owner art boundaries, preserve existing builds and draft PR; no merge/publish. Historical instructions below apply only where consistent.
+
+
 ## Source of truth
 - Read latest remote main, README, ROADMAP, DEVLOG, PROJECT_HANDOFF, docs/DESIGN_DECISIONS.md, docs/GAME_DESIGN_DOCUMENT.md, docs/TECHNICAL_DESIGN.md and the authorized work/PHASE_*.md before any implementation.
 - D-001~D-047 are approved. New owner decisions take precedence over older proposals. Record conflicts and changes; do not silently change scope.

@@ -1,0 +1,134 @@
+{
+  "name": "FILAMENT | Copper Meridian | Phase 2R-A Camera",
+  "tree": {
+    "$className": "DataModel",
+    "Workspace": {
+      "$className": "Workspace",
+      "MeridianGarage": {
+        "$path": "expanse/editor/Garage.model.json"
+      }
+    },
+    "ReplicatedStorage": {
+      "GR_Phase1": {
+        "$path": "src/shared"
+      },
+      "Foundry": {
+        "$className": "Folder",
+        "Course": {
+          "$path": "expanse/shared/Course.luau"
+        },
+        "League": {
+          "$path": "expanse/shared/League.luau"
+        },
+        "FlightRules": {
+          "$path": "expanse/shared/FlightRules.luau"
+        },
+        "Arcade": {
+          "$path": "expanse/shared/Arcade.luau"
+        },
+        "OpenSession": {
+          "$path": "expanse/shared/Session.luau"
+        },
+        "Sectors": {
+          "$path": "expanse/shared/Sectors.luau"
+        },
+        "Art": {
+          "$path": "expanse/shared/Art.luau"
+        },
+        "Contact": {
+          "$path": "expanse/shared/Contact.luau"
+        },
+        "Fleet": {
+          "$path": "candidate/shared/Fleet.luau"
+        },
+        "DevStore": {
+          "$path": "candidate/shared/DevStore.luau"
+        },
+        "Presentation": {
+          "$path": "candidate/shared/Presentation.luau"
+        },
+        "Predict": {
+          "$path": "candidate/shared/Predict.luau"
+        },
+        "Series": {
+          "$path": "expanse/shared/Series.luau"
+        }
+      }
+    },
+    "ServerScriptService": {
+      "Foundry": {
+        "CandidateOnly": {
+          "$className": "BoolValue",
+          "$properties": {
+            "Value": true
+          }
+        },
+        "$className": "Folder",
+        "Director": {
+          "$path": "expanse/server/Director.server.luau"
+        },
+        "PrivateProfiles": {
+          "$path": "candidate/server/PrivateProfiles.luau"
+        }
+      }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "Foundry": {
+          "CandidateOnly": {
+            "$className": "BoolValue",
+            "$properties": {
+              "Value": true
+            }
+          },
+          "$className": "Folder",
+          "MeshView": {
+            "$path": "expanse/client/MeshView.luau"
+          },
+          "Flight": {
+            "$path": "expanse/client/Flight.client.luau"
+          },
+          "Resonator": {
+            "$path": "expanse/client/Resonator.luau"
+          },
+          "ChaseRig": {
+            "$path": "expanse/client/ChaseRig.luau"
+          },
+          "CameraClearance": {
+            "$path": "expanse/client/CameraClearance.luau"
+          },
+          "SpeedFX": {
+            "$path": "expanse/client/SpeedFX.luau"
+          },
+          "Flux": {
+            "$path": "expanse/client/Flux.luau"
+          }
+        }
+      }
+    },
+    "Lighting": {
+      "$className": "Lighting",
+      "$properties": {
+        "Ambient": [
+          0.36,
+          0.39,
+          0.42
+        ],
+        "OutdoorAmbient": [
+          0.47,
+          0.46,
+          0.44
+        ],
+        "Brightness": 2,
+        "ClockTime": 15.5,
+        "FogEnd": 9400,
+        "FogStart": 3150,
+        "FogColor": [
+          0.71,
+          0.56,
+          0.46
+        ]
+      }
+    }
+  }
+}

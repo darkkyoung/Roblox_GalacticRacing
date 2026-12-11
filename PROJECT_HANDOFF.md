@@ -1,21 +1,31 @@
-# Project Handoff
+# Galactic Racing — Phase 1 인수인계
 
-2026-12-10 · Phase 0.4 complete / Phase 1 ready for execution instruction
+**현재: Phase 4 Flight Deck**, PR #1 / phase/1-driving-race-core. 이전 3-A 0727956, 요청 9d836e7, 서버·UI 구현 커밋 563c58c0e3191084c02a407d7a95c2fad89c607e. [패키지 지문](evidence/deck-sha256.txt). 먼저 두 실제 클라이언트에서 동시 이동·이름·개인 차고·단독 출격과 로비 복귀 확인. [검수표](docs/FLIGHT_DECK_STUDIO.md). 원격 게시 및 병합 없음.
 
-Canonical: https://github.com/darkkyoung/Roblox_GalacticRacing
+**현재 인계: Phase 3-A**, PR #1 / phase/1-driving-race-core. 시승 8871008, 지시문/분기 시작점 93cf054. 제출물 식별: [빌드 SHA256](evidence/passage-sha256.txt) 및 PR의 새 커밋. 다음 작업은 [Studio 실기 검수](docs/PASSAGE_STUDIO.md)이며 청취·실제 FPS·다중 클라이언트 승인 전에는 병합 또는 게시하지 않는다.
 
-## Read first
-AGENTS.md, README.md, ROADMAP.md, DEVLOG.md, docs/DESIGN_DECISIONS.md (D-001~D-047), docs/GAME_DESIGN_DOCUMENT.md v0.4, docs/TECHNICAL_DESIGN.md v0.2, work/PHASE_1.md. Resolve actual main HEAD from remote before branching; do not rely on a stale chat SHA.
+**현재 인계: [Grand Tour / Phase 3](docs/GRAND_TOUR.md).** PR #1 / phase/1-driving-race-core, 기준 185b9b62977f0db2831634c724eff8d88b2206f5. 제출물은 해당 PR의 Phase 3 HEAD와 [파일 지문](evidence/grand-tour-sha256.txt)으로 식별한다. 재현 명령·설계는 보고서 참조. 다음 관문: [동일 직선 Ctrl/Space 비교·협만 대체 메시·8인 시승](docs/GRAND_TOUR_STUDIO.md). 사용자 승인 전 병합·게시하지 않는다.
 
-## Next work
-Execute Phase 1 only on a dedicated development branch and disposable test environment. Produce a functional PC driving and race core prototype, repeatable tests, setup instructions, draft PR and honest validation report. No public release.
+**현재 인계: [2R-A 카메라 후보](docs/MERIDIAN_CAMERA.md)**. 기준 시승 86dd46e5ac2016f0f79a6f8611f542f86f3db550, 지시문/PR 시작 HEAD 59297d68672d065f24dd640598b0595785f89d02. 기존 빌드 보존. 다음 관문: 원본/Camera를 같은 직선과 암주에서 F5 비교. 실기·출시 승인은 아직 없다.
 
-## Known constraints
-- Reference vehicle/channel/quantitative original physics data not yet acquired; compare 9/X/V1 and mark unmeasured properties.
-- One greybox track, one placeholder vehicle. Final art by owner. No existing Studio place or local Rojo environment confirmed.
-- Real multiplayer, body-contact final validation, AI, economy, promotions, paid materials, ranked, mobile are later phases. Synthetic participant tests are not multiplayer validation.
-- Max level, concrete six part types, exact upgrade probabilities, failure consequences, paid material limits and policy implementation remain undecided.
-- Owner playtest and runtime verification are mandatory before Phase 1 completion. If Studio cannot be run in work environment, provide reproducible local setup and mark runtime/owner gate BLOCKED.
 
-## Current state
-Documentation only; no source, build, test or runtime evidence yet.
+**현재 인계: Copper Meridian 2R, 시승 승인 대기.** PR #1의 구성 기준 `fcee7e7f2e387cfd6f8fb2edf35106c53d226c34`, 이전 시승 기준 `a70d680a5c8a4b6bc6b9a8e9be6fc946d948c30d`. 배포 식별자는 해당 PR 커밋과 evidence/meridian-sha256.txt를 사용한다. [RBXL](build/GalacticRacing-Meridian.rbxl) · [RBXLX](build/GalacticRacing-Meridian.rbxlx) · [검증 결과](docs/MERIDIAN_REPORT.md) · [F5 시승표](docs/MERIDIAN_STUDIO.md)
+
+다음 작업: Windows/macOS F5에서 초기 로딩·슬립·분기·반중력 지면·카메라를 먼저 검사하고 2인/4인/8인 세션을 확인한다. 실기 전 통과/출시로 판정하지 않는다.
+
+
+> **2026-12-10 — Phase 2R 방향 전환 (소유자 결정).** [새 작업 지시문](work/PHASE_2R_OPEN_TERRAIN.md)이 카트라이더 물리 재현 요구에 우선한다. 새 목표: Mario Kart World의 접근성/개방감과 Galactic Racer의 고속 지면 부양, 광대한 지형 및 분기 경로. 아래 기존 내용은 변경 전 기준이며 충돌하는 조작·물리·트랙 조건은 더 이상 필수가 아니다. 나머지 기획 유지.
+
+
+**최신: [Orbital Foundry 후보](build/GalacticRacing-Foundry.rbxl)**. 원격 main cef79d1, PR 작업 시작 8d66b58, 소유자 충돌 승인 기준 dc3d3ef. 같은 Draft PR의 최종 HEAD가 인도 기준이다. [검증/재현](docs/FOUNDRY_VALIDATION.md) · [F5/멀티 검수](docs/FOUNDRY_STUDIO.md). 아래 P1A와 P1은 보존된 기준선.
+
+**현재 인도판은 [P1A RBXL](build/GalacticRacing-P1A.rbxl)**. [전후 결과](docs/PHASE_1A_HANDLING_REPORT.md)와 [한 바퀴 A/B 절차](docs/STUDIO_PHASE_1A.md)를 먼저 확인한다. 다음 작업은 Windows/macOS Studio 시승과 소유자 판정이다. 아래는 P1 기준선 인수인계다.
+
+**상태: 테스트 빌드 제공, Phase 1 유지.** [Draft PR #1](https://github.com/darkkyoung/Roblox_GalacticRacing/pull/1), 브랜치 `phase/1-driving-race-core`; main 기준 `cef79d141ce6f08a93c015863d1cccacf308428f`. [검증된 실행 소스/빌드 SHA](https://github.com/darkkyoung/Roblox_GalacticRacing/commit/1f1cf6a6016ae6ee3aea4c0bbcc1030768bac03e): `1f1cf6a6016ae6ee3aea4c0bbcc1030768bac03e`. 전달 문서까지 포함한 최신 SHA는 PR Head에서 확인한다.
+
+1. [실행 파일](build/GalacticRacing-P1.rbxl)을 Studio에서 F5. 첫 화면의 3초 카운트다운부터 한 대로 진행한다. 실제 입력·화면·서버 부팅은 이 환경에서 실행하지 못했으므로 READY와 한 랩을 먼저 확인한다.
+2. [시승표](docs/STUDIO_PHASE_1.md)에 장치/FPS, 벽 충돌, R 복구, 출발/순간/일반 부스터, 6랩 완주, 키·카메라 변경, Enter 재시작, live sentinel 결과를 적는다. 본인 플레이 승인 전 Phase 2 금지.
+3. [주행 근거](docs/REFERENCE_HANDLING.md), [교체 계약](docs/DRIVING_AND_TRACK.md), [검증 보고서](docs/PHASE_1_VALIDATION.md), [검사 로그](evidence/checks.txt)와 [서버 상태 CSV](evidence/session.csv)를 대조한다. `python3 scripts/install.py && python3 scripts/check.py`가 재현 명령. Linux CLI 17그룹 통과, 빌드 검증 성공. 원작 계측·정량 동등성 없음.
+4. 최종 맵/모델/art는 사용자 소유. 일반 Rojo는 세 코드 폴더만 관리한다. 실기에서 고쳐야 할 때 같은 PR에 코너 번호·입력 시각·속도/슬립/충전량을 남긴다. 첫 수정 범위는 판정, 입력 지연, 카운터, 카메라 중 재현된 문제 한 가지로 제한한다.
+
+장기 결정은 AGENTS.md, README.md, ROADMAP.md, docs/DESIGN_DECISIONS.md(D-001~047), docs/GAME_DESIGN_DOCUMENT.md, docs/TECHNICAL_DESIGN.md 및 work/PHASE_1.md가 기준이다. 실제 멀티/몸싸움, 팀 정산, AI, 기체 성장·경제, 모바일, 운영 게시 및 수익화 미구현. 이번 결과로 관련 정책 승인이나 향후 배포를 대신하지 않는다.

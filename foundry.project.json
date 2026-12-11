@@ -1,0 +1,68 @@
+{
+  "name": "FILAMENT | Orbital Foundry | Studio Candidate",
+  "tree": {
+    "$className": "DataModel",
+    "Workspace": {
+      "$className": "Workspace",
+      "FoundryGarage": {
+        "$path": "candidate/editor/Garage.model.json"
+      }
+    },
+    "ReplicatedStorage": {
+      "GR_Phase1": {
+        "$path": "src/shared"
+      },
+      "Foundry": {
+        "$path": "candidate/shared"
+      }
+    },
+    "ServerScriptService": {
+      "Foundry": {
+        "$path": "candidate/server",
+        "CandidateOnly": {
+          "$className": "BoolValue",
+          "$properties": {
+            "Value": true
+          }
+        }
+      }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "Foundry": {
+          "$path": "candidate/client",
+          "CandidateOnly": {
+            "$className": "BoolValue",
+            "$properties": {
+              "Value": true
+            }
+          }
+        }
+      }
+    },
+    "Lighting": {
+      "$className": "Lighting",
+      "$properties": {
+        "Ambient": [
+          0.36,
+          0.39,
+          0.42
+        ],
+        "OutdoorAmbient": [
+          0.47,
+          0.46,
+          0.44
+        ],
+        "Brightness": 2,
+        "ClockTime": 16.4,
+        "FogEnd": 2200,
+        "FogStart": 700,
+        "FogColor": [
+          0.59,
+          0.48,
+          0.42
+        ]
+      }
+    }
+  }
+}

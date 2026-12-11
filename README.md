@@ -1,6 +1,44 @@
 # Galactic Racing — Roblox
 
-> Phase 0.4 · 2026-12-10 · 기획 방향 확정 / Phase 1 작업 준비 완료 (구현 미착수)
+**최신 시승: Phase 4 · Flight Deck.** [RBXL](build/GalacticRacing-FlightDeck.rbxl) · [RBXLX](build/GalacticRacing-FlightDeck.rbxlx) · [공용 로비와 방 규칙](docs/FLIGHT_DECK.md) · [실제 2인 상호 가시성부터 검수](docs/FLIGHT_DECK_STUDIO.md). F5 → 공유 갑판. 경기(P) / 차고(G) / 설정(K). 이전 시승 파일은 아래에 보존한다.
+
+**이전 시승: Phase 3-A.** [Studio용 RBXL](build/GalacticRacing-GrandTour-3A.rbxl) · [RBXLX](build/GalacticRacing-GrandTour-3A.rbxlx) · [보고서](docs/PASSAGE_REPORT.md) · [F5 검수](docs/PASSAGE_STUDIO.md) · [Blender·GLB](passage/art) · [음향 원본 및 권한](passage/audio/README.md). F5 → 차고 미리보기 → 출격. K에서 전체/개별 음량과 테스트 소리를 확인할 수 있다. 아래는 보존된 이전 시승판이다.
+
+**이전 시승: Grand Tour (Phase 3)** · [바로 여는 RBXL](build/GalacticRacing-GrandTour.rbxl) · [RBXLX](build/GalacticRacing-GrandTour.rbxlx) · [편집 원본](production/art) · [검증 보고서](docs/GRAND_TOUR.md) · [Studio 시승표](docs/GRAND_TOUR_STUDIO.md). F5 → 차고 → 항로·기체 → 출격. 아래 자료는 이전 시승판이다.
+
+**최신 시승 파일: [Copper Meridian Camera · RBXL](build/GalacticRacing-Meridian-Camera.rbxl)** · [RBXLX](build/GalacticRacing-Meridian-Camera.rbxlx) · [카메라 전후 비교 및 F5 검수표](docs/MERIDIAN_CAMERA.md). F5 → 출격. 기본 후방 9 stud, 일반 최고속도 16, 펄스 23, 지속 추진 28. 아래 Meridian은 비교용 이전 빌드다.
+
+
+**현재 시승판: Copper Meridian (Phase 2R)** · [RBXL](build/GalacticRacing-Meridian.rbxl) · [RBXLX](build/GalacticRacing-Meridian.rbxlx) · [검증 결과](docs/MERIDIAN_REPORT.md) · [F5 시승표](docs/MERIDIAN_STUDIO.md)
+
+Studio에서 RBXL을 열고 F5 → 출격. 2랩의 청록 기본선과 금색 지름길을 비교할 수 있다. 자유 탐사에서는 경로와 제한시간이 없다. 아래 Foundry/P1A/P1은 보존된 이전 후보들이다.
+
+
+> **2026-12-10 — Phase 2R 방향 전환 (소유자 결정).** [새 작업 지시문](work/PHASE_2R_OPEN_TERRAIN.md)이 카트라이더 물리 재현 요구에 우선한다. 새 목표: Mario Kart World의 접근성/개방감과 Galactic Racer의 고속 지면 부양, 광대한 지형 및 분기 경로. 아래 기존 내용은 변경 전 기준이며 충돌하는 조작·물리·트랙 조건은 더 이상 필수가 아니다. 나머지 기획 유지.
+
+
+**현재 시승 후보: [Orbital Foundry RBXL](build/GalacticRacing-Foundry.rbxl)** · [XML](build/GalacticRacing-Foundry.rbxlx) · [시승 방법](docs/FOUNDRY_STUDIO.md) · [검증 결과](docs/FOUNDRY_VALIDATION.md) · [Blender 에셋](docs/FOUNDRY_ART.md). Studio F5 → 차고 → 출격. 아래 P1A/P1은 이전 빌드다.
+
+![Orbital Foundry · Blender 제작 렌더](art/Foundry-preview.jpg)
+
+**현재 시승판: [GalacticRacing-P1A.rbxl](build/GalacticRacing-P1A.rbxl)** — Studio에서 열고 F5. [XML](build/GalacticRacing-P1A.rbxlx) · [충돌 전후 비교](docs/PHASE_1A_HANDLING_REPORT.md) · [한 바퀴 시승표](docs/STUDIO_PHASE_1A.md). 아래 P1 파일은 비교용 원본이다.
+
+> Phase 1 · PC 단독 테스트 빌드 / 실제 Studio 검수·소유자 승인 대기
+
+**바로 주행:** [GalacticRacing-P1.rbxl](build/GalacticRacing-P1.rbxl)을 다운로드해 Studio에서 **F5**. 편집 모드에서는 빈 Place이며 Play에서만 전용 트랙과 기체를 생성한다. ↑ 가속, ←/→ 조향, ↓ 제동/후진, 왼쪽 Shift 드리프트, 왼쪽 Ctrl 니트로, R 복구, C 카메라, K 키 설정, T 계측, Enter 결과 후 재시작.
+
+[XML 빌드](build/GalacticRacing-P1.rbxlx) · [Studio 시승/동기화 검수표](docs/STUDIO_PHASE_1.md) · [검사 결과](docs/PHASE_1_VALIDATION.md) · [9/X/V1 비교](docs/REFERENCE_HANDLING.md) · [기체/트랙 교체 계약](docs/DRIVING_AND_TRACK.md)
+
+![실제 테스트 좌표와 첫 랩의 1초 간격 표본](evidence/course.svg)
+
+**개발 및 빌드 (Linux x86_64, Python 3):** 저장소 루트에서 아래를 실행한다. 도구는 .tools 안에만 설치하며 SHA256을 확인한다. Windows에서 주행만 하려면 이 과정이 필요 없다.
+
+```sh
+python3 scripts/install.py
+python3 scripts/check.py
+```
+
+기존 Studio 프로젝트의 코드만 동기화할 때는 `rojo serve default.project.json`을 사용한다. `sandbox.project.json`은 일회용 Place 전용. 빌드와 실행 절차를 분리한 이유는 소유자의 최종 Workspace·Lighting·Content를 코드 동기화 대상으로 삼지 않기 위해서다.
 
 ## 프로젝트 비전
 
@@ -39,4 +77,4 @@
 - [Star Wars: Galactic Racer](https://www.starwars.com/games-apps/star-wars-galactic-racer) 및 카트라이더 PC 원작 후기 세대. 보호 자산·소스 복제 금지. 원작 내부 수치 및 동일성 미검증.
 - [Roblox 부분 관리 Rojo](https://create.roblox.com/docs/projects/rojo/partially-managed), [IP 정책](https://create.roblox.com/docs/production/publishing/ip-guidelines), [유료 확률형 아이템 정책](https://create.roblox.com/docs/production/monetization/paid-random-items).
 
-현재 코드, Rojo 설정, Studio Place, 빌드·실행 검증 없음. 소유자 실행 지시 후 개발 시작. 확정 요구사항과 세부 설계 제안을 구분하고 공개 배포는 별도 승인.
+현재 구현·비엔진 검사 결과는 위 Phase 1 보고서가 기준이다. 실기 승인 전에는 Phase 2로 넘어가지 않는다.

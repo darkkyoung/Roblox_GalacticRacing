@@ -1,0 +1,5 @@
+Metro main : 154.516s, 20 gates, 0 contacts, 0 resets, Finished
+Metro both shortcuts : 148.029s, 20 gates, 0 contacts, 0 resets, Finished
+Fjord main : 139.924s, 20 gates, 0 contacts, 0 resets, Finished
+Fjord both shortcuts : 133.923s, 20 gates, 0 contacts, 0 resets, Finished
+Six hulls: legacy tuning/framing families, per-chassis garage, Tern unlock and reward idempotency PASS
