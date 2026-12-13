@@ -1,6 +1,14 @@
 # Galactic Racing — Roblox
 
-## Airframes · 최신 Studio 시승판
+## Apex · 최신 Studio 시승판
+
+[**RBXL 실행 파일**](build/GalacticRacing-Apex.rbxl) · [RBXLX](build/GalacticRacing-Apex.rbxlx) · [코스와 조작법](docs/APEX.md) · [Blender](apex/art/Apex.blend) · [GLB 4종](apex/art/Apex-GLB.zip)
+
+F5 → G 기체 선택 → P 개인 스피드전 → 서킷 선택 → 참가. 가속 주행으로 부스터를 채우고 코너에서 Shift로 더 빠르게 충전한다. Ctrl로 가속한다. 아래는 실제 게임 모델을 배치한 Blender 렌더다.
+
+![Apex 라운지](apex/art/Cabin.jpg)
+
+## Airframes · 이전 Studio 시승판
 
 [**RBXL 실행 파일**](build/GalacticRacing-Airframes.rbxl) · [RBXLX](build/GalacticRacing-Airframes.rbxlx) · [여섯 기체의 시승과 검증](docs/AIRFRAMES.md) · [Blender](airframes/art/Airframes.blend) · [GLB 6종](airframes/art/Airframes-GLB.zip)
 

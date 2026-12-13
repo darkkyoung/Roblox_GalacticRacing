@@ -57,3 +57,7 @@ sp.run(['git', 'diff', '--exit-code', '--', 'evidence/plaza-racing.csv'], check=
 # The Airframes art build shares the Plaza driving and race modules.
 sp.run(['python3', 'scripts/check_airframes.py'], check=True)
 sp.run(['sha256sum', '-c', 'evidence/airframes-sha256.txt'], check=True)
+
+# Apex keeps its own race and model checks, without rewriting the earlier candidates.
+sp.run(['python3', 'scripts/check_apex.py'], check=True)
+sp.run(['sha256sum', '-c', 'evidence/apex-sha256.txt'], check=True)

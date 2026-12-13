@@ -1,5 +1,7 @@
 # Development Log
 
+**2026-12-13 · Apex.** phase/1-driving-race-core, 기준 b93868a → 구현 bd031f2. 개인 스피드전, 선내 라운지, 세 개의 독자 서킷, 자동·드리프트 충전을 통합했다. python3 scripts/check_apex.py와 sha256sum -c evidence/apex-sha256.txt 통과. 36회 자동 주행 및 [검증 상세](docs/APEX.md). Studio 실기 대기.
+
 **2026-12-13 · Airframes.** phase/1-driving-race-core, 11c0995 → 구현 20515a8. 여섯 기체와 전시대를 교체하고 엔진 위치와 도장을 연결했다. python3 scripts/check_airframes.py 및 sha256sum -c evidence/airframes-sha256.txt 통과. [형상과 빌드 검증 및 다음 단계](docs/AIRFRAMES.md). Studio 실기 대기.
 
 **2026-12-13 · Zenith Plaza.** phase/1-driving-race-core, 기준 b8d8de4, 구현 bfd1195, 패키지 042ec30. 차고와 설정, 경기 분류, 광장 중계, 후방 카메라, 조향을 갱신했다. python3 scripts/check_plaza.py로 벽 시점 30건, 차고 투영 2,304건, 54경기와 패키지를 검증했다. 실제 Studio 확인 대기. [결과와 다음 단계](docs/PLAZA.md).

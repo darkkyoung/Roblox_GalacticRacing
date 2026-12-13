@@ -1,5 +1,7 @@
 # Galactic Racing — Phase 1 인수인계
 
+**Apex · 2026-12-13.** Draft PR #1 phase/1-driving-race-core, b93868a → 구현 bd031f2. python3 scripts/check_apex.py 및 sha256sum -c evidence/apex-sha256.txt 통과. 다음은 [Studio 검수](docs/APEX.md)에서 2~8명 접속, 기체 반응, 로딩과 GPU 부하 확인이다. 병합과 게시 보류.
+
 **Airframes · 2026-12-13.** Draft PR #1 phase/1-driving-race-core, 11c0995 → 구현 20515a8. python3 scripts/check_airframes.py 및 sha256sum -c evidence/airframes-sha256.txt 통과. [시승표](docs/AIRFRAMES.md)에 따라 실제 Mesh와 Native 표시, 양쪽 추진구, 다인 프레임 시간 확인이 남았다. 병합과 게시 보류.
 
 **Zenith Plaza · 2026-12-13**. Draft PR #1 phase/1-driving-race-core, Zenith b8d8de4 → 구현 bfd1195 → 패키지 042ec30. python3 scripts/check_plaza.py 및 sha256sum -c evidence/plaza-sha256.txt 통과. [최신 시승 순서](docs/PLAZA.md)에 따라 Studio에서 벽 시점, 음향, 차고 드래그, 다인 관전을 확인한다. 홀로크론 실경기는 미연결이며 베팅은 제외했다. 병합과 게시 보류.

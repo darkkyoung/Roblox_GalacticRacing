@@ -1,5 +1,7 @@
 # Technical Design — v0.2
 
+**Apex.** apex.project.json은 이전 기체, 벽 반응과 카메라를 공유한다. 서버와 클라이언트는 연속 스플라인 위에서 같은 주행 모델을 사용한다. [구현 및 검증](APEX.md).
+
 **Airframes.** airframes.project.json이 Plaza의 서버와 주행 모듈을 재사용한다. Shipyard에서 형상과 추진구 좌표를 만들고 HullView에서 재질별 메시 또는 기본 부품으로 구성한다. [형상 비교 및 빌드](AIRFRAMES.md).
 
 **Zenith Plaza.** plaza.project.json이 기존 Zenith 코스와 서버 모듈을 재사용하며 서버·예측은 같은 Arcade와 plaza-1 기록 식별자를 사용한다. 벽 탐지는 현재 장면의 로컬 가림 처리에 사용한다. 광장 중계는 서버 시각을 받아 클라이언트에서 계산한다. [기술 검증](PLAZA.md).
