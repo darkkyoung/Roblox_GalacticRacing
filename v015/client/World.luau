@@ -2,8 +2,9 @@
 local W = {}
 local V = Vector3.new
 local service = game:GetService("AssetService")
--- Group optional trim spatially only on the primitive fallback path. Coarse
--- silhouettes, flying surface, solid walls and gameplay obstacles stay loaded.
+-- Stream small fallback parts in local cells. The visibility threshold exceeds
+-- the fog distance plus the cell radius and a full update interval. The global
+-- terrain and large landmarks stay loaded. Physics uses Circuit at all distances.
 local views = {}
 local cell = 320
 function W.focus(root, x, z)
@@ -19,11 +20,11 @@ function W.focus(root, x, z)
 	view.x, view.z = x, z
 	for _, b in ipairs(view.cells) do
 		local r2 = (x - b.x) ^ 2 + (z - b.z) ^ 2
-		if b.visible and r2 > 1550 ^ 2 then
+		if b.visible and r2 > 1220 ^ 2 then
 			b.visible = false
 			view.hidden += 1
 			b.group.Parent = nil
-		elseif not b.visible and r2 < 1370 ^ 2 then
+		elseif not b.visible and r2 < 1050 ^ 2 then
 			b.visible = true
 			view.hidden -= 1
 			b.group.Parent = root

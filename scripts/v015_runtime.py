@@ -7,6 +7,13 @@ end
 local W=view()
 local C=require("../v015/shared/Circuit")
 local K=require("../v015/shared/Kit")
+local objects={}
+local make=Instance.new
+Instance.new=function(kind)
+ local object=make(kind)
+ objects[#objects+1]=object
+ return object
+end
 local m=asset.CreateEditableMesh
 local calls=0
 local triangles=0
@@ -35,6 +42,7 @@ for i=1,3 do
  for _,mode in ipairs({"Mesh","Native","Partial"}) do
  has=mode~="Native"
  calls=0
+ table.clear(objects)
  n={}
  triangles=0
  partial=mode=="Partial"
@@ -47,6 +55,23 @@ for i=1,3 do
   local hidden,all=W.focus(scene,99999,99999)
   assert(hidden==all and all==count)
   assert(W.focus(scene,0,0)<count)
+  if mode=="Native" then
+   local route=C.get(i)
+   local peak,least=0,math.huge
+   for d=0,route.length,80 do
+    local point=route.sample(d)
+    W.focus(scene,point.x,point.z)
+    local visible=0
+    for _,node in ipairs(objects) do
+     local item=node
+     while item and item~=scene do item=item.Parent end
+     if item==scene then visible+=1 end
+    end
+    peak,least=math.max(peak,visible),math.min(least,visible)
+   end
+   assert(peak<#objects and least>0)
+   print("Native parented instances, every 80 stud",i,least,peak)
+  end
  end
  local total=0
  for _,v in pairs(n) do total+=v end
@@ -110,6 +135,12 @@ local function flight()
 '''+Path('v015/client/Flight.client.luau').read_text()+r'''
 end
 flight()
+local edgeLayer
+for _,n in ipairs(nodes) do
+ if n.Name=="GroundlineEdges" then edgeLayer=n end
+end
+assert(edgeLayer and edgeLayer.ScreenInsets==Enum.ScreenInsets.None and not edgeLayer.ClipToDeviceSafeArea)
+assert(find(ui,"v0.15"))
 local function key(k)
  local e={UserInputType="Keyboard",KeyCode=Enum.KeyCode[k]}
  inputs.InputBegan.emit(e,false)

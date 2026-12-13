@@ -79,7 +79,7 @@ for i, id in ipairs(S.ids) do
 	loading.Text = ("v0.15    /    기체 준비    %d  ·  6     %s"):format(i, id)
 	local m, mode = Hull.build(id, S.ship(id))
 	o.templates[id] = m
-	print("[Overdrive]", id, mode)
+	print("[Galactic Racing v0.15]", id, mode)
 end
 loading:Destroy()
 local display = Instance.new("Folder")
@@ -250,10 +250,10 @@ local function build(code, data)
 		return
 	end
 	folder.Parent = workspace
-	print("[Overdrive]", t.spec.theme, result)
+	print("[Galactic Racing v0.15]", t.spec.theme, result)
 	L.ClockTime = ({ 16.1, 18.4, 11.5 })[t.id]
-	L.FogStart = 550
-	L.FogEnd = 2700
+	L.FogStart = if result == "Native" then 380 else 550
+	L.FogEnd = if result == "Native" then 740 else 2700
 	local col = K.palette(t.id).sky
 	L.FogColor = Color3.fromRGB(math.floor(col / 65536), math.floor(col / 256) % 256, col % 256)
 	L.OutdoorAmbient = if t.id == 2 then Color3.fromRGB(128, 154, 193) else Color3.fromRGB(160, 161, 178)
@@ -363,7 +363,7 @@ bus.OnClientEvent:Connect(function(kind, code, data)
 			refresh()
 			ui.show(nil)
 			if data ~= "" then
-				warn("[Overdrive]", data)
+				warn("[Galactic Racing v0.15]", data)
 			end
 		end
 	end
