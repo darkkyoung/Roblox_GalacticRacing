@@ -13,3 +13,5 @@ production/art/*/brushed-roughness.png
 
 passage/art/*/*.glb
 passage/art/*/brushed-roughness.png
+
+zenith/art/*.glb
