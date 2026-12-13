@@ -73,3 +73,7 @@ sp.run(['sha256sum', '-c', 'evidence/overdrive-sha256.txt'], check=True)
 # Verify the versioned candidate and its portable Studio bundle on every run.
 sp.run(['python3', 'scripts/check_v015.py'], check=True)
 sp.run(['sha256sum', '-c', 'evidence/v0.15-sha256.txt'], check=True)
+
+# HYBRID includes its own route, controls, asset and prior-generation parity checks.
+sp.run(['python3', 'scripts/check_v016.py'], check=True)
+sp.run(['sha256sum', '-c', 'evidence/v0.16-sha256.txt'], check=True)

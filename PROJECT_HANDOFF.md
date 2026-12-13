@@ -1,5 +1,7 @@
 # Galactic Racing — Phase 1 인수인계
 
+**v0.16 HYBRID · 2026-12-14.** Draft PR #1 phase/1-driving-race-core, 706e701 → a8b68b4 → a0652c9. v016.project.json으로 별도 빌드한다. python3 scripts/check_v016.py 및 sha256sum -c evidence/v0.16-sha256.txt 통과. [Studio 확인 순서와 계측](docs/v0.16.md). 실제 2·4·8인 주행과 부품 경로의 적동 자오선 프레임 시간, 돔 시야와 음향을 검수한다. main과 공개 Place는 그대로 유지한다.
+
 **v0.15 · 2026-12-14.** Draft PR #1 phase/1-driving-race-core, v0.14 f76c2f4 → 지형 0e04382, 인터페이스 0831cfe. python3 scripts/check_v015.py 및 sha256sum -c evidence/v0.15-sha256.txt로 검증한다. [시승 방법과 실기 확인표](docs/v0.15.md). 실제 Studio, 음향 및 GPU 측정 대기. 병합과 게시 보류.
 
 **OVERDRIVE · 2026-12-14.** Draft PR #1 phase/1-driving-race-core, 412d9bd → 코어 a6096f6, 클라이언트 0980dc0, 환경 5b485d6. python3 scripts/check_overdrive.py와 sha256sum -c evidence/overdrive-sha256.txt 통과. [Studio 검수](docs/OVERDRIVE.md)에서 출발 타이밍, 다인 슬립스트림, 효과음과 GPU 부하 확인이 남았다. 병합과 게시 보류.

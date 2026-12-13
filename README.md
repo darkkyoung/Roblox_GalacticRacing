@@ -1,6 +1,18 @@
 # Galactic Racing — Roblox
 
-## v0.15 · Groundline · 최신 Studio 시승판
+## v0.16 · HYBRID · 최신 Studio 시승판
+
+[**GalacticRacing-v0.16.rbxl**](build/GalacticRacing-v0.16.rbxl) · [XML](build/GalacticRacing-v0.16.rbxlx) · [버전 전용 ZIP](build/GalacticRacing-v0.16.zip) · [조작과 검증](docs/v0.16.md) · [Blender](v016/art/GalacticRacing-v0.16.blend)
+
+F5 → 정면 통로를 따라 반구형 관측실 → P → 적동 자오선 → 참가. Shift와 방향키로 이동 장치를 피한다. 연두색 패드에서 충전한 뒤 오른쪽 금빛 점프대 앞에서 왼쪽 Ctrl을 눌러 큰 코너를 가로지른다.
+
+| 반구 관측실 | 청람 환승구 분기 |
+| --- | --- |
+| ![관측실 Blender 렌더](v016/art/Observatory-v0.16.jpg) | ![도약로 Blender 렌더](v016/art/Junction-v0.16.jpg) |
+
+미리보기는 Blender 렌더다. Studio 실기와 다중 클라이언트 시승은 대기 중이다.
+
+## v0.15 · Groundline · 이전 Studio 시승판
 
 [**GalacticRacing-v0.15.rbxl**](build/GalacticRacing-v0.15.rbxl) · [RBXLX](build/GalacticRacing-v0.15.rbxlx) · [시승용 ZIP](build/GalacticRacing-v0.15.zip) · [조작과 검증](docs/v0.15.md) · [편집용 환경](v015/art/GalacticRacing-v0.15.blend)
 
