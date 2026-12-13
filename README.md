@@ -1,15 +1,33 @@
 # Galactic Racing — Roblox
 
-**최신 시승: Phase 4 · Flight Deck.** [RBXL](build/GalacticRacing-FlightDeck.rbxl) · [RBXLX](build/GalacticRacing-FlightDeck.rbxlx) · [공용 로비와 방 규칙](docs/FLIGHT_DECK.md) · [실제 2인 상호 가시성부터 검수](docs/FLIGHT_DECK_STUDIO.md). F5 → 공유 갑판. 경기(P) / 차고(G) / 설정(K). 이전 시승 파일은 아래에 보존한다.
+## Zenith · Studio 통합판
+
+[**Roblox Studio용 RBXL**](build/GalacticRacing-Zenith.rbxl) · [RBXLX](build/GalacticRacing-Zenith.rbxlx) · [플레이 방법과 검증 결과](docs/ZENITH.md) · [Studio 검수표](docs/ZENITH_STUDIO.md)
+
+**F5 → P → 타임어택 → 적동 자오선 → 출격**. G는 차고, K는 설정이다. 같은 서버의 플레이어들과 만나는 궤도 정거장에서 시작한다. 플러그인 설치는 필요 없다.
+
+![Zenith 공용 정거장 · Blender 미리보기](zenith/editor/Arrival.jpg)
+
+| 쉬움 · 적동 자오선 | 보통 · 청람 환승구 | 어려움 · 유리빙하 협만 |
+| --- | --- | --- |
+| ![염전](zenith/art/Loop.jpg) | ![환승구](zenith/art/Metro.jpg) | ![빙하](zenith/art/Fjord.jpg) |
+| 12구간 · 낙차 1회 | 14구간 · 낙차 1회 | 16구간 · 낙차 2회 |
+
+[편집용 코스](zenith/art/README.md) · [공용 정거장 모델](zenith/editor/FlightDeck.rbxmx) · [주행 기록](evidence/zenith-racing.csv). 사진은 Blender 연출이다. 실제 Studio 화면과 멀티플레이는 실기 확인이 필요하다. 배포 전 Studio 전용 빌드다.
+
+<details><summary>이전 빌드와 당시 검수 기록</summary>
+
+
+**이전 시승: Phase 4 · Flight Deck.** [RBXL](build/GalacticRacing-FlightDeck.rbxl) · [RBXLX](build/GalacticRacing-FlightDeck.rbxlx) · [공용 로비와 방 규칙](docs/FLIGHT_DECK.md) · [실제 2인 상호 가시성부터 검수](docs/FLIGHT_DECK_STUDIO.md). F5 → 공유 갑판. 경기(P) / 차고(G) / 설정(K). 이전 시승 파일은 아래에 보존한다.
 
 **이전 시승: Phase 3-A.** [Studio용 RBXL](build/GalacticRacing-GrandTour-3A.rbxl) · [RBXLX](build/GalacticRacing-GrandTour-3A.rbxlx) · [보고서](docs/PASSAGE_REPORT.md) · [F5 검수](docs/PASSAGE_STUDIO.md) · [Blender·GLB](passage/art) · [음향 원본 및 권한](passage/audio/README.md). F5 → 차고 미리보기 → 출격. K에서 전체/개별 음량과 테스트 소리를 확인할 수 있다. 아래는 보존된 이전 시승판이다.
 
 **이전 시승: Grand Tour (Phase 3)** · [바로 여는 RBXL](build/GalacticRacing-GrandTour.rbxl) · [RBXLX](build/GalacticRacing-GrandTour.rbxlx) · [편집 원본](production/art) · [검증 보고서](docs/GRAND_TOUR.md) · [Studio 시승표](docs/GRAND_TOUR_STUDIO.md). F5 → 차고 → 항로·기체 → 출격. 아래 자료는 이전 시승판이다.
 
-**최신 시승 파일: [Copper Meridian Camera · RBXL](build/GalacticRacing-Meridian-Camera.rbxl)** · [RBXLX](build/GalacticRacing-Meridian-Camera.rbxlx) · [카메라 전후 비교 및 F5 검수표](docs/MERIDIAN_CAMERA.md). F5 → 출격. 기본 후방 9 stud, 일반 최고속도 16, 펄스 23, 지속 추진 28. 아래 Meridian은 비교용 이전 빌드다.
+**이전 시승 파일: [Copper Meridian Camera · RBXL](build/GalacticRacing-Meridian-Camera.rbxl)** · [RBXLX](build/GalacticRacing-Meridian-Camera.rbxlx) · [카메라 전후 비교 및 F5 검수표](docs/MERIDIAN_CAMERA.md). F5 → 출격. 기본 후방 9 stud, 일반 최고속도 16, 펄스 23, 지속 추진 28. 아래 Meridian은 비교용 이전 빌드다.
 
 
-**현재 시승판: Copper Meridian (Phase 2R)** · [RBXL](build/GalacticRacing-Meridian.rbxl) · [RBXLX](build/GalacticRacing-Meridian.rbxlx) · [검증 결과](docs/MERIDIAN_REPORT.md) · [F5 시승표](docs/MERIDIAN_STUDIO.md)
+**이전 시승판: Copper Meridian (Phase 2R)** · [RBXL](build/GalacticRacing-Meridian.rbxl) · [RBXLX](build/GalacticRacing-Meridian.rbxlx) · [검증 결과](docs/MERIDIAN_REPORT.md) · [F5 시승표](docs/MERIDIAN_STUDIO.md)
 
 Studio에서 RBXL을 열고 F5 → 출격. 2랩의 청록 기본선과 금색 지름길을 비교할 수 있다. 자유 탐사에서는 경로와 제한시간이 없다. 아래 Foundry/P1A/P1은 보존된 이전 후보들이다.
 
@@ -17,11 +35,11 @@ Studio에서 RBXL을 열고 F5 → 출격. 2랩의 청록 기본선과 금색 �
 > **2026-12-10 — Phase 2R 방향 전환 (소유자 결정).** [새 작업 지시문](work/PHASE_2R_OPEN_TERRAIN.md)이 카트라이더 물리 재현 요구에 우선한다. 새 목표: Mario Kart World의 접근성/개방감과 Galactic Racer의 고속 지면 부양, 광대한 지형 및 분기 경로. 아래 기존 내용은 변경 전 기준이며 충돌하는 조작·물리·트랙 조건은 더 이상 필수가 아니다. 나머지 기획 유지.
 
 
-**현재 시승 후보: [Orbital Foundry RBXL](build/GalacticRacing-Foundry.rbxl)** · [XML](build/GalacticRacing-Foundry.rbxlx) · [시승 방법](docs/FOUNDRY_STUDIO.md) · [검증 결과](docs/FOUNDRY_VALIDATION.md) · [Blender 에셋](docs/FOUNDRY_ART.md). Studio F5 → 차고 → 출격. 아래 P1A/P1은 이전 빌드다.
+**이전 시승 후보: [Orbital Foundry RBXL](build/GalacticRacing-Foundry.rbxl)** · [XML](build/GalacticRacing-Foundry.rbxlx) · [시승 방법](docs/FOUNDRY_STUDIO.md) · [검증 결과](docs/FOUNDRY_VALIDATION.md) · [Blender 에셋](docs/FOUNDRY_ART.md). Studio F5 → 차고 → 출격. 아래 P1A/P1은 이전 빌드다.
 
 ![Orbital Foundry · Blender 제작 렌더](art/Foundry-preview.jpg)
 
-**현재 시승판: [GalacticRacing-P1A.rbxl](build/GalacticRacing-P1A.rbxl)** — Studio에서 열고 F5. [XML](build/GalacticRacing-P1A.rbxlx) · [충돌 전후 비교](docs/PHASE_1A_HANDLING_REPORT.md) · [한 바퀴 시승표](docs/STUDIO_PHASE_1A.md). 아래 P1 파일은 비교용 원본이다.
+**이전 시승판: [GalacticRacing-P1A.rbxl](build/GalacticRacing-P1A.rbxl)** — Studio에서 열고 F5. [XML](build/GalacticRacing-P1A.rbxlx) · [충돌 전후 비교](docs/PHASE_1A_HANDLING_REPORT.md) · [한 바퀴 시승표](docs/STUDIO_PHASE_1A.md). 아래 P1 파일은 비교용 원본이다.
 
 > Phase 1 · PC 단독 테스트 빌드 / 실제 Studio 검수·소유자 승인 대기
 
@@ -40,13 +58,15 @@ python3 scripts/check.py
 
 기존 Studio 프로젝트의 코드만 동기화할 때는 `rojo serve default.project.json`을 사용한다. `sandbox.project.json`은 일회용 Place 전용. 빌드와 실행 절차를 분리한 이유는 소유자의 최종 Workspace·Lighting·Content를 코드 동기화 대상으로 삼지 않기 위해서다.
 
+</details>
+
 ## 프로젝트 비전
 
-후기 카트라이더 9·X·V1 세대의 조작, 차량 물리 및 고급 주행 메커니즘을 독립 구현하는 SF 아케이드 레이싱. Star Wars: Galactic Racer에서 영감을 받은 지면 부양형 기체와 독자적 세계관을 결합한다.
+독자적인 SF 세계에서 지면 위를 부양하는 기체로 달린다. 개방된 추월 구간과 협곡·터널·교량을 번갈아 통과하며, 안전하게 본선을 지킬지 장애물이 있는 지름길을 선택할지 판단한다.
 
-## 확정 사양
+## 전체 기획과 향후 목표
 
-- 누구나 쉽게 진입, 원작 기본 키 및 자유 키 변경, 고급 기술 재현, 원작 수준 몸싸움. 9·X·V1 비교를 통한 공통 주행 물리, 원작식 추적 카메라 및 옵션.
+- 일반 조향으로 완주 가능. 선택형 슬립, 펄스와 지속 추진, 기체별 능력 계열, 재설정 가능한 키와 추적 카메라.
 - 다양한 기체 유형과 특수 가속, 5등급(일반·레어·에픽·레전드·유니크), 중간 성능 격차. 6종 성능 부품, 레벨 강화, 확률적 강화 실패 및 상위 등급 승급. 최대 레벨 테스트 후 결정.
 - 개인 스피드/아이템 2~8인, 팀 스피드/아이템 2:2·3:3·4:4, 타임어택. 동일 등급 랭크전, 레벨 평준화 및 부품 효과 인정. 스피드전 후순위 보정 없음. 아이템전 원작+독자 아이템.
 - 순환형 및 구간형 트랙, 평균 2~4분. 연습 모드 AI 허용, 멀티 AI 충원 금지.
@@ -67,7 +87,7 @@ python3 scripts/check.py
 | [PROJECT_HANDOFF.md](PROJECT_HANDOFF.md) | 인수인계와 현재 상태 |
 | [work/PHASE_1.md](work/PHASE_1.md) | Phase 1 실제 작업 지시문 |
 
-## Phase 1
+## Phase 1 당시의 작업 범위
 
 주행 엔진과 경기 코어를 동시에 구현한다. 단일 테스트 기체 및 소규모 테스트 트랙 1개, PC 입력/드리프트/부스터/충돌/카메라/HUD, 체크포인트/랩/구간형 계약/순위/완주/리셋. 실제 멀티, AI, 경제, 강화, 아이템, 정식 모델·맵, 모바일은 후속.
 실행 전 최신 원격 HEAD 및 문서를 확인하고 전용 브랜치와 draft PR에서 작업한다. 실제 Studio 검증 및 소유자 플레이 승인 전 완료로 표시하지 않는다.
@@ -77,4 +97,4 @@ python3 scripts/check.py
 - [Star Wars: Galactic Racer](https://www.starwars.com/games-apps/star-wars-galactic-racer) 및 카트라이더 PC 원작 후기 세대. 보호 자산·소스 복제 금지. 원작 내부 수치 및 동일성 미검증.
 - [Roblox 부분 관리 Rojo](https://create.roblox.com/docs/projects/rojo/partially-managed), [IP 정책](https://create.roblox.com/docs/production/publishing/ip-guidelines), [유료 확률형 아이템 정책](https://create.roblox.com/docs/production/monetization/paid-random-items).
 
-현재 구현·비엔진 검사 결과는 위 Phase 1 보고서가 기준이다. 실기 승인 전에는 Phase 2로 넘어가지 않는다.
+최신 시승 기준은 [Zenith](docs/ZENITH.md)다. 이전 판의 개발 지시와 검증 수치는 해당 판에만 적용한다.

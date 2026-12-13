@@ -43,3 +43,8 @@ assert sorted(f.read_text() for f in sources)==sorted(src for _,src in xml.value
 assert sum(k=='Script' for k,s in xml.values())==sum(k=='LocalScript' for k,s in xml.values())==1
 print('PASS',len(xml),'binary/XML instances;',len(poses),'serialized hub transforms;',len(sources),'matching sources; reusable script-free hangar kit')
 print('BLOCKED: Roblox Studio F5, 2/4/6/8 real clients, avatar movement/visibility, real audio, frame time, published services.')
+
+# Keep the existing draft PR's validation chain, including the immutable Flight Deck checks.
+sp.run(['python3', 'scripts/check_zenith.py'], check=True)
+sp.run(['sha256sum', '-c', 'evidence/zenith-sha256.txt'], check=True)
+sp.run(['git', 'diff', '--exit-code', '--', 'evidence/zenith-racing.csv'], check=True)

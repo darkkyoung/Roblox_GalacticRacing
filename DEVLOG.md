@@ -1,5 +1,7 @@
 # Development Log
 
+**2026-12-13 · Zenith.** phase/1-driving-race-core, Flight Deck 5444798 → 구현 5467a2599306391d01c049c4359c46908d5ba8d9. 공용 정거장, 세 난이도, 6개 분기와 4개 낙차를 통합했다. python3 scripts/check_zenith.py로 주행 54회, 756개 섹터, 72회 다이빙, 서비스 대역, 패키지 일치를 확인했다. [결과와 재현 명령](docs/ZENITH.md). 실제 Studio 검수 대기.
+
 **2026-12-11 · Flight Deck.** 3-A의 출격·주행 경로·카메라·성능은 만족, 음향은 보통, 협곡·터널은 미채점. 기존 운전 코어 위에 서버 아바타 공용 로비, 개인 차고, 준비/로딩 이중 확인, 같은 서버의 공개·코드 방 및 결과 복귀를 연결했다. [검사 범위 및 BLOCKED](docs/FLIGHT_DECK.md).
 
 **2026-12-11 · Phase 3-A.** 기존 차고 전체 맵 생성과 Loop/Run 키 충돌을 양보하는 대역으로 재현. 선택/출격 분리, 매치별 장면 수명과 Ready 장벽, K 음향 믹서, 노면·교량·터널·분기 표지 적용. 24회 완주 및 기존 회귀/두 포맷 검사. [검증과 미확인 사항](docs/PASSAGE_REPORT.md).

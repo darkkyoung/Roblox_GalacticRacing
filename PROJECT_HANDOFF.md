@@ -1,5 +1,7 @@
 # Galactic Racing — Phase 1 인수인계
 
+**Zenith · 2026-12-13.** Draft PR #1의 phase/1-driving-race-core, 기준 5444798, 구현 5467a2599306391d01c049c4359c46908d5ba8d9. [작업 범위](work/PHASE_4A_ZENITH.md) · [패키지 지문](evidence/zenith-sha256.txt). python3 scripts/install.py 후 python3 scripts/check_zenith.py를 실행한다. 세 코스의 자동 주행과 빌드 검사는 통과했다. 다음은 [실제 Studio 1·2·4·6·8인 검수](docs/ZENITH_STUDIO.md)다. 사용자 시승 전 출시·병합 보류.
+
 **현재: Phase 4 Flight Deck**, PR #1 / phase/1-driving-race-core. 이전 3-A 0727956, 요청 9d836e7, 서버·UI 구현 커밋 563c58c0e3191084c02a407d7a95c2fad89c607e. [패키지 지문](evidence/deck-sha256.txt). 먼저 두 실제 클라이언트에서 동시 이동·이름·개인 차고·단독 출격과 로비 복귀 확인. [검수표](docs/FLIGHT_DECK_STUDIO.md). 원격 게시 및 병합 없음.
 
 **현재 인계: Phase 3-A**, PR #1 / phase/1-driving-race-core. 시승 8871008, 지시문/분기 시작점 93cf054. 제출물 식별: [빌드 SHA256](evidence/passage-sha256.txt) 및 PR의 새 커밋. 다음 작업은 [Studio 실기 검수](docs/PASSAGE_STUDIO.md)이며 청취·실제 FPS·다중 클라이언트 승인 전에는 병합 또는 게시하지 않는다.
