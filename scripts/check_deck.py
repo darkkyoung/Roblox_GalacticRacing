@@ -48,3 +48,8 @@ print('BLOCKED: Roblox Studio F5, 2/4/6/8 real clients, avatar movement/visibili
 sp.run(['python3', 'scripts/check_zenith.py'], check=True)
 sp.run(['sha256sum', '-c', 'evidence/zenith-sha256.txt'], check=True)
 sp.run(['git', 'diff', '--exit-code', '--', 'evidence/zenith-racing.csv'], check=True)
+
+# Zenith Plaza is a separately packaged Studio candidate.
+sp.run(['python3', 'scripts/check_plaza.py'], check=True)
+sp.run(['sha256sum', '-c', 'evidence/plaza-sha256.txt'], check=True)
+sp.run(['git', 'diff', '--exit-code', '--', 'evidence/plaza-racing.csv'], check=True)
