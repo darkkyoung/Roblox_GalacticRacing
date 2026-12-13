@@ -1,0 +1,48 @@
+Format, analysis and compile: 13 Luau files
+BASELINE reproduced: lobby selection starts a full build; previous root remains visible through new async build; Loop/Run share rendered identity; no race departure required.
+[GR] MERIDIAN READY | Studio candidate | profile adapter active
+PASS actual Director handlers under synthetic services: 8 join, 4:4, replay rejection, disconnect, concurrent solo sprint, ordered finish, single reward, reload, ghost retry, practice-only opponent
+PASS 2/4/8 roster barriers; stale readiness ignored, timeout/departure abort, retry; real Director/clock and route integration, service doubles
+Loop	mesh	1709	initial instances
+Metro	mesh	1450	initial instances
+Fjord	mesh	1503	initial instances
+Loop	fallback	6412	initial instances
+Metro	fallback	6904	initial instances
+Fjord	fallback	7093	initial instances
+PASS late CreateMeshPartAsync discards returned MeshPart and EditableMesh; streaming cancellation
+PASS actual Sound mixer with device doubles: 15 voices/one clock, custom load timeout/builtin/legacy, gains, mute, 0/100, venue crossfade, covered route, garage, diagnostics and teardown (not audible output)
+PASS coalesced selection, same-theme retry, failure, streaming close, isolated owner; peak live scene/worker=1, garage=0
+Loop/Anvil main : 140.291s, 18 gates, 0 contacts, 0 resets, Finished
+Loop/Anvil both shortcuts : 134.059s, 18 gates, 0 contacts, 0 resets, Finished
+Loop/Sable main : 140.291s, 18 gates, 0 contacts, 0 resets, Finished
+Loop/Iris both shortcuts : 137.410s, 18 gates, 0 contacts, 0 resets, Finished
+Loop/Tern main : 135.988s, 18 gates, 0 contacts, 0 resets, Finished
+Loop/Manta both shortcuts : 129.762s, 18 gates, 0 contacts, 0 resets, Finished
+Loop/Vector main : 143.847s, 18 gates, 0 contacts, 0 resets, Finished
+Loop/Anvil both shortcuts : 134.059s, 18 gates, 0 contacts, 0 resets, Finished
+Metro/Anvil main : 154.511s, 20 gates, 0 contacts, 0 resets, Finished
+Metro/Anvil both shortcuts : 148.034s, 20 gates, 0 contacts, 0 resets, Finished
+Metro/Sable main : 154.511s, 20 gates, 0 contacts, 0 resets, Finished
+Metro/Iris both shortcuts : 151.795s, 20 gates, 0 contacts, 0 resets, Finished
+Metro/Tern main : 149.952s, 20 gates, 0 contacts, 0 resets, Finished
+Metro/Manta both shortcuts : 143.582s, 20 gates, 0 contacts, 0 resets, Finished
+Metro/Vector main : 158.389s, 20 gates, 0 contacts, 0 resets, Finished
+Metro/Anvil both shortcuts : 148.034s, 20 gates, 0 contacts, 0 resets, Finished
+Fjord/Anvil main : 139.921s, 20 gates, 0 contacts, 0 resets, Finished
+Fjord/Anvil both shortcuts : 133.923s, 20 gates, 0 contacts, 0 resets, Finished
+Fjord/Sable main : 139.921s, 20 gates, 0 contacts, 0 resets, Finished
+Fjord/Iris both shortcuts : 137.316s, 20 gates, 0 contacts, 0 resets, Finished
+Fjord/Tern main : 135.761s, 20 gates, 0 contacts, 0 resets, Finished
+Fjord/Manta both shortcuts : 129.821s, 20 gates, 0 contacts, 0 resets, Finished
+Fjord/Vector main : 143.504s, 20 gates, 0 contacts, 0 resets, Finished
+Fjord/Anvil both shortcuts : 133.923s, 20 gates, 0 contacts, 0 resets, Finished
+
+Building project 'FILAMENT | Grand Tour 3A | Passages'
+Built project to GalacticRacing-GrandTour-3A.rbxl
+Building project 'FILAMENT | Grand Tour 3A | Passages'
+Built project to GalacticRacing-GrandTour-3A.rbxlx
+116 matching binary/XML instances, 71 authored CFrames, 32 matching sources
+Loop editable venue: 28888 triangles
+Metro editable venue: 34624 triangles
+Fjord editable venue: 27894 triangles
+Studio F5/clients/real audio and Roblox GPU performance: BLOCKED

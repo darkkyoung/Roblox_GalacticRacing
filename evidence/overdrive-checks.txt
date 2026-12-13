@@ -1,0 +1,55 @@
+PASS format, analysis, bytecode compilation for 23 Luau files
+Copper width 30.0-64.0 elevation 107.8-509.1 grade 0.33 bank 23.7 deg pads 21+4 posts 20 floor 375 error 0.161 peak 0.431 at 6718.9
+Metro width 26.0-64.0 elevation 69.0-445.3 grade 0.41 bank 24.5 deg pads 24+6 posts 37 floor 515 error 0.184 peak 0.407 at 9098.6
+Fjord width 26.0-64.0 elevation 81.1-471.6 grade 0.40 bank 24.2 deg pads 30+6 posts 54 floor 535 error 0.154 peak 0.390 at 2192.9
+PASS 7%/s, reserved bit inert, slipstream, manual 160% target, 2.5s and no held-key refire
+PASS side scrape, slow and lethal frontal contacts on 6 rails, 120-tick wreck lock, invulnerability and ghost
+PASS swept high-speed frontal collisions against authored pylons	111
+PASS boost, energy, exit-pad bypass and reverse protection	Copper	20	4	1
+PASS boost, energy, exit-pad bypass and reverse protection	Metro	23	6	1
+PASS boost, energy, exit-pad bypass and reverse protection	Fjord	29	6	1
+PASS normal jumps, powered shortcuts, failed underspeed and lateral entries on all courses
+PASS safe route anchors, last split and one finish	Copper	24
+PASS safe route anchors, last split and one finish	Metro	23
+PASS safe route anchors, last split and one finish	Fjord	24
+PASS server ignition, 361 thresholds, overload latch at zero, 8 pilots, stale controls, 51-tick lock
+PASS isolation, ready barrier, player exits, winner and timeout, one return to deck
+PASS slipstream behind a moving leader only, grade and lateral separation, recovery and decay
+PASS Overdrive chase profiles at 30, 60, 144 Hz; no residual shake, shake off, landing, rebind
+PASS six hangar stands, procedural texture, permission and memory fallbacks, disposal
+Overdrive hangar 398 editable parts
+PASS Hangar GLB with embedded 1024 x 512 orbital panorama
+PASS Copper GLB, 18908 triangles match Luau panel positions and winding
+PASS Metro GLB, 13066 triangles match Luau panel positions and winding
+PASS Fjord GLB, 20500 triangles match Luau panel positions and winding
+PASS HUD bounds in 9 viewports, launch targets, latch, boost, shield, roster, telemetry and camera control
+PASS pooled 64-ray texture and fallback paths, independent toggles, camera disposal
+PASS six hull sockets, dual jets 4–6x length, trail + ground + four bursts, fixed pools
+PASS mixer signals, one clock, countdown, draft, launch/pad/manual, impact, mute, built-in fallback
+Mesh	1	24446	triangles	590	instances
+Native	1	4636	instances
+Mesh	2	16346	triangles	1410	instances
+Native	2	6214	instances
+Mesh	3	26036	triangles	636	instances
+Native	3	6424	instances
+PASS 3 routes, mesh, native and rollback on third mesh
+[Overdrive]	Sable	Sable
+[Overdrive]	Iris	Iris
+[Overdrive]	Tern	Tern
+[Overdrive]	Manta	Manta
+[Overdrive]	Vector	Vector
+[Overdrive]	Anvil	Anvil
+[Overdrive]	Copper	Mesh
+[Overdrive]	Metro	Mesh
+[Overdrive]	Fjord	Mesh
+[Overdrive]	Copper	Mesh
+[Overdrive]	Metro	Mesh
+[Overdrive]	Fjord	Mesh
+PASS client callbacks, all six hulls, controls, audio menu, route lifecycle, local/remote frames, results and return
+PASS 36 complete races, 108 laps, 2592 gates, 270 landings incl. 54 shortcuts
+Building project 'FILAMENT | Galactic Racing · OVERDRIVE'
+Built project to GalacticRacing-Overdrive.rbxl
+Building project 'FILAMENT | Galactic Racing · OVERDRIVE'
+Built project to GalacticRacing-Overdrive.rbxlx
+PASS 457 binary/XML instances; 398 station transforms; 19 matching sources
+BLOCKED: Roblox Studio F5, real multiplayer clients, audio output, device frame time and published services.

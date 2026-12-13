@@ -1,0 +1,3129 @@
+{
+ "ClassName": "Model",
+ "Children": [
+  {
+   "Name": "Apron",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     128,
+     2,
+     88
+    ],
+    "CFrame": [
+     8400,
+     -1,
+     0,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.1843137254901961,
+     0.2549019607843137,
+     0.3254901960784314
+    ],
+    "Material": "Metal"
+   }
+  },
+  {
+   "Name": "Arrival",
+   "ClassName": "SpawnLocation",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     20,
+     0.2,
+     9
+    ],
+    "CFrame": [
+     8400,
+     0.1,
+     21,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.7529411764705882,
+     0.8196078431372549,
+     0.8352941176470589
+    ],
+    "Material": "Metal",
+    "Neutral": true,
+    "Duration": 0
+   }
+  },
+  {
+   "Name": "Walkway-1",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     20,
+     0.12,
+     77
+    ],
+    "CFrame": [
+     8352,
+     0.06,
+     0,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.2549019607843137,
+     0.33725490196078434,
+     0.396078431372549
+    ],
+    "Material": "Metal"
+   }
+  },
+  {
+   "Name": "Parapet-1",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     1,
+     4,
+     88
+    ],
+    "CFrame": [
+     8336.5,
+     2,
+     0,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.10980392156862745,
+     0.15294117647058825,
+     0.20392156862745098
+    ],
+    "Material": "Metal"
+   }
+  },
+  {
+   "Name": "Rib-1_0",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     2.4,
+     16,
+     2.6
+    ],
+    "CFrame": [
+     8343,
+     8,
+     -36,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.7529411764705882,
+     0.8196078431372549,
+     0.8352941176470589
+    ],
+    "Material": "Metal"
+   }
+  },
+  {
+   "Name": "Beacon-1_0",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": false,
+    "Size": [
+     0.38,
+     7,
+     1.2
+    ],
+    "CFrame": [
+     8344.4,
+     9,
+     -36,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.29411764705882354,
+     0.8862745098039215,
+     0.8196078431372549
+    ],
+    "Material": "Neon"
+   }
+  },
+  {
+   "Name": "Rib-1_1",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     2.4,
+     16,
+     2.6
+    ],
+    "CFrame": [
+     8343,
+     8,
+     -18,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.7529411764705882,
+     0.8196078431372549,
+     0.8352941176470589
+    ],
+    "Material": "Metal"
+   }
+  },
+  {
+   "Name": "Beacon-1_1",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": false,
+    "Size": [
+     0.38,
+     7,
+     1.2
+    ],
+    "CFrame": [
+     8344.4,
+     9,
+     -18,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.29411764705882354,
+     0.8862745098039215,
+     0.8196078431372549
+    ],
+    "Material": "Neon"
+   }
+  },
+  {
+   "Name": "Rib-1_2",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     2.4,
+     16,
+     2.6
+    ],
+    "CFrame": [
+     8343,
+     8,
+     0,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.7529411764705882,
+     0.8196078431372549,
+     0.8352941176470589
+    ],
+    "Material": "Metal"
+   }
+  },
+  {
+   "Name": "Beacon-1_2",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": false,
+    "Size": [
+     0.38,
+     7,
+     1.2
+    ],
+    "CFrame": [
+     8344.4,
+     9,
+     0,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.29411764705882354,
+     0.8862745098039215,
+     0.8196078431372549
+    ],
+    "Material": "Neon"
+   }
+  },
+  {
+   "Name": "Rib-1_3",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     2.4,
+     16,
+     2.6
+    ],
+    "CFrame": [
+     8343,
+     8,
+     18,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.7529411764705882,
+     0.8196078431372549,
+     0.8352941176470589
+    ],
+    "Material": "Metal"
+   }
+  },
+  {
+   "Name": "Beacon-1_3",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": false,
+    "Size": [
+     0.38,
+     7,
+     1.2
+    ],
+    "CFrame": [
+     8344.4,
+     9,
+     18,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.29411764705882354,
+     0.8862745098039215,
+     0.8196078431372549
+    ],
+    "Material": "Neon"
+   }
+  },
+  {
+   "Name": "Rib-1_4",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     2.4,
+     16,
+     2.6
+    ],
+    "CFrame": [
+     8343,
+     8,
+     36,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.7529411764705882,
+     0.8196078431372549,
+     0.8352941176470589
+    ],
+    "Material": "Metal"
+   }
+  },
+  {
+   "Name": "Beacon-1_4",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": false,
+    "Size": [
+     0.38,
+     7,
+     1.2
+    ],
+    "CFrame": [
+     8344.4,
+     9,
+     36,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.29411764705882354,
+     0.8862745098039215,
+     0.8196078431372549
+    ],
+    "Material": "Neon"
+   }
+  },
+  {
+   "Name": "Edge-1",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     128,
+     4,
+     1
+    ],
+    "CFrame": [
+     8400,
+     2,
+     -43.5,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.10980392156862745,
+     0.15294117647058825,
+     0.20392156862745098
+    ],
+    "Material": "Metal"
+   }
+  },
+  {
+   "Name": "Walkway1",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     20,
+     0.12,
+     77
+    ],
+    "CFrame": [
+     8448,
+     0.06,
+     0,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.2549019607843137,
+     0.33725490196078434,
+     0.396078431372549
+    ],
+    "Material": "Metal"
+   }
+  },
+  {
+   "Name": "Parapet1",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     1,
+     4,
+     88
+    ],
+    "CFrame": [
+     8463.5,
+     2,
+     0,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.10980392156862745,
+     0.15294117647058825,
+     0.20392156862745098
+    ],
+    "Material": "Metal"
+   }
+  },
+  {
+   "Name": "Rib1_0",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     2.4,
+     16,
+     2.6
+    ],
+    "CFrame": [
+     8457,
+     8,
+     -36,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.7529411764705882,
+     0.8196078431372549,
+     0.8352941176470589
+    ],
+    "Material": "Metal"
+   }
+  },
+  {
+   "Name": "Beacon1_0",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": false,
+    "Size": [
+     0.38,
+     7,
+     1.2
+    ],
+    "CFrame": [
+     8455.6,
+     9,
+     -36,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.29411764705882354,
+     0.8862745098039215,
+     0.8196078431372549
+    ],
+    "Material": "Neon"
+   }
+  },
+  {
+   "Name": "Rib1_1",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     2.4,
+     16,
+     2.6
+    ],
+    "CFrame": [
+     8457,
+     8,
+     -18,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.7529411764705882,
+     0.8196078431372549,
+     0.8352941176470589
+    ],
+    "Material": "Metal"
+   }
+  },
+  {
+   "Name": "Beacon1_1",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": false,
+    "Size": [
+     0.38,
+     7,
+     1.2
+    ],
+    "CFrame": [
+     8455.6,
+     9,
+     -18,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.29411764705882354,
+     0.8862745098039215,
+     0.8196078431372549
+    ],
+    "Material": "Neon"
+   }
+  },
+  {
+   "Name": "Rib1_2",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     2.4,
+     16,
+     2.6
+    ],
+    "CFrame": [
+     8457,
+     8,
+     0,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.7529411764705882,
+     0.8196078431372549,
+     0.8352941176470589
+    ],
+    "Material": "Metal"
+   }
+  },
+  {
+   "Name": "Beacon1_2",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": false,
+    "Size": [
+     0.38,
+     7,
+     1.2
+    ],
+    "CFrame": [
+     8455.6,
+     9,
+     0,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.29411764705882354,
+     0.8862745098039215,
+     0.8196078431372549
+    ],
+    "Material": "Neon"
+   }
+  },
+  {
+   "Name": "Rib1_3",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     2.4,
+     16,
+     2.6
+    ],
+    "CFrame": [
+     8457,
+     8,
+     18,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.7529411764705882,
+     0.8196078431372549,
+     0.8352941176470589
+    ],
+    "Material": "Metal"
+   }
+  },
+  {
+   "Name": "Beacon1_3",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": false,
+    "Size": [
+     0.38,
+     7,
+     1.2
+    ],
+    "CFrame": [
+     8455.6,
+     9,
+     18,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.29411764705882354,
+     0.8862745098039215,
+     0.8196078431372549
+    ],
+    "Material": "Neon"
+   }
+  },
+  {
+   "Name": "Rib1_4",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     2.4,
+     16,
+     2.6
+    ],
+    "CFrame": [
+     8457,
+     8,
+     36,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.7529411764705882,
+     0.8196078431372549,
+     0.8352941176470589
+    ],
+    "Material": "Metal"
+   }
+  },
+  {
+   "Name": "Beacon1_4",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": false,
+    "Size": [
+     0.38,
+     7,
+     1.2
+    ],
+    "CFrame": [
+     8455.6,
+     9,
+     36,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.29411764705882354,
+     0.8862745098039215,
+     0.8196078431372549
+    ],
+    "Material": "Neon"
+   }
+  },
+  {
+   "Name": "Edge1",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     128,
+     4,
+     1
+    ],
+    "CFrame": [
+     8400,
+     2,
+     43.5,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.10980392156862745,
+     0.15294117647058825,
+     0.20392156862745098
+    ],
+    "Material": "Metal"
+   }
+  },
+  {
+   "Name": "Crossbeam0",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     116,
+     1.6,
+     2.7
+    ],
+    "CFrame": [
+     8400,
+     17,
+     -36,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.1843137254901961,
+     0.2549019607843137,
+     0.3254901960784314
+    ],
+    "Material": "Metal"
+   }
+  },
+  {
+   "Name": "Crossbeam1",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     116,
+     1.6,
+     2.7
+    ],
+    "CFrame": [
+     8400,
+     17,
+     -18,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.1843137254901961,
+     0.2549019607843137,
+     0.3254901960784314
+    ],
+    "Material": "Metal"
+   }
+  },
+  {
+   "Name": "Crossbeam2",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     116,
+     1.6,
+     2.7
+    ],
+    "CFrame": [
+     8400,
+     17,
+     0,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.1843137254901961,
+     0.2549019607843137,
+     0.3254901960784314
+    ],
+    "Material": "Metal"
+   }
+  },
+  {
+   "Name": "Crossbeam3",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     116,
+     1.6,
+     2.7
+    ],
+    "CFrame": [
+     8400,
+     17,
+     18,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.1843137254901961,
+     0.2549019607843137,
+     0.3254901960784314
+    ],
+    "Material": "Metal"
+   }
+  },
+  {
+   "Name": "Crossbeam4",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     116,
+     1.6,
+     2.7
+    ],
+    "CFrame": [
+     8400,
+     17,
+     36,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.1843137254901961,
+     0.2549019607843137,
+     0.3254901960784314
+    ],
+    "Material": "Metal"
+   }
+  },
+  {
+   "Name": "Skylight-52",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     6,
+     0.45,
+     82
+    ],
+    "CFrame": [
+     8348,
+     18.2,
+     0,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.3254901960784314,
+     0.4823529411764706,
+     0.5411764705882353
+    ],
+    "Material": "Glass"
+   }
+  },
+  {
+   "Name": "Skylight-28",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     6,
+     0.45,
+     82
+    ],
+    "CFrame": [
+     8372,
+     18.2,
+     0,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.3254901960784314,
+     0.4823529411764706,
+     0.5411764705882353
+    ],
+    "Material": "Glass"
+   }
+  },
+  {
+   "Name": "Skylight28",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     6,
+     0.45,
+     82
+    ],
+    "CFrame": [
+     8428,
+     18.2,
+     0,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.3254901960784314,
+     0.4823529411764706,
+     0.5411764705882353
+    ],
+    "Material": "Glass"
+   }
+  },
+  {
+   "Name": "Skylight52",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     6,
+     0.45,
+     82
+    ],
+    "CFrame": [
+     8452,
+     18.2,
+     0,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.3254901960784314,
+     0.4823529411764706,
+     0.5411764705882353
+    ],
+    "Material": "Glass"
+   }
+  },
+  {
+   "Name": "Runway-1_0",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": false,
+    "Size": [
+     1.1,
+     0.22,
+     3.7
+    ],
+    "CFrame": [
+     8390,
+     0.12,
+     33,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     1.0,
+     0.6745098039215687,
+     0.25098039215686274
+    ],
+    "Material": "Neon"
+   }
+  },
+  {
+   "Name": "Runway1_0",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": false,
+    "Size": [
+     1.1,
+     0.22,
+     3.7
+    ],
+    "CFrame": [
+     8410,
+     0.12,
+     33,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     1.0,
+     0.6745098039215687,
+     0.25098039215686274
+    ],
+    "Material": "Neon"
+   }
+  },
+  {
+   "Name": "Runway-1_1",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": false,
+    "Size": [
+     1.1,
+     0.22,
+     3.7
+    ],
+    "CFrame": [
+     8390,
+     0.12,
+     27,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.29411764705882354,
+     0.8862745098039215,
+     0.8196078431372549
+    ],
+    "Material": "Neon"
+   }
+  },
+  {
+   "Name": "Runway1_1",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": false,
+    "Size": [
+     1.1,
+     0.22,
+     3.7
+    ],
+    "CFrame": [
+     8410,
+     0.12,
+     27,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.29411764705882354,
+     0.8862745098039215,
+     0.8196078431372549
+    ],
+    "Material": "Neon"
+   }
+  },
+  {
+   "Name": "Runway-1_2",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": false,
+    "Size": [
+     1.1,
+     0.22,
+     3.7
+    ],
+    "CFrame": [
+     8390,
+     0.12,
+     21,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.29411764705882354,
+     0.8862745098039215,
+     0.8196078431372549
+    ],
+    "Material": "Neon"
+   }
+  },
+  {
+   "Name": "Runway1_2",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": false,
+    "Size": [
+     1.1,
+     0.22,
+     3.7
+    ],
+    "CFrame": [
+     8410,
+     0.12,
+     21,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.29411764705882354,
+     0.8862745098039215,
+     0.8196078431372549
+    ],
+    "Material": "Neon"
+   }
+  },
+  {
+   "Name": "Runway-1_3",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": false,
+    "Size": [
+     1.1,
+     0.22,
+     3.7
+    ],
+    "CFrame": [
+     8390,
+     0.12,
+     15,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     1.0,
+     0.6745098039215687,
+     0.25098039215686274
+    ],
+    "Material": "Neon"
+   }
+  },
+  {
+   "Name": "Runway1_3",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": false,
+    "Size": [
+     1.1,
+     0.22,
+     3.7
+    ],
+    "CFrame": [
+     8410,
+     0.12,
+     15,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     1.0,
+     0.6745098039215687,
+     0.25098039215686274
+    ],
+    "Material": "Neon"
+   }
+  },
+  {
+   "Name": "Runway-1_4",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": false,
+    "Size": [
+     1.1,
+     0.22,
+     3.7
+    ],
+    "CFrame": [
+     8390,
+     0.12,
+     9,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.29411764705882354,
+     0.8862745098039215,
+     0.8196078431372549
+    ],
+    "Material": "Neon"
+   }
+  },
+  {
+   "Name": "Runway1_4",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": false,
+    "Size": [
+     1.1,
+     0.22,
+     3.7
+    ],
+    "CFrame": [
+     8410,
+     0.12,
+     9,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.29411764705882354,
+     0.8862745098039215,
+     0.8196078431372549
+    ],
+    "Material": "Neon"
+   }
+  },
+  {
+   "Name": "Runway-1_5",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": false,
+    "Size": [
+     1.1,
+     0.22,
+     3.7
+    ],
+    "CFrame": [
+     8390,
+     0.12,
+     3,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.29411764705882354,
+     0.8862745098039215,
+     0.8196078431372549
+    ],
+    "Material": "Neon"
+   }
+  },
+  {
+   "Name": "Runway1_5",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": false,
+    "Size": [
+     1.1,
+     0.22,
+     3.7
+    ],
+    "CFrame": [
+     8410,
+     0.12,
+     3,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.29411764705882354,
+     0.8862745098039215,
+     0.8196078431372549
+    ],
+    "Material": "Neon"
+   }
+  },
+  {
+   "Name": "Runway-1_6",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": false,
+    "Size": [
+     1.1,
+     0.22,
+     3.7
+    ],
+    "CFrame": [
+     8390,
+     0.12,
+     -3,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     1.0,
+     0.6745098039215687,
+     0.25098039215686274
+    ],
+    "Material": "Neon"
+   }
+  },
+  {
+   "Name": "Runway1_6",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": false,
+    "Size": [
+     1.1,
+     0.22,
+     3.7
+    ],
+    "CFrame": [
+     8410,
+     0.12,
+     -3,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     1.0,
+     0.6745098039215687,
+     0.25098039215686274
+    ],
+    "Material": "Neon"
+   }
+  },
+  {
+   "Name": "Runway-1_7",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": false,
+    "Size": [
+     1.1,
+     0.22,
+     3.7
+    ],
+    "CFrame": [
+     8390,
+     0.12,
+     -9,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.29411764705882354,
+     0.8862745098039215,
+     0.8196078431372549
+    ],
+    "Material": "Neon"
+   }
+  },
+  {
+   "Name": "Runway1_7",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": false,
+    "Size": [
+     1.1,
+     0.22,
+     3.7
+    ],
+    "CFrame": [
+     8410,
+     0.12,
+     -9,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.29411764705882354,
+     0.8862745098039215,
+     0.8196078431372549
+    ],
+    "Material": "Neon"
+   }
+  },
+  {
+   "Name": "Runway-1_8",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": false,
+    "Size": [
+     1.1,
+     0.22,
+     3.7
+    ],
+    "CFrame": [
+     8390,
+     0.12,
+     -15,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.29411764705882354,
+     0.8862745098039215,
+     0.8196078431372549
+    ],
+    "Material": "Neon"
+   }
+  },
+  {
+   "Name": "Runway1_8",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": false,
+    "Size": [
+     1.1,
+     0.22,
+     3.7
+    ],
+    "CFrame": [
+     8410,
+     0.12,
+     -15,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.29411764705882354,
+     0.8862745098039215,
+     0.8196078431372549
+    ],
+    "Material": "Neon"
+   }
+  },
+  {
+   "Name": "Runway-1_9",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": false,
+    "Size": [
+     1.1,
+     0.22,
+     3.7
+    ],
+    "CFrame": [
+     8390,
+     0.12,
+     -21,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     1.0,
+     0.6745098039215687,
+     0.25098039215686274
+    ],
+    "Material": "Neon"
+   }
+  },
+  {
+   "Name": "Runway1_9",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": false,
+    "Size": [
+     1.1,
+     0.22,
+     3.7
+    ],
+    "CFrame": [
+     8410,
+     0.12,
+     -21,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     1.0,
+     0.6745098039215687,
+     0.25098039215686274
+    ],
+    "Material": "Neon"
+   }
+  },
+  {
+   "Name": "Runway-1_10",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": false,
+    "Size": [
+     1.1,
+     0.22,
+     3.7
+    ],
+    "CFrame": [
+     8390,
+     0.12,
+     -27,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.29411764705882354,
+     0.8862745098039215,
+     0.8196078431372549
+    ],
+    "Material": "Neon"
+   }
+  },
+  {
+   "Name": "Runway1_10",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": false,
+    "Size": [
+     1.1,
+     0.22,
+     3.7
+    ],
+    "CFrame": [
+     8410,
+     0.12,
+     -27,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.29411764705882354,
+     0.8862745098039215,
+     0.8196078431372549
+    ],
+    "Material": "Neon"
+   }
+  },
+  {
+   "Name": "Runway-1_11",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": false,
+    "Size": [
+     1.1,
+     0.22,
+     3.7
+    ],
+    "CFrame": [
+     8390,
+     0.12,
+     -33,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.29411764705882354,
+     0.8862745098039215,
+     0.8196078431372549
+    ],
+    "Material": "Neon"
+   }
+  },
+  {
+   "Name": "Runway1_11",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": false,
+    "Size": [
+     1.1,
+     0.22,
+     3.7
+    ],
+    "CFrame": [
+     8410,
+     0.12,
+     -33,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.29411764705882354,
+     0.8862745098039215,
+     0.8196078431372549
+    ],
+    "Material": "Neon"
+   }
+  },
+  {
+   "Name": "GaragePad",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     23,
+     0.56,
+     17
+    ],
+    "CFrame": [
+     8368,
+     0.28,
+     -8,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.10980392156862745,
+     0.15294117647058825,
+     0.20392156862745098
+    ],
+    "Material": "Metal"
+   }
+  },
+  {
+   "Name": "GarageConsole",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     12,
+     4,
+     3
+    ],
+    "CFrame": [
+     8368,
+     2,
+     -12,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.1843137254901961,
+     0.2549019607843137,
+     0.3254901960784314
+    ],
+    "Material": "Metal"
+   },
+   "Children": [
+    {
+     "ClassName": "ProximityPrompt",
+     "Name": "Garage",
+     "Properties": {
+      "ActionText": "열기",
+      "ObjectText": "02   /   기체 차고",
+      "MaxActivationDistance": 12,
+      "RequiresLineOfSight": false,
+      "HoldDuration": 0
+     }
+    }
+   ]
+  },
+  {
+   "Name": "GarageTop",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     13,
+     0.5,
+     3.6
+    ],
+    "CFrame": [
+     8368,
+     4.25,
+     -12,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     1.0,
+     0.6745098039215687,
+     0.25098039215686274
+    ],
+    "Material": "Neon"
+   }
+  },
+  {
+   "Name": "PlayPad",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     23,
+     0.56,
+     17
+    ],
+    "CFrame": [
+     8432,
+     0.28,
+     -8,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.10980392156862745,
+     0.15294117647058825,
+     0.20392156862745098
+    ],
+    "Material": "Metal"
+   }
+  },
+  {
+   "Name": "PlayConsole",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     12,
+     4,
+     3
+    ],
+    "CFrame": [
+     8432,
+     2,
+     -12,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.1843137254901961,
+     0.2549019607843137,
+     0.3254901960784314
+    ],
+    "Material": "Metal"
+   },
+   "Children": [
+    {
+     "ClassName": "ProximityPrompt",
+     "Name": "Play",
+     "Properties": {
+      "ActionText": "열기",
+      "ObjectText": "01   /   경기 출격",
+      "MaxActivationDistance": 12,
+      "RequiresLineOfSight": false,
+      "HoldDuration": 0
+     }
+    }
+   ]
+  },
+  {
+   "Name": "PlayTop",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     13,
+     0.5,
+     3.6
+    ],
+    "CFrame": [
+     8432,
+     4.25,
+     -12,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.29411764705882354,
+     0.8862745098039215,
+     0.8196078431372549
+    ],
+    "Material": "Neon"
+   }
+  },
+  {
+   "Name": "Cradle-1",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     18,
+     1.6,
+     13
+    ],
+    "CFrame": [
+     8356,
+     0.8,
+     -28,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.10980392156862745,
+     0.15294117647058825,
+     0.20392156862745098
+    ],
+    "Material": "Metal"
+   }
+  },
+  {
+   "Name": "Keel-1",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     5,
+     2.4,
+     11
+    ],
+    "CFrame": [
+     8356,
+     3.4,
+     -28,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.1843137254901961,
+     0.2549019607843137,
+     0.3254901960784314
+    ],
+    "Material": "Metal"
+   }
+  },
+  {
+   "Name": "Nose-1",
+   "ClassName": "WedgePart",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     4.9,
+     2.1,
+     5.5
+    ],
+    "CFrame": [
+     8356,
+     3.3,
+     -22,
+     -1.0,
+     0,
+     1.2246467991473532e-16,
+     0,
+     1,
+     0,
+     -1.2246467991473532e-16,
+     0,
+     -1.0
+    ],
+    "Color": [
+     0.7529411764705882,
+     0.8196078431372549,
+     0.8352941176470589
+    ],
+    "Material": "Metal"
+   }
+  },
+  {
+   "Name": "Canopy-1",
+   "ClassName": "WedgePart",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     3.8,
+     1.8,
+     5.8
+    ],
+    "CFrame": [
+     8356,
+     5,
+     -28.4,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.21568627450980393,
+     0.4588235294117647,
+     0.5372549019607843
+    ],
+    "Material": "Glass"
+   }
+  },
+  {
+   "Name": "Foil-1_-1",
+   "ClassName": "WedgePart",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     2.6,
+     0.8,
+     8
+    ],
+    "CFrame": [
+     8351.7,
+     3.1,
+     -29,
+     0.9396926207859084,
+     0,
+     -0.3420201433256687,
+     0,
+     1,
+     0,
+     0.3420201433256687,
+     0,
+     0.9396926207859084
+    ],
+    "Color": [
+     0.7529411764705882,
+     0.8196078431372549,
+     0.8352941176470589
+    ],
+    "Material": "Metal"
+   }
+  },
+  {
+   "Name": "Pod-1_-1",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     2.5,
+     1.9,
+     4.2
+    ],
+    "CFrame": [
+     8351.2,
+     3.4,
+     -31.8,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.1843137254901961,
+     0.2549019607843137,
+     0.3254901960784314
+    ],
+    "Material": "Metal"
+   }
+  },
+  {
+   "Name": "Port-1_-1",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     1.9,
+     1.1,
+     0.3
+    ],
+    "CFrame": [
+     8351.2,
+     3.5,
+     -34,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     1.0,
+     0.6745098039215687,
+     0.25098039215686274
+    ],
+    "Material": "Neon"
+   }
+  },
+  {
+   "Name": "Foil-1_1",
+   "ClassName": "WedgePart",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     2.6,
+     0.8,
+     8
+    ],
+    "CFrame": [
+     8360.3,
+     3.1,
+     -29,
+     0.9396926207859084,
+     0,
+     0.3420201433256687,
+     0,
+     1,
+     0,
+     -0.3420201433256687,
+     0,
+     0.9396926207859084
+    ],
+    "Color": [
+     0.7529411764705882,
+     0.8196078431372549,
+     0.8352941176470589
+    ],
+    "Material": "Metal"
+   }
+  },
+  {
+   "Name": "Pod-1_1",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     2.5,
+     1.9,
+     4.2
+    ],
+    "CFrame": [
+     8360.8,
+     3.4,
+     -31.8,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.1843137254901961,
+     0.2549019607843137,
+     0.3254901960784314
+    ],
+    "Material": "Metal"
+   }
+  },
+  {
+   "Name": "Port-1_1",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     1.9,
+     1.1,
+     0.3
+    ],
+    "CFrame": [
+     8360.8,
+     3.5,
+     -34,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     1.0,
+     0.6745098039215687,
+     0.25098039215686274
+    ],
+    "Material": "Neon"
+   }
+  },
+  {
+   "Name": "Cradle1",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     18,
+     1.6,
+     13
+    ],
+    "CFrame": [
+     8444,
+     0.8,
+     -28,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.10980392156862745,
+     0.15294117647058825,
+     0.20392156862745098
+    ],
+    "Material": "Metal"
+   }
+  },
+  {
+   "Name": "Keel1",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     5,
+     2.4,
+     11
+    ],
+    "CFrame": [
+     8444,
+     3.4,
+     -28,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.1843137254901961,
+     0.2549019607843137,
+     0.3254901960784314
+    ],
+    "Material": "Metal"
+   }
+  },
+  {
+   "Name": "Nose1",
+   "ClassName": "WedgePart",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     4.9,
+     2.1,
+     5.5
+    ],
+    "CFrame": [
+     8444,
+     3.3,
+     -22,
+     -1.0,
+     0,
+     1.2246467991473532e-16,
+     0,
+     1,
+     0,
+     -1.2246467991473532e-16,
+     0,
+     -1.0
+    ],
+    "Color": [
+     0.7529411764705882,
+     0.8196078431372549,
+     0.8352941176470589
+    ],
+    "Material": "Metal"
+   }
+  },
+  {
+   "Name": "Canopy1",
+   "ClassName": "WedgePart",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     3.8,
+     1.8,
+     5.8
+    ],
+    "CFrame": [
+     8444,
+     5,
+     -28.4,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.21568627450980393,
+     0.4588235294117647,
+     0.5372549019607843
+    ],
+    "Material": "Glass"
+   }
+  },
+  {
+   "Name": "Foil1_-1",
+   "ClassName": "WedgePart",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     2.6,
+     0.8,
+     8
+    ],
+    "CFrame": [
+     8439.7,
+     3.1,
+     -29,
+     0.9396926207859084,
+     0,
+     -0.3420201433256687,
+     0,
+     1,
+     0,
+     0.3420201433256687,
+     0,
+     0.9396926207859084
+    ],
+    "Color": [
+     0.7529411764705882,
+     0.8196078431372549,
+     0.8352941176470589
+    ],
+    "Material": "Metal"
+   }
+  },
+  {
+   "Name": "Pod1_-1",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     2.5,
+     1.9,
+     4.2
+    ],
+    "CFrame": [
+     8439.2,
+     3.4,
+     -31.8,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.1843137254901961,
+     0.2549019607843137,
+     0.3254901960784314
+    ],
+    "Material": "Metal"
+   }
+  },
+  {
+   "Name": "Port1_-1",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     1.9,
+     1.1,
+     0.3
+    ],
+    "CFrame": [
+     8439.2,
+     3.5,
+     -34,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.29411764705882354,
+     0.8862745098039215,
+     0.8196078431372549
+    ],
+    "Material": "Neon"
+   }
+  },
+  {
+   "Name": "Foil1_1",
+   "ClassName": "WedgePart",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     2.6,
+     0.8,
+     8
+    ],
+    "CFrame": [
+     8448.3,
+     3.1,
+     -29,
+     0.9396926207859084,
+     0,
+     0.3420201433256687,
+     0,
+     1,
+     0,
+     -0.3420201433256687,
+     0,
+     0.9396926207859084
+    ],
+    "Color": [
+     0.7529411764705882,
+     0.8196078431372549,
+     0.8352941176470589
+    ],
+    "Material": "Metal"
+   }
+  },
+  {
+   "Name": "Pod1_1",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     2.5,
+     1.9,
+     4.2
+    ],
+    "CFrame": [
+     8448.8,
+     3.4,
+     -31.8,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.1843137254901961,
+     0.2549019607843137,
+     0.3254901960784314
+    ],
+    "Material": "Metal"
+   }
+  },
+  {
+   "Name": "Port1_1",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     1.9,
+     1.1,
+     0.3
+    ],
+    "CFrame": [
+     8448.8,
+     3.5,
+     -34,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.29411764705882354,
+     0.8862745098039215,
+     0.8196078431372549
+    ],
+    "Material": "Neon"
+   }
+  },
+  {
+   "Name": "Concourse",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     49,
+     5,
+     0.8
+    ],
+    "CFrame": [
+     8400,
+     10,
+     -40,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.10980392156862745,
+     0.15294117647058825,
+     0.20392156862745098
+    ],
+    "Material": "Metal"
+   },
+   "Children": [
+    {
+     "Name": "Display",
+     "ClassName": "SurfaceGui",
+     "Properties": {
+      "Face": "Back",
+      "CanvasSize": [
+       900,
+       220
+      ]
+     },
+     "Children": [
+      {
+       "Name": "Type",
+       "ClassName": "TextLabel",
+       "Properties": {
+        "Size": {
+         "UDim2": [
+          [
+           1,
+           0
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "Text": "F I L A M E N T    /    FLIGHT DECK",
+        "TextScaled": true,
+        "Font": "GothamBold",
+        "TextColor3": [
+         0.81,
+         0.97,
+         0.98
+        ],
+        "BackgroundTransparency": 1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "Name": "LeftBay",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     17,
+     3,
+     0.8
+    ],
+    "CFrame": [
+     8368,
+     7,
+     -17,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.10980392156862745,
+     0.15294117647058825,
+     0.20392156862745098
+    ],
+    "Material": "Metal"
+   },
+   "Children": [
+    {
+     "Name": "Display",
+     "ClassName": "SurfaceGui",
+     "Properties": {
+      "Face": "Back",
+      "CanvasSize": [
+       900,
+       220
+      ]
+     },
+     "Children": [
+      {
+       "Name": "Type",
+       "ClassName": "TextLabel",
+       "Properties": {
+        "Size": {
+         "UDim2": [
+          [
+           1,
+           0
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "Text": "02  /  차고",
+        "TextScaled": true,
+        "Font": "GothamBold",
+        "TextColor3": [
+         0.81,
+         0.97,
+         0.98
+        ],
+        "BackgroundTransparency": 1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "Name": "RightBay",
+   "ClassName": "Part",
+   "Properties": {
+    "Anchored": true,
+    "CanCollide": true,
+    "Size": [
+     17,
+     3,
+     0.8
+    ],
+    "CFrame": [
+     8432,
+     7,
+     -17,
+     1.0,
+     0,
+     0.0,
+     0,
+     1,
+     0,
+     -0.0,
+     0,
+     1.0
+    ],
+    "Color": [
+     0.10980392156862745,
+     0.15294117647058825,
+     0.20392156862745098
+    ],
+    "Material": "Metal"
+   },
+   "Children": [
+    {
+     "Name": "Display",
+     "ClassName": "SurfaceGui",
+     "Properties": {
+      "Face": "Back",
+      "CanvasSize": [
+       900,
+       220
+      ]
+     },
+     "Children": [
+      {
+       "Name": "Type",
+       "ClassName": "TextLabel",
+       "Properties": {
+        "Size": {
+         "UDim2": [
+          [
+           1,
+           0
+          ],
+          [
+           1,
+           0
+          ]
+         ]
+        },
+        "Text": "01  /  출격",
+        "TextScaled": true,
+        "Font": "GothamBold",
+        "TextColor3": [
+         0.81,
+         0.97,
+         0.98
+        ],
+        "BackgroundTransparency": 1
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

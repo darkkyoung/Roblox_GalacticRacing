@@ -1,0 +1,14 @@
+PASS	fleet-relative profile: monotone, bounded, boost precedence in all modes
+PASS	actual authoritative drive body: rejected input, overlap, release, expiry, overheat and class
+TRANSITION,30,22.91644,16.82027,82.93745
+TRANSITION,60,22.91644,16.82027,82.93745
+TRANSITION,144,22.91644,16.82027,82.93745
+PASS	30/60/144 Hz pullback and return: identical at common time, no overshoot
+PASS	actual hull mesh projection for every chassis/Lens/C mode and portrait/landscape
+PASS	course rocks and CanQuery=false structures constrain boom; terrain, bounded release, epoch cleanup
+PASS	visual levels and independent comfort; no effects at rest or Off
+CURVE,30,15.96537,5.07834,-0.07340
+CURVE,60,15.96537,5.07356,-0.07328
+CURVE,144,15.96537,5.07045,-0.07321
+PASS	bank/crest and wrapped yaw: stable horizon and tracking on a moving render pose
+PASS client FX adapter: pooled 20/10 edge streaks; no central streaks; independent switches; camera replacement, reset, disposal

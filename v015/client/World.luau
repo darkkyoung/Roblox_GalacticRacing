@@ -1,0 +1,375 @@
+-- No collision or position queries on the rendered road. All pilots use the same cubic sheet.
+local W = {}
+local V = Vector3.new
+local service = game:GetService("AssetService")
+-- Stream small fallback parts in local cells. The visibility threshold exceeds
+-- the fog distance plus the cell radius and a full update interval. The global
+-- terrain and large landmarks stay loaded. Physics uses Circuit at all distances.
+local views = {}
+local cell = 320
+function W.focus(root, x, z)
+	local view = views[root]
+	if not view then
+		return 0, 0
+	end
+	local total = #view.cells
+	-- Skip small updates. The hysteresis exceeds both the step and a frame at peak speed.
+	if (x - view.x) ^ 2 + (z - view.z) ^ 2 < 48 ^ 2 then
+		return view.hidden, total
+	end
+	view.x, view.z = x, z
+	for _, b in ipairs(view.cells) do
+		local r2 = (x - b.x) ^ 2 + (z - b.z) ^ 2
+		if b.visible and r2 > 1220 ^ 2 then
+			b.visible = false
+			view.hidden += 1
+			b.group.Parent = nil
+		elseif not b.visible and r2 < 1050 ^ 2 then
+			b.visible = true
+			view.hidden -= 1
+			b.group.Parent = root
+		end
+	end
+	return view.hidden, total
+end
+function W.build(t, kit, root, alive, progress, forceParts)
+	local cells, lookup = {}, {}
+	local function trim(position)
+		local x, z = math.floor(position.X / cell), math.floor(position.Z / cell)
+		local key = x .. ":" .. z
+		local group = lookup[key]
+		if not group then
+			group = Instance.new("Folder")
+			group.Name = "Detail_" .. key
+			group.Parent = root
+			lookup[key] = group
+			table.insert(cells, { group = group, x = (x + 0.5) * cell, z = (z + 0.5) * cell, visible = true })
+		end
+		return group
+	end
+	local pal = kit.palette(t.id)
+	local work = 0
+	local palette = {}
+	for c, col in pairs(pal) do
+		palette[c] = Color3.fromRGB(math.floor(col / 65536), math.floor(col / 256) % 256, col % 256)
+	end
+	local function tickBuild()
+		work += 1
+		if work % 135 == 0 then
+			progress(work)
+			task.wait()
+			assert(alive(), "route closed")
+		end
+	end
+	local function paint(p, c)
+		p.Name = c
+		p.Anchored = true
+		p.CanCollide = false
+		p.CanTouch = false
+		p.CanQuery = c == "sill"
+			or c == "steel"
+			or c == "glow"
+			or c == "rock"
+			or c == "shale"
+			or c == "panel"
+			or c == "hull"
+		p.Color = palette[c]
+		p.Material = if c == "glow"
+				or c == "lamp"
+				or c == "sign"
+				or c == "hazard"
+				or c == "jump"
+				or c == "boost"
+				or c == "energy"
+			then Enum.Material.Neon
+			elseif c == "path" or c == "field" or c == "dust" or c == "ridge" then (if t.id == 1
+				then Enum.Material.Sand
+				elseif t.id == 3 then Enum.Material.Snow
+				else Enum.Material.Concrete)
+			elseif c == "shale" or c == "clay" or c == "rock" then Enum.Material.Slate
+			elseif c == "steel" or c == "hull" or c == "panel" then Enum.Material.Metal
+			else Enum.Material.SmoothPlastic
+		p.CastShadow = c == "steel"
+			or c == "sill"
+			or c == "rock"
+			or c == "crown"
+			or c == "panel"
+			or c == "hull"
+			or c == "shale"
+			or c == "slit"
+	end
+	local native = false
+	local function part(c, frame, size, kind, decorative)
+		tickBuild()
+		local p = Instance.new(kind or "Part")
+		paint(p, c)
+		p.Size = size
+		p.CFrame = frame
+		p.Parent = if decorative or (native and math.max(size.X, size.Z) < 190 and c ~= "field")
+			then trim(frame.Position)
+			else root
+		return p
+	end
+	local faces, boxes = {}, {}
+	kit.build(t, function(c, a, b, d, e, tag)
+		table.insert(faces, { c, V(table.unpack(a)), V(table.unpack(b)), V(table.unpack(d)), V(table.unpack(e)), tag })
+	end, function(...)
+		table.insert(boxes, { ... })
+	end)
+	local layer = Instance.new("Folder")
+	layer.Name = "Road"
+	layer.Parent = root
+	local function meshes()
+		local groups = {}
+		for _, f in ipairs(faces) do
+			local v = f[2]
+			local k = f[1] .. ":" .. math.floor(v.X / 1350) .. ":" .. math.floor(v.Z / 1350)
+			groups[k] = groups[k] or {}
+			table.insert(groups[k], f)
+		end
+		local n = 0
+		for _, group in pairs(groups) do
+			assert(alive(), "route closed")
+			local lo, hi = V(math.huge, math.huge, math.huge), V(-math.huge, -math.huge, -math.huge)
+			for _, f in ipairs(group) do
+				for j = 2, 5 do
+					lo = lo:Min(f[j])
+					hi = hi:Max(f[j])
+				end
+			end
+			local mesh = assert(service:CreateEditableMesh(), "mesh budget")
+			layer.Destroying:Once(function()
+				mesh:Destroy()
+			end)
+			local mid = (hi + lo) / 2
+			-- Share seam vertices within each material. Preserve flat shading for rocks.
+			local shared = {}
+			local function vertex(v, tag)
+				if tag == "cliff" or tag == "lid" then
+					return mesh:AddVertex(v - mid)
+				end
+				local id = shared[v]
+				if not id then
+					id = mesh:AddVertex(v - mid)
+					shared[v] = id
+				end
+				return id
+			end
+			for _, f in ipairs(group) do
+				local a, b, c = vertex(f[2], f[6]), vertex(f[3], f[6]), vertex(f[4], f[6])
+				local function tri(x, y, z)
+					if f[6] == "cliff" or f[6] == "lid" then
+						mesh:AddTriangle(x, y, z)
+					else
+						mesh:AddTriangle(z, y, x)
+					end
+					if f[6] == "arrow" or f[6] == "wall" or f[6] == "rail" then
+						mesh:AddTriangle(x, y, z)
+					end
+				end
+				tri(a, b, c)
+				if f[4] ~= f[5] then
+					tri(a, c, vertex(f[5], f[6]))
+				end
+			end
+			local p = service:CreateMeshPartAsync(Content.fromObject(mesh))
+			if not alive() then
+				p:Destroy()
+				error("route closed")
+			end
+			paint(p, group[1][1])
+			p.CFrame = CFrame.new(mid)
+			p.Parent = layer
+			n += 1
+			if n % 8 == 0 then
+				progress(n)
+				task.wait()
+			end
+		end
+	end
+	local function triangle(c, a, b, d)
+		local ab, ac, bc = b - a, d - a, d - b
+		if ab.Magnitude > math.max(ac.Magnitude, bc.Magnitude) then
+			a, d = d, a
+		elseif ac.Magnitude > bc.Magnitude then
+			a, b = b, a
+		end
+		ab, ac, bc = b - a, d - a, d - b
+		local right, back = ac:Cross(ab).Unit, bc.Unit
+		local up = back:Cross(right)
+		for i, q in ipairs({ b, d }) do
+			local base = math.abs((q - a):Dot(back))
+			if base > 0.005 then
+				local sign = if i == 1 then 1 else -1
+				part(
+					c,
+					CFrame.fromMatrix((a + q) / 2 - V(0, 0.2, 0), right * sign, up, back * sign),
+					V(0.4, math.abs(ab:Dot(up)), base),
+					"WedgePart"
+				)
+			end
+		end
+	end
+	local success, reason = false, "manual"
+	if not forceParts then
+		success, reason = pcall(meshes)
+	end
+	if not success then
+		native = true
+		layer:Destroy()
+		if not alive() then
+			return
+		end
+		warn("[OVERDRIVE] Native road", reason)
+		-- The fallback keeps the floor triangles precise. Outer terrain has
+		-- a cheaper profile of three overlapping, oriented shoulders per side.
+		local function slab(c, a, b, d, e, depth, padding, decorative)
+			local span = b + d - a - e
+			local across = e + d - a - b
+			local axis = span:Cross(across)
+			if axis.Magnitude < 0.00001 then
+				return
+			end
+			local along = span.Unit
+			local right = axis.Unit:Cross(along)
+			local length = math.max((b - a).Magnitude, (d - e).Magnitude)
+			local width = math.abs(right:Dot(across)) * 0.5
+			local pos = (a + b + d + e) * 0.25
+			-- Local X and Z run across and along the road respectively.
+			local up = along:Cross(right)
+			if up.Y < 0 then
+				up = -up
+				right = -right
+			end
+			part(
+				c,
+				CFrame.fromMatrix(pos - up * (depth * 0.5 - 0.08), right, up, along),
+				V(width + padding, depth, length + padding),
+				nil,
+				decorative
+			)
+		end
+		local cliff = 0
+		for index, f in ipairs(faces) do
+			local c, a, b, d, e, tag = table.unpack(f)
+			if tag == "floor" then
+				triangle(c, a, b, d)
+				triangle(c, a, d, e)
+			elseif tag == "bank" then
+				local last = faces[index + 2]
+				if (e - last[2]).Magnitude < (a - last[5]).Magnitude then
+					slab(c, a, b, last[4], last[5], 4, 1.6, false)
+				else
+					slab(c, last[2], last[3], d, e, 4, 1.6, false)
+				end
+			elseif tag == "bluff" then
+				local last = faces[index + 1]
+				if (e - last[2]).Magnitude < (a - last[5]).Magnitude then
+					slab(c, a, b, last[4], last[5], 11, 7, false)
+				else
+					slab(c, last[2], last[3], d, e, 11, 7, false)
+				end
+			elseif tag == "skirt" then
+				slab(c, a, b, d, e, 14, 6, false)
+			elseif tag == "liner" or tag == "haunch" or tag == "canopy" then
+				slab(c, a, b, d, e, 2, 1.7, false)
+			elseif tag == "cliff" then
+				-- One pillar per face is expensive; retain silhouettes with a single spire per ring.
+				if cliff % 6 == 0 then
+					local center
+					-- A ring is followed by its matching lid carrying the exact top centre.
+					center = faces[index + 1][4]
+					local r = math.max(14, math.sqrt((b.X - center.X) ^ 2 + (b.Z - center.Z) ^ 2))
+					part(
+						c,
+						CFrame.new(center.X, (a.Y + b.Y) * 0.5, center.Z),
+						V(r * 1.25, math.max(1, b.Y - a.Y), r * 1.25)
+					)
+				end
+				cliff += 1
+			elseif tag == "mark" or tag == "glyph" or tag == "trim" then
+				-- A lit rectangular stroke on the local banked plane.
+				if tag == "glyph" then
+					a, b, d, e = b, d, e, a
+				end
+				local back = (a + e - b - d).Unit
+				local across = (e - a + d - b) * 0.5
+				local up = back:Cross(across).Unit
+				local width = math.max(0.1, math.abs(back:Cross(up):Dot(across)))
+				part(
+					c,
+					CFrame.lookAt((a + b + d + e) / 4, (b + d) / 2, up),
+					V(width, 0.11, (a + e - b - d).Magnitude / 2 + 0.08),
+					nil,
+					true
+				)
+			elseif tag == "arrow" then
+				part(c, CFrame.lookAt((a + b + d + e) / 4, (b + d) / 2), V(1, 1.6, 5), nil, true)
+			elseif tag == "wall" or tag == "rail" or tag == "curb" then
+				local u, v = (a + e) / 2, (b + d) / 2
+				local tall = tag == "rail" or tag == "wall"
+				local w = if tall then 0.46 else 1.7
+				part(
+					c,
+					CFrame.lookAt((u + v) / 2, v),
+					V(w, if tall then (e - a).Magnitude else 0.16, (v - u).Magnitude + 0.14),
+					nil,
+					tag ~= "wall"
+				)
+			end
+		end
+	end
+	if not success then
+		-- Three primitive cylinders preserve the same post silhouette, warning stripe and beacon.
+		for _, post in ipairs(t.posts) do
+			local p = t.sample(post.d)
+			local at = V(p.x - p.dz * post.side, t.height(post.d, post.side), p.z + p.dx * post.side)
+			local function column(c, h, r, y)
+				local barrel = part(
+					c,
+					CFrame.new(at + V(0, y, 0)) * CFrame.Angles(0, 0, math.pi / 2),
+					V(h, r * 2, r * 2),
+					nil,
+					c == "sign" or c == "hazard"
+				)
+				barrel.Shape = Enum.PartType.Cylinder
+			end
+			column(
+				if t.zone(post.d) == "Plain" or t.zone(post.d) == "Rift" then "shale" else "sill",
+				post.height + 3,
+				post.radius,
+				(post.height - 3) / 2
+			)
+			column("hazard", 1.6, post.radius + 0.14, 3.6)
+			column("sign", 1.15, post.radius + 0.1, post.height - 0.725)
+		end
+	end
+	for _, v in ipairs(boxes) do
+		local c, x, y, z, w, h, d, a, b = table.unpack(v)
+		if w > 2048 then
+			for i = -1, 1 do
+				for j = -1, 1 do
+					part(c, CFrame.new(x + i * w / 3, y, z + j * d / 3), V(w / 3, h, d / 3))
+				end
+			end
+		else
+			part(c, CFrame.new(x, y, z) * CFrame.Angles(0, a, 0) * CFrame.Angles(0, 0, b), V(w, h, d))
+		end
+	end
+	if not success and alive() then
+		views[root] = { x = math.huge, z = math.huge, cells = cells, hidden = 0 }
+		root.Destroying:Once(function()
+			views[root] = nil
+			for _, b in ipairs(cells) do
+				if not b.visible then
+					b.group:Destroy()
+				end
+			end
+			table.clear(cells)
+		end)
+		local start = t.sample(0)
+		W.focus(root, start.x, start.z)
+	end
+	return if success then "Mesh" else "Native"
+end
+return W

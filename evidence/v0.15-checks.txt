@@ -1,0 +1,66 @@
+PASS format, analysis, bytecode compilation for 17 Luau files
+Copper width 30.0-94.0 elevation 117.7-192.1 grade 0.06 bank 10.1 deg pads 21+4 posts 20 floor 320 error 0.087 peak 0.323 at 6832.1
+Metro width 26.0-90.0 elevation 110.6-180.2 grade 0.08 bank 10.2 deg pads 24+6 posts 37 floor 408 error 0.106 peak 0.343 at 3788.5
+Fjord width 26.0-86.0 elevation 110.9-202.7 grade 0.09 bank 10.2 deg pads 30+6 posts 54 floor 468 error 0.082 peak 0.329 at 3890.4
+Copper open 68.5% enclosed 16.2% road 7.5% bridge 7.8%
+PASS structure clearance, 5 lanes at 2 stud intervals	1
+Metro open 55.9% enclosed 21.8% road 14.3% bridge 8.1%
+PASS structure clearance, 5 lanes at 2 stud intervals	2
+Fjord open 61.7% enclosed 21.4% road 8.0% bridge 8.9%
+PASS structure clearance, 5 lanes at 2 stud intervals	3
+PASS 7%/s, reserved bit inert, slipstream, manual 160% target, 2.5s and no held-key refire
+PASS side scrape, slow and lethal frontal contacts on 6 rails, 120-tick wreck lock, invulnerability and ghost
+PASS swept high-speed frontal collisions against authored pylons	111
+PASS boost, energy, exit-pad bypass and reverse protection	Copper	20	4	1
+PASS boost, energy, exit-pad bypass and reverse protection	Metro	23	6	1
+PASS boost, energy, exit-pad bypass and reverse protection	Fjord	29	6	1
+PASS normal jumps, powered shortcuts, failed underspeed and lateral entries on all courses
+PASS safe route anchors, last split and one finish	Copper	24
+PASS safe route anchors, last split and one finish	Metro	23
+PASS safe route anchors, last split and one finish	Fjord	24
+PASS server ignition, 361 thresholds, overload latch at zero, 8 pilots, stale controls, 51-tick lock
+PASS isolation, ready barrier, player exits, winner and timeout, one return to deck
+PASS slipstream behind a moving leader only, grade and lateral separation, recovery and decay
+PASS Overdrive chase profiles at 30, 60, 144 Hz; no residual shake, shake off, landing, rebind
+PASS 156-degree sky, 130-degree glazed bow, six hangar stands, procedural texture, permission and memory fallbacks, disposal
+v0.15 hangar 499 editable parts
+PASS Hangar GLB with embedded 1024 x 512 orbital panorama
+PASS Copper GLB, 22476 triangles match Luau panel positions and winding
+PASS Metro GLB, 21894 triangles match Luau panel positions and winding
+PASS Fjord GLB, 27466 triangles match Luau panel positions and winding
+PASS HUD bounds in 9 viewports, launch targets, latch, boost, shield, roster, telemetry and camera control
+PASS pooled 96-ray texture and fallback paths, independent toggles, camera disposal
+PASS six hull sockets, dual jets 6–8x length, trail + ground + four bursts, fixed pools
+PASS mixer signals, one clock, countdown, draft, launch/pad/manual, impact, mute, built-in fallback
+Mesh	1	25774	triangles	1090	instances
+Native parented instances, every 80 stud	1	1327	2936
+Native	1	5947	instances
+Mesh	2	23994	triangles	1560	instances
+Native parented instances, every 80 stud	2	1864	4585
+Native	2	7738	instances
+Mesh	3	29838	triangles	1394	instances
+Native parented instances, every 80 stud	3	2020	5901
+Native	3	8642	instances
+PASS 3 routes, mesh, native and rollback on third mesh
+[Galactic Racing v0.15]	Sable	Sable
+[Galactic Racing v0.15]	Iris	Iris
+[Galactic Racing v0.15]	Tern	Tern
+[Galactic Racing v0.15]	Manta	Manta
+[Galactic Racing v0.15]	Vector	Vector
+[Galactic Racing v0.15]	Anvil	Anvil
+[Galactic Racing v0.15]	Copper	Mesh
+[Galactic Racing v0.15]	Metro	Mesh
+[Galactic Racing v0.15]	Fjord	Mesh
+[Galactic Racing v0.15]	Copper	Mesh
+[Galactic Racing v0.15]	Metro	Mesh
+[Galactic Racing v0.15]	Fjord	Mesh
+PASS client callbacks, all six hulls, controls, audio menu, route lifecycle, local/remote frames, results and return
+PASS 36 complete races, 108 laps, 2592 gates, 270 landings incl. 54 shortcuts
+Building project 'FILAMENT | Galactic Racing · v0.15 / Groundline'
+Built project to GalacticRacing-v0.15.rbxl
+Building project 'FILAMENT | Galactic Racing · v0.15 / Groundline'
+Built project to GalacticRacing-v0.15.rbxlx
+PASS bowed glass and 16 sky panels, tangent continuity and angular spans
+PASS 558 binary/XML instances; 499 station transforms; 19 matching sources
+PASS v0.15 Studio ZIP with guide and all sources 25 files
+BLOCKED: Roblox Studio F5, real multiplayer clients, audio output, device frame time and published services.

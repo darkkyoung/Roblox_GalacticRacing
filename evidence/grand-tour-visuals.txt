@@ -1,0 +1,14 @@
+cruise 48kHz PCM RMS 0.05177
+pulse 48kHz PCM RMS 0.05255
+sustain 48kHz PCM RMS 0.05375
+Loop GLB triangles {'Anvil.glb': 424, 'COL_Field.glb': 1320, 'Iris.glb': 360, 'Loop.glb': 23528, 'Manta.glb': 400, 'Sable.glb': 368, 'Tern.glb': 328, 'Vector.glb': 400}
+Metro GLB triangles {'Anvil.glb': 424, 'COL_Field.glb': 1320, 'Iris.glb': 360, 'Manta.glb': 400, 'Metro.glb': 28912, 'Sable.glb': 368, 'Tern.glb': 328, 'Vector.glb': 400}
+Fjord GLB triangles {'Anvil.glb': 424, 'COL_Field.glb': 1320, 'Fjord.glb': 21894, 'Iris.glb': 360, 'Manta.glb': 400, 'Sable.glb': 368, 'Tern.glb': 328, 'Vector.glb': 400}
+Steady LOD maximum terrain triangles 2280 tiles 165
+Loop	mesh	1651	instances on initial course construction (excluding ships, UI, service internals)
+Metro	mesh	1363	instances on initial course construction (excluding ships, UI, service internals)
+Fjord	mesh	1409	instances on initial course construction (excluding ships, UI, service internals)
+Loop	fallback	3769	instances on initial course construction (excluding ships, UI, service internals)
+Metro	fallback	6714	instances on initial course construction (excluding ships, UI, service internals)
+Fjord	fallback	7899	instances on initial course construction (excluding ships, UI, service internals)
+FX object adapter: cruise/pulse/thrust lengths, six/16 ground pool, off/low/reset/dispose, slope alignment and zero new Instances per frame PASS

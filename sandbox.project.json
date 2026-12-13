@@ -1,0 +1,44 @@
+{
+  "name": "Galactic Racing | Phase 1 Test",
+  "tree": {
+    "$className": "DataModel",
+    "$ignoreUnknownInstances": true,
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "$ignoreUnknownInstances": true,
+      "GR_Phase1": {
+        "$path": "src/shared"
+      }
+    },
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "$ignoreUnknownInstances": true,
+      "GR_Phase1": {
+        "$path": "src/server",
+        "EnableTest": {
+          "$className": "BoolValue",
+          "$properties": {
+            "Value": true
+          }
+        }
+      }
+    },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "$ignoreUnknownInstances": true,
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "$ignoreUnknownInstances": true,
+        "GR_Phase1": {
+          "$path": "src/client",
+          "EnableTest": {
+            "$className": "BoolValue",
+            "$properties": {
+              "Value": true
+            }
+          }
+        }
+      }
+    }
+  }
+}
