@@ -1,5 +1,7 @@
 # Technical Design — v0.2
 
+**v0.15 · Groundline.** v015.project.json으로 별도 빌드한다. 주행·발진·충돌·서버는 v0.14와 공유하고, 지형은 v015/shared에서 주행 높이와 함께 만든다. 창은 16면에 공통 배경을 분할 표시하고, 효과 전용 ScreenGui를 HUD의 안전 영역과 분리한다. [검증과 부품 대체 경로](v0.15.md).
+
 **OVERDRIVE.** overdrive.project.json으로 별도 빌드한다. 60Hz 서버에서 출력과 파괴·복귀, 패드와 슬립스트림을 판정하고 클라이언트는 주행을 예측해 후방 카메라, HUD와 추진 효과를 표시한다. [검증과 모델 대체 경로](OVERDRIVE.md).
 
 **Apex S.** apex_s.project.json은 Apex 서버와 기체, 카메라를 공유한다. 연속 폭 함수로 충돌·노면을 맞추고 곡선에 따라 메시 밀도를 조절한다. [모델 계측과 검증](APEX_S.md).

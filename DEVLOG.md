@@ -1,5 +1,7 @@
 # Development Log
 
+**2026-12-14 · v0.15 Groundline.** phase/1-driving-race-core, 기준 f76c2f4 → 지형 0e04382, 클라이언트 0831cfe. 3개 지상 코스, 함선과 고가 구간, 130도 관측창, 기체 성능 비교와 전체 화면 속도선을 추가했다. python3 scripts/check_v015.py에서 36경기, 구조물 간섭, GUI와 패키지 검사를 통과했다. [자동 결과 및 Studio 대기 항목](docs/v0.15.md).
+
 **2026-12-14 · OVERDRIVE.** phase/1-driving-race-core, 412d9bd → 구현 a6096f6, 0980dc0, 5b485d6. 출발 게이지, 패드, 3차원 코스, 파괴와 자동 귀환, 격납고, HUD와 추진 효과 통합. python3 scripts/check_overdrive.py와 sha256sum -c evidence/overdrive-sha256.txt 통과. [자동 36경기와 실기 대기](docs/OVERDRIVE.md).
 
 **2026-12-13 · Apex S.** phase/1-driving-race-core, 793d19b → 구현 3c8cb3c. 본선 34~38 stud, 그리드 46 stud, 라운지와 환경 경량화. python3 scripts/check_apex_s.py와 sha256sum -c evidence/apex-s-sha256.txt 통과. [자동 36경기와 후속 실기 검수](docs/APEX_S.md).

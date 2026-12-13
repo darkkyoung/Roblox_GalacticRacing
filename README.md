@@ -1,6 +1,14 @@
 # Galactic Racing — Roblox
 
-## OVERDRIVE · 최신 Studio 시승판
+## v0.15 · Groundline · 최신 Studio 시승판
+
+[**GalacticRacing-v0.15.rbxl**](build/GalacticRacing-v0.15.rbxl) · [RBXLX](build/GalacticRacing-v0.15.rbxlx) · [시승용 ZIP](build/GalacticRacing-v0.15.zip) · [조작과 검증](docs/v0.15.md) · [편집용 환경](v015/art/GalacticRacing-v0.15.blend)
+
+F5 → G에서 기체 성능 비교 → P에서 적동 자오선 선택 → 참가. 격납고에서 v0.15를 확인할 수 있다. 평원과 협곡에서 함선 안으로 들어가 출구의 점프대를 노려 보자. 아래 이미지는 Blender와 게임 HUD로 만든 미리보기다.
+
+![v0.15 적동 자오선](v015/art/HUD-v0.15.jpg)
+
+## v0.14 · OVERDRIVE · 이전 Studio 시승판
 
 [**RBXL 실행 파일**](build/GalacticRacing-Overdrive.rbxl) · [RBXLX](build/GalacticRacing-Overdrive.rbxlx) · [조작과 검증](docs/OVERDRIVE.md) · [편집용 환경](overdrive/art/Overdrive.blend)
 
