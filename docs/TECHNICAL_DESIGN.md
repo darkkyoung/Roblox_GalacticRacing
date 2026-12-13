@@ -1,5 +1,7 @@
 # Technical Design — v0.2
 
+**Airframes.** airframes.project.json이 Plaza의 서버와 주행 모듈을 재사용한다. Shipyard에서 형상과 추진구 좌표를 만들고 HullView에서 재질별 메시 또는 기본 부품으로 구성한다. [형상 비교 및 빌드](AIRFRAMES.md).
+
 **Zenith Plaza.** plaza.project.json이 기존 Zenith 코스와 서버 모듈을 재사용하며 서버·예측은 같은 Arcade와 plaza-1 기록 식별자를 사용한다. 벽 탐지는 현재 장면의 로컬 가림 처리에 사용한다. 광장 중계는 서버 시각을 받아 클라이언트에서 계산한다. [기술 검증](PLAZA.md).
 
 **Zenith.** zenith.project.json에서 세 코스의 지형과 섹터, 체크포인트, 부양 제어를 서버와 로컬 예측에 공유한다. 한 방향 이륙선과 공중 게이트 예외, 마지막 유효 지점 복귀를 검증한다. SceneLease 한 개가 480 stud 단위로 화면 주변 지형을 교체한다. zenith-1 기록은 이전 판과 분리한다. [검증](ZENITH.md).

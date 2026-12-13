@@ -1,6 +1,14 @@
 # Galactic Racing — Roblox
 
-## Zenith Plaza · 최신 Studio 시승판
+## Airframes · 최신 Studio 시승판
+
+[**RBXL 실행 파일**](build/GalacticRacing-Airframes.rbxl) · [RBXLX](build/GalacticRacing-Airframes.rbxlx) · [여섯 기체의 시승과 검증](docs/AIRFRAMES.md) · [Blender](airframes/art/Airframes.blend) · [GLB 6종](airframes/art/Airframes-GLB.zip)
+
+F5 → G에서 기체를 돌려보고 장착한 뒤 P에서 출격한다. 아래는 게임 상세 모델의 Blender 렌더다.
+
+![기체 후방 비교](airframes/art/Rear.jpg)
+
+## Zenith Plaza · 이전 Studio 시승판
 
 [**RBXL 실행 파일**](build/GalacticRacing-Plaza.rbxl) · [RBXLX](build/GalacticRacing-Plaza.rbxlx) · [시승 순서와 검증 결과](docs/PLAZA.md)
 

@@ -1,5 +1,7 @@
 # Development Log
 
+**2026-12-13 · Airframes.** phase/1-driving-race-core, 11c0995 → 구현 20515a8. 여섯 기체와 전시대를 교체하고 엔진 위치와 도장을 연결했다. python3 scripts/check_airframes.py 및 sha256sum -c evidence/airframes-sha256.txt 통과. [형상과 빌드 검증 및 다음 단계](docs/AIRFRAMES.md). Studio 실기 대기.
+
 **2026-12-13 · Zenith Plaza.** phase/1-driving-race-core, 기준 b8d8de4, 구현 bfd1195, 패키지 042ec30. 차고와 설정, 경기 분류, 광장 중계, 후방 카메라, 조향을 갱신했다. python3 scripts/check_plaza.py로 벽 시점 30건, 차고 투영 2,304건, 54경기와 패키지를 검증했다. 실제 Studio 확인 대기. [결과와 다음 단계](docs/PLAZA.md).
 
 **2026-12-13 · Zenith.** phase/1-driving-race-core, Flight Deck 5444798 → 구현 5467a2599306391d01c049c4359c46908d5ba8d9. 공용 정거장, 세 난이도, 6개 분기와 4개 낙차를 통합했다. python3 scripts/check_zenith.py로 주행 54회, 756개 섹터, 72회 다이빙, 서비스 대역, 패키지 일치를 확인했다. [결과와 재현 명령](docs/ZENITH.md). 실제 Studio 검수 대기.

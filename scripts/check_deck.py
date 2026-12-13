@@ -53,3 +53,7 @@ sp.run(['git', 'diff', '--exit-code', '--', 'evidence/zenith-racing.csv'], check
 sp.run(['python3', 'scripts/check_plaza.py'], check=True)
 sp.run(['sha256sum', '-c', 'evidence/plaza-sha256.txt'], check=True)
 sp.run(['git', 'diff', '--exit-code', '--', 'evidence/plaza-racing.csv'], check=True)
+
+# The Airframes art build shares the Plaza driving and race modules.
+sp.run(['python3', 'scripts/check_airframes.py'], check=True)
+sp.run(['sha256sum', '-c', 'evidence/airframes-sha256.txt'], check=True)
