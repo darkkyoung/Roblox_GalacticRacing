@@ -65,3 +65,7 @@ sp.run(['sha256sum', '-c', 'evidence/apex-sha256.txt'], check=True)
 # Narrow-road edition runs independently and retains the original Apex reference.
 sp.run(['python3', 'scripts/check_apex_s.py'], check=True)
 sp.run(['sha256sum', '-c', 'evidence/apex-s-sha256.txt'], check=True)
+
+# Run the independent OVERDRIVE gate after all earlier playtests.
+sp.run(['python3', 'scripts/check_overdrive.py'], check=True)
+sp.run(['sha256sum', '-c', 'evidence/overdrive-sha256.txt'], check=True)

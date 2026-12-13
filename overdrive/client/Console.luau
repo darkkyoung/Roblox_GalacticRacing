@@ -492,13 +492,16 @@ function Deck.new(o)
 				text(card, 0, 10, 246, 30, "0" .. i .. "    /    " .. v.level, 16, hue)
 				map(card, t, 29, 52, 188, 122, hue)
 				text(card, 0, 188, 246, 37, v.name, 20)
-				text(card, 0, 226, 246, 27, ("%s stud    ·    1랩"):format(math.floor(t.length + 0.5)), 15, muted)
+				text(card, 0, 226, 246, 27, ("랩당 %s stud"):format(math.floor(t.length + 0.5)), 15, muted)
 				btn(card, 8, 255, 230, 33, if o.route == i then "선택됨" else "선택", o.route == i, function()
 					o.route = i
 					show("Play")
 				end)
 			end
-			text(panel, 25, 416, 754, 40, o.C.routes[o.route].note, 16, muted)
+			text(panel, 25, 408, 754, 26, o.C.routes[o.route].note, 16, muted)
+			text(panel, 25, 435, 254, 24, "하늘색  ·  즉시 가속", 15, rgb(74, 224, 255))
+			text(panel, 279, 435, 246, 24, "연두색  ·  에너지 +40%", 15, rgb(165, 255, 101))
+			text(panel, 525, 435, 254, 24, "황금색  ·  점프대", 15, orange)
 			button(
 				25,
 				468,

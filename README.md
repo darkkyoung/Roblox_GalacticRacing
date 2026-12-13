@@ -1,6 +1,14 @@
 # Galactic Racing — Roblox
 
-## Apex S · 최신 Studio 시승판
+## OVERDRIVE · 최신 Studio 시승판
+
+[**RBXL 실행 파일**](build/GalacticRacing-Overdrive.rbxl) · [RBXLX](build/GalacticRacing-Overdrive.rbxlx) · [조작과 검증](docs/OVERDRIVE.md) · [편집용 환경](overdrive/art/Overdrive.blend)
+
+F5 → G 기체 장착 → P 코스 선택 → 참가. 카운트다운 1이 보일 때 가속을 눌러 출발 순간 90~100%를 노린다. 아래는 Blender 렌더와 HUD 코드로 만든 미리보기다.
+
+![출발](overdrive/art/Start.jpg)
+
+## Apex S · 이전 Studio 시승판
 
 [**RBXL 실행 파일**](build/GalacticRacing-ApexS.rbxl) · [RBXLX](build/GalacticRacing-ApexS.rbxlx) · [본선 폭과 검증](docs/APEX_S.md) · [편집용 환경](apex_s/art/ApexS.blend)
 

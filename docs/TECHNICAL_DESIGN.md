@@ -1,5 +1,7 @@
 # Technical Design — v0.2
 
+**OVERDRIVE.** overdrive.project.json으로 별도 빌드한다. 60Hz 서버에서 출력과 파괴·복귀, 패드와 슬립스트림을 판정하고 클라이언트는 주행을 예측해 후방 카메라, HUD와 추진 효과를 표시한다. [검증과 모델 대체 경로](OVERDRIVE.md).
+
 **Apex S.** apex_s.project.json은 Apex 서버와 기체, 카메라를 공유한다. 연속 폭 함수로 충돌·노면을 맞추고 곡선에 따라 메시 밀도를 조절한다. [모델 계측과 검증](APEX_S.md).
 
 **Apex.** apex.project.json은 이전 기체, 벽 반응과 카메라를 공유한다. 서버와 클라이언트는 연속 스플라인 위에서 같은 주행 모델을 사용한다. [구현 및 검증](APEX.md).
