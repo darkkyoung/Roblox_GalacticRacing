@@ -1,5 +1,7 @@
 # Galactic Racing — Phase 1 인수인계
 
+**Apex S · 2026-12-13.** Draft PR #1 phase/1-driving-race-core, 793d19b → 구현 3c8cb3c. python3 scripts/check_apex_s.py와 sha256sum -c evidence/apex-s-sha256.txt 통과. [Studio 검수](docs/APEX_S.md)에서 좁은 코너, 실제 다인 추월과 GPU 부담 확인이 남았다. 게시와 병합 보류.
+
 **Apex · 2026-12-13.** Draft PR #1 phase/1-driving-race-core, b93868a → 구현 bd031f2. python3 scripts/check_apex.py 및 sha256sum -c evidence/apex-sha256.txt 통과. 다음은 [Studio 검수](docs/APEX.md)에서 2~8명 접속, 기체 반응, 로딩과 GPU 부하 확인이다. 병합과 게시 보류.
 
 **Airframes · 2026-12-13.** Draft PR #1 phase/1-driving-race-core, 11c0995 → 구현 20515a8. python3 scripts/check_airframes.py 및 sha256sum -c evidence/airframes-sha256.txt 통과. [시승표](docs/AIRFRAMES.md)에 따라 실제 Mesh와 Native 표시, 양쪽 추진구, 다인 프레임 시간 확인이 남았다. 병합과 게시 보류.

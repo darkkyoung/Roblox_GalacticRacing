@@ -61,3 +61,7 @@ sp.run(['sha256sum', '-c', 'evidence/airframes-sha256.txt'], check=True)
 # Apex keeps its own race and model checks, without rewriting the earlier candidates.
 sp.run(['python3', 'scripts/check_apex.py'], check=True)
 sp.run(['sha256sum', '-c', 'evidence/apex-sha256.txt'], check=True)
+
+# Narrow-road edition runs independently and retains the original Apex reference.
+sp.run(['python3', 'scripts/check_apex_s.py'], check=True)
+sp.run(['sha256sum', '-c', 'evidence/apex-s-sha256.txt'], check=True)

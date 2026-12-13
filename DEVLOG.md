@@ -1,5 +1,7 @@
 # Development Log
 
+**2026-12-13 · Apex S.** phase/1-driving-race-core, 793d19b → 구현 3c8cb3c. 본선 34~38 stud, 그리드 46 stud, 라운지와 환경 경량화. python3 scripts/check_apex_s.py와 sha256sum -c evidence/apex-s-sha256.txt 통과. [자동 36경기와 후속 실기 검수](docs/APEX_S.md).
+
 **2026-12-13 · Apex.** phase/1-driving-race-core, 기준 b93868a → 구현 bd031f2. 개인 스피드전, 선내 라운지, 세 개의 독자 서킷, 자동·드리프트 충전을 통합했다. python3 scripts/check_apex.py와 sha256sum -c evidence/apex-sha256.txt 통과. 36회 자동 주행 및 [검증 상세](docs/APEX.md). Studio 실기 대기.
 
 **2026-12-13 · Airframes.** phase/1-driving-race-core, 11c0995 → 구현 20515a8. 여섯 기체와 전시대를 교체하고 엔진 위치와 도장을 연결했다. python3 scripts/check_airframes.py 및 sha256sum -c evidence/airframes-sha256.txt 통과. [형상과 빌드 검증 및 다음 단계](docs/AIRFRAMES.md). Studio 실기 대기.

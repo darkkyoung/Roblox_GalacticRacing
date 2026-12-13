@@ -1,6 +1,14 @@
 # Galactic Racing — Roblox
 
-## Apex · 최신 Studio 시승판
+## Apex S · 최신 Studio 시승판
+
+[**RBXL 실행 파일**](build/GalacticRacing-ApexS.rbxl) · [RBXLX](build/GalacticRacing-ApexS.rbxlx) · [본선 폭과 검증](docs/APEX_S.md) · [편집용 환경](apex_s/art/ApexS.blend)
+
+F5 → G 기체 장착 → P 개인 스피드전 → 참가. 아래는 게임 모델의 Blender 렌더다.
+
+![적동 자오선](apex_s/art/Copper.jpg)
+
+## Apex · 이전 Studio 시승판
 
 [**RBXL 실행 파일**](build/GalacticRacing-Apex.rbxl) · [RBXLX](build/GalacticRacing-Apex.rbxlx) · [코스와 조작법](docs/APEX.md) · [Blender](apex/art/Apex.blend) · [GLB 4종](apex/art/Apex-GLB.zip)
 

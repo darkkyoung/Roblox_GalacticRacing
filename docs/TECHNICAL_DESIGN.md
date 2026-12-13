@@ -1,5 +1,7 @@
 # Technical Design — v0.2
 
+**Apex S.** apex_s.project.json은 Apex 서버와 기체, 카메라를 공유한다. 연속 폭 함수로 충돌·노면을 맞추고 곡선에 따라 메시 밀도를 조절한다. [모델 계측과 검증](APEX_S.md).
+
 **Apex.** apex.project.json은 이전 기체, 벽 반응과 카메라를 공유한다. 서버와 클라이언트는 연속 스플라인 위에서 같은 주행 모델을 사용한다. [구현 및 검증](APEX.md).
 
 **Airframes.** airframes.project.json이 Plaza의 서버와 주행 모듈을 재사용한다. Shipyard에서 형상과 추진구 좌표를 만들고 HullView에서 재질별 메시 또는 기본 부품으로 구성한다. [형상 비교 및 빌드](AIRFRAMES.md).

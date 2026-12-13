@@ -1,5 +1,7 @@
 # Galactic Racing — Game Design Document v0.4
 
+**Apex S.** [본선 폭](APEX_S.md)은 쉬움 38, 보통 36, 어려움 34 stud다. 출발 그리드는 모두 46 stud다. 라운지에서 G와 P를 안내한다.
+
 **Apex.** 단일 개인 스피드전, 같은 서버 2~8명. Studio에서만 혼자 출발할 수 있다. 기본 주행으로 충전하고 유효 드리프트로 추가 충전한다. [조작과 수치](APEX.md).
 
 **Airframes.** 중앙 전시대에는 개인 장착 기체를 보여주고 측면 전시대는 나머지 기체를 순환한다. 장착과 해금 규칙은 유지한다. [기체별 식별점](AIRFRAMES.md).
