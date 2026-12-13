@@ -77,3 +77,7 @@ sp.run(['sha256sum', '-c', 'evidence/v0.15-sha256.txt'], check=True)
 # HYBRID includes its own route, controls, asset and prior-generation parity checks.
 sp.run(['python3', 'scripts/check_v016.py'], check=True)
 sp.run(['sha256sum', '-c', 'evidence/v0.16-sha256.txt'], check=True)
+
+# DYNAMIC + TACTICAL combines both systems in a single portable build.
+sp.run(['python3', 'scripts/check_v018.py'], check=True)
+sp.run(['sha256sum', '-c', 'evidence/v0.18-sha256.txt'], check=True)

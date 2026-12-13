@@ -1,5 +1,7 @@
 # Development Log
 
+**2026-12-14 · v0.18 DYNAMIC + TACTICAL.** phase/1-driving-race-core에서 b46ee45 → 코어 a82397a → 빌드 c6659ce. python3 scripts/check_v018.py 통과. 54경기와 지상 숏컷 9곳을 별도로 검증했다. [시승판과 검사표](docs/v0.18.md)에 실제 Studio, 음향과 다인 검수 항목을 남겼다.
+
 **2026-12-14 · v0.16 HYBRID.** phase/1-driving-race-core의 v0.15 706e701 → 조향·트랙·돔 a8b68b4 → 시승판과 검증 a0652c9. python3 scripts/check_v016.py에서 입력 기반 54경기, 시승판 19개 소스와 구면 배치, 메시 대체 및 모의 다인 경기를 확인했다. sha256sum -c evidence/v0.16-sha256.txt 통과. [검수표](docs/v0.16.md)에서 실제 기기와 음향, 조향 확인이 남았다.
 
 **2026-12-14 · v0.15 Groundline.** phase/1-driving-race-core, 기준 f76c2f4 → 지형 0e04382, 클라이언트 0831cfe. 3개 지상 코스, 함선과 고가 구간, 130도 관측창, 기체 성능 비교와 전체 화면 속도선을 추가했다. python3 scripts/check_v015.py에서 36경기, 구조물 간섭, GUI와 패키지 검사를 통과했다. [자동 결과 및 Studio 대기 항목](docs/v0.15.md).

@@ -1,6 +1,14 @@
 # Galactic Racing — Roblox
 
-## v0.16 · HYBRID · 최신 Studio 시승판
+## v0.18 · DYNAMIC + TACTICAL · 최신 Studio 시승판
+
+[**GalacticRacing-v0.18.rbxl**](build/GalacticRacing-v0.18.rbxl) · [XML](build/GalacticRacing-v0.18.rbxlx) · [버전 전용 ZIP](build/GalacticRacing-v0.18.zip) · [조작과 검증](docs/v0.18.md) · [Blender](v018/art/GalacticRacing-v0.18.blend)
+
+F5 → P → 적동 자오선 → 장비 → 출격 준비로 돌아가기 → 참가. 기본 Q는 실드, E는 오버차지다. 첫 버킷 뒤 왼쪽 격벽을 통과해 본다. 세 코스에서 9종의 이동 장애물과 코스별 네 가지 숏컷을 만날 수 있다.
+
+![적동 자오선의 개폐형 숏컷 · Blender 렌더](v018/art/Switch-v0.18.jpg)
+
+## v0.16 · HYBRID · 이전 Studio 시승판
 
 [**GalacticRacing-v0.16.rbxl**](build/GalacticRacing-v0.16.rbxl) · [XML](build/GalacticRacing-v0.16.rbxlx) · [버전 전용 ZIP](build/GalacticRacing-v0.16.zip) · [조작과 검증](docs/v0.16.md) · [Blender](v016/art/GalacticRacing-v0.16.blend)
 
