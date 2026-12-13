@@ -1,5 +1,7 @@
 # Technical Design — v0.2
 
+**Zenith Plaza.** plaza.project.json이 기존 Zenith 코스와 서버 모듈을 재사용하며 서버·예측은 같은 Arcade와 plaza-1 기록 식별자를 사용한다. 벽 탐지는 현재 장면의 로컬 가림 처리에 사용한다. 광장 중계는 서버 시각을 받아 클라이언트에서 계산한다. [기술 검증](PLAZA.md).
+
 **Zenith.** zenith.project.json에서 세 코스의 지형과 섹터, 체크포인트, 부양 제어를 서버와 로컬 예측에 공유한다. 한 방향 이륙선과 공중 게이트 예외, 마지막 유효 지점 복귀를 검증한다. SceneLease 한 개가 480 stud 단위로 화면 주변 지형을 교체한다. zenith-1 기록은 이전 판과 분리한다. [검증](ZENITH.md).
 
 **Phase 4 실행 후보:** deck.project.json. 서버 Avatars/Rooms/Director와 로컬 Concourse/Flight를 분리. 영속 프로필·튜닝·트랙과 기존 SceneLease는 이전 모듈 사용. [상태/요청 검증 및 출시 경계](FLIGHT_DECK.md).

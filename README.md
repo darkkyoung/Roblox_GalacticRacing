@@ -1,5 +1,11 @@
 # Galactic Racing — Roblox
 
+## Zenith Plaza · 최신 Studio 시승판
+
+[**RBXL 실행 파일**](build/GalacticRacing-Plaza.rbxl) · [RBXLX](build/GalacticRacing-Plaza.rbxlx) · [시승 순서와 검증 결과](docs/PLAZA.md)
+
+F5 → G에서 기체 드래그와 업그레이드 탭을 확인한다. K에서 음량 게이지와 키 조작을 열고, P → 싱글 → 연습 비행 → 유리빙하 협만에서 7구간 벽 시점을 확인한다. 동쪽 광장에서는 8대의 시범 경기를 관람하고 응원할 수 있다.
+
 ## Zenith · Studio 통합판
 
 [**Roblox Studio용 RBXL**](build/GalacticRacing-Zenith.rbxl) · [RBXLX](build/GalacticRacing-Zenith.rbxlx) · [플레이 방법과 검증 결과](docs/ZENITH.md) · [Studio 검수표](docs/ZENITH_STUDIO.md)
