@@ -588,6 +588,14 @@ local function render(dt)
 				break
 			end
 		end
+		if not nearPost then
+			for _, moving in ipairs(route.movers) do
+				if math.abs((q.d - moving.d + route.length / 2) % route.length - route.length / 2) < rig.arm + 9 then
+					nearPost = true
+					break
+				end
+			end
+		end
 		if
 			nearPost
 			or math.max(math.abs(section.side), math.abs(section.side + armSide)) + margin > route.half(q.d)

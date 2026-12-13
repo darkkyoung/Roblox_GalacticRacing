@@ -278,3 +278,53 @@ assert(machines == 18)
 print(
 	"PASS 18 moving collisions, shortcut requires manual ignition, mid-flight drift disabled, failed gates and rewards rolled back"
 )
+
+-- Sample the live material table on all courses. Check the dynamics under a
+-- controlled surface swap on the same straight, with identical initial motion.
+local surfaces = {}
+local distinct = 0
+for id = 1, 3 do
+	local track = C.get(id)
+	for d = 0, track.length, 10 do
+		local values = track.surface(d)
+		if not surfaces[values[1]] then
+			surfaces[values[1]] = values
+			distinct += 1
+		end
+	end
+	print("branch lengths", track.spec.theme, track.branch.from, track.branch.to, track.branch.span)
+end
+assert(distinct == 7)
+local function response(name)
+	local track = table.clone(a)
+	track.surface = function()
+		return surfaces[name]
+	end
+	local r = seed(track, 0, 0, 116)
+	for _ = 1, 14 do
+		P.step(track, r, 25)
+	end
+	assert(r.earned > 0 and r.skid > 0)
+	for _ = 1, 5 do
+		P.step(track, r, 1)
+	end
+	return math.abs(r.slip), r.speed
+end
+local ice, iv = response("빙판")
+local road, rv = response("고속로")
+assert(ice > road and iv < rv)
+print("PASS seven surface types, residual slip and exit speed on ice vs highway", ice, road, iv, rv)
+for _, case in ipairs({ "used", "brake", "slow", "boost", "reverse" }) do
+	local r = seed(a, 0, 0, if case == "slow" then 12 elseif case == "reverse" then -32 else 114)
+	if case == "used" then
+		r.high = 110
+	end
+	if case == "boost" then
+		r.charge = 1
+	end
+	for _ = 1, 15 do
+		P.step(a, r, if case == "brake" then 26 elseif case == "boost" then 57 else 25)
+		assert(r.earned == 0)
+	end
+end
+print("PASS no extra drift charge on repeated ground, braking, low speed, active boost or reverse")
