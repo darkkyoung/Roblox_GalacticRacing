@@ -1,5 +1,9 @@
 # Galactic Racing — Roblox
 
+## v0.19 · SAFFRON RIFT · 최신 Studio 시승판
+
+[황금 균열 RBXL 직접 다운로드](https://raw.githubusercontent.com/darkkyoung/Roblox_GalacticRacing/ba793de40e1d533d5714e4ee0159b1c769f9d642/build/GalacticRacing-v0.19.rbxl) · [구간별 이미지·소스·검증](docs/v0.19.md).
+
 ## v0.18 · DYNAMIC + TACTICAL · 최신 Studio 시승판
 
 [**GalacticRacing-v0.18.rbxl**](build/GalacticRacing-v0.18.rbxl) · [XML](build/GalacticRacing-v0.18.rbxlx) · [버전 전용 ZIP](build/GalacticRacing-v0.18.zip) · [조작과 검증](docs/v0.18.md) · [Blender](v018/art/GalacticRacing-v0.18.blend)

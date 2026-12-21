@@ -1,5 +1,7 @@
 # Galactic Racing Roadmap
 
+**v0.19 시승 후보.** 황금 균열 사막 서킷을 구현. [트랙 및 산출물](docs/v0.19.md). DESIGN 0.1은 이전 설계 자료로 보존한다.
+
 **설계 후보 · Saffron Rift (DESIGN 0.1).** [독자 사막 서킷](docs/track-proposals/saffron-rift/README.md). 8개 구간과 3개 위험 기반 분기, 자연 지형 고저차를 설계했다. 구현과 시승은 소유자 검토 후 진행한다.
 
 **v0.18 · DYNAMIC + TACTICAL 시승 대기.** [세 코스에 추가한 장애물과 장비](docs/v0.18.md)를 함께 검수한다. 다음 판단 기준은 숏컷 이득과 진입 성공률, 장비 조합별 사용률, 다인 동기화와 프레임 시간이다. 베팅은 보류한다.

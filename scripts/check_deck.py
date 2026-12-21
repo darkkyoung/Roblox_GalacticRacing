@@ -81,3 +81,5 @@ sp.run(['sha256sum', '-c', 'evidence/v0.16-sha256.txt'], check=True)
 # DYNAMIC + TACTICAL combines both systems in a single portable build.
 sp.run(['python3', 'scripts/check_v018.py'], check=True)
 sp.run(['sha256sum', '-c', 'evidence/v0.18-sha256.txt'], check=True)
+
+sp.run(['python3', 'scripts/check_v019.py'], check=True)
