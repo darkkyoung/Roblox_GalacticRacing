@@ -1,5 +1,7 @@
 # Galactic Racing — Phase 1 인수인계
 
+**2026-12-22 · Saffron Rift 설계 제안.** [DESIGN 0.1](docs/track-proposals/saffron-rift/README.md). v0.18 기준 dfc2216; 좌표 JSON, CSV, 2D/3D 개념도 및 재현 스크립트를 검토한다. 본선 지형과 분기·충돌·주행 구현/Studio 검수는 미실행. 기존 시승 파일 보존.
+
 **2026-12-14 · v0.18.** Draft PR #1 phase/1-driving-race-core, b46ee45 → a82397a → c6659ce. v018.project.json으로 빌드한다. python3 scripts/check_v018.py 및 sha256sum -c evidence/v0.18-sha256.txt 통과. [Studio 확인 순서](docs/v0.18.md)에 따라 격벽과 착지 동기화, Q/E 사용과 반환, 협만 부하와 경고음을 검수한다. main 병합과 게시 보류.
 
 **v0.16 HYBRID · 2026-12-14.** Draft PR #1 phase/1-driving-race-core, 706e701 → a8b68b4 → a0652c9. v016.project.json으로 별도 빌드한다. python3 scripts/check_v016.py 및 sha256sum -c evidence/v0.16-sha256.txt 통과. [Studio 확인 순서와 계측](docs/v0.16.md). 실제 2·4·8인 주행과 부품 경로의 적동 자오선 프레임 시간, 돔 시야와 음향을 검수한다. main과 공개 Place는 그대로 유지한다.
