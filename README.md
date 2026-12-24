@@ -1,6 +1,12 @@
 # Galactic Racing — Roblox
 
-## v0.21 · 황금 균열 · 최신 Studio 시승판
+## v0.22 · 황금 균열 · 최신 Studio 시승판
+
+[**GalacticRacing-v0.22.rbxl**](build/GalacticRacing-v0.22.rbxl) · [RBXLX](build/GalacticRacing-v0.22.rbxlx) · [편집용 ZIP](build/GalacticRacing-v0.22.zip) · [기체 6종과 검증](docs/v0.22.md)
+
+F5 → 경기 시작 → 혼자 달리기 → 출격. 기체 모델 6종, 경량 재질, 노면 연결과 주행 조명, 메뉴 가독성을 개선했다. 실기 검수 대기.
+
+## v0.21 · 황금 균열 · 이전 Studio 시승판
 
 [**GalacticRacing-v0.21.rbxl**](build/GalacticRacing-v0.21.rbxl) · [RBXLX](build/GalacticRacing-v0.21.rbxlx) · [편집 소스 ZIP](build/GalacticRacing-v0.21.zip) · [조작과 검증](docs/v0.21.md)
 

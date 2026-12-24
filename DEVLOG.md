@@ -1,5 +1,7 @@
 # Development Log
 
+**2026-12-24 · v0.22.** phase/1-driving-race-core의 81729ed897bbd57d3b7a239e623970e00dfabd74 기준. Studio 피드백에 따라 기체와 손실 시 대체 형상을 함께 교체하고 노면·배경·메뉴를 정리했다. python3 scripts/check_v022.py로 주행 24회, 접합부와 파일 검증 통과. [후속 기기 검수](docs/v0.22.md).
+
 **2026-12-24 · v0.21 황금 균열.** phase/1-driving-race-core의 기준 커밋 2bee6dd12c6671caab5e3c7a1be9795bf93cf665에서 별도 빌드. 도보 로비를 시작 화면으로 교체하고 한 코스에 차고·상점·완주 보상·재시도와 사막 렌더링을 연결했다. python3 scripts/check_v021.py로 무강화 주행 24회, 서비스 대역, 패키지 검사 통과. [검증·한계와 후속 시승](docs/v0.21.md).
 
 **2026-12-24 · v0.20 REFORGED.** 기존 v0.19를 보존하며 드리프트·황금 균열 아트 및 메시 배치를 개선. 기존 54경기 + 황금 균열 24경기, 드리프트 12개 검사, 두 포맷/ZIP 일치. [검증과 시승](docs/v0.20.md). Studio 실기 대기.

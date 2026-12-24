@@ -1,5 +1,7 @@
 # Galactic Racing — Phase 1 인수인계
 
+**v0.22 실기 검수 대기.** phase/1-driving-race-core, Draft PR #1, 기준 81729ed897bbd57d3b7a239e623970e00dfabd74. v022.project.json 사용. python3 scripts/check_v022.py 통과. [실기 항목과 재현 명령](docs/v0.22.md). 우선 Native 모드의 차량 조립, UI 대비, 숏컷 합류, 8인 성능을 확인한다. 병합과 게시는 보류한다.
+
 **v0.21 황금 균열 시승 대기.** phase/1-driving-race-core, Draft PR #1. v0.20 기준 2bee6dd12c6671caab5e3c7a1be9795bf93cf665. v021.project.json으로 독립 빌드한다. python3 scripts/check_v021.py 통과. [실기 시승 순서와 미검증 항목](docs/v0.21.md). 다음 확인은 F5와 2인 동시 출격이다. 병합·게시 보류.
 
 **v0.20 REFORGED 시승 대기.** Draft PR #1, v0.19 이후 별도 v020.project.json. [시승·구간별 렌더·검사](docs/v0.20.md). 실제 Studio 및 성능/조작감 평가 전 병합·게시 보류.
