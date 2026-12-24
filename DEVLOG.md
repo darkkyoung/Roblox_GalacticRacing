@@ -1,5 +1,7 @@
 # Development Log
 
+**2026-12-24 · v0.20 REFORGED.** 기존 v0.19를 보존하며 드리프트·황금 균열 아트 및 메시 배치를 개선. 기존 54경기 + 황금 균열 24경기, 드리프트 12개 검사, 두 포맷/ZIP 일치. [검증과 시승](docs/v0.20.md). Studio 실기 대기.
+
 **2026-12-22 · v0.19 Saffron Rift.** 구현 커밋 ba793de40e1d533d5714e4ee0159b1c769f9d642. [시승판 및 모델 미리보기](docs/v0.19.md). 기존 54회 주행 동일, 신규 24회 완주 및 구조 여유·서버 모의·빌드 대조 통과. Studio 실기는 미검증. 커밋 고정 raw 링크와 바이트 대조를 기본 전달 방식으로 한다.
 
 **2026-12-22 · Saffron Rift DESIGN 0.1.** phase/1-driving-race-core 기준 dfc2216. [새 사막 서킷 설계](docs/track-proposals/saffron-rift/README.md), 평면·고도 도표와 좌표 및 검증용 생성 스크립트 추가. 레퍼런스의 평면·고도 그래프를 확인했으나 3D 인터랙티브 뷰어는 로드 오류. Python으로 본선 8,400 stud, 구간 폭·높이·곡률, 세 분기 길이의 기하 계측 완료. Studio 주행 및 구현은 승인 대기.

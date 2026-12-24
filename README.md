@@ -1,6 +1,14 @@
 # Galactic Racing — Roblox
 
-## v0.19 · SAFFRON RIFT · 최신 Studio 시승판
+## v0.20 · SAFFRON RIFT — REFORGED · 최신 Studio 시승판
+
+[**RBXL v0.20**](build/GalacticRacing-v0.20.rbxl) · [RBXLX](build/GalacticRacing-v0.20.rbxlx) · [ZIP](build/GalacticRacing-v0.20.zip) · [검증·구간별 이미지](docs/v0.20.md)
+
+F5 → P → 황금 균열 → 참가. 드리프트와 사막 환경, 메시 최적화 개선.
+
+![황금 균열 Blender 렌더](v020/art/Rift-v0.20.jpg)
+
+## v0.19 · SAFFRON RIFT · 이전 Studio 시승판
 
 [황금 균열 RBXL 직접 다운로드](https://raw.githubusercontent.com/darkkyoung/Roblox_GalacticRacing/ba793de40e1d533d5714e4ee0159b1c769f9d642/build/GalacticRacing-v0.19.rbxl) · [구간별 이미지·소스·검증](docs/v0.19.md).
 
