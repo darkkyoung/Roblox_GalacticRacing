@@ -1,0 +1,83 @@
+PASS format, analysis, bytecode compilation for 16 Luau files
+Copper width 30.0-94.0 elevation 117.7-192.1 grade 0.06 bank 10.1 deg pads 21+4 posts 17 floor 329 error 0.095 peak 0.323 at 6832.1
+Metro width 30.0-90.0 elevation 110.6-180.2 grade 0.08 bank 10.2 deg pads 24+6 posts 31 floor 423 error 0.117 peak 0.343 at 3788.5
+Fjord width 26.0-86.0 elevation 110.9-202.7 grade 0.09 bank 10.2 deg pads 29+7 posts 49 floor 487 error 0.094 peak 0.329 at 3890.4
+Copper open 68.5% enclosed 16.2% road 7.5% bridge 7.8%
+PASS structure clearance, 5 lanes at 2 stud intervals	1
+Metro open 55.9% enclosed 21.8% road 14.3% bridge 8.1%
+PASS structure clearance, 5 lanes at 2 stud intervals	2
+Fjord open 61.7% enclosed 21.4% road 8.0% bridge 8.9%
+PASS structure clearance, 5 lanes at 2 stud intervals	3
+steer / drift	0.2870438049688478	0.6516382956949738	3.9482849309083297	6.92494408506339	0.09216666666666666	0.13497764378587823	162.83343760527225	152.28338969641794
+PASS 7%/s, Shift steering assistance and charge, slipstream, manual 160% target, 2.5s and no held-key refire
+PASS side scrape, slow and lethal frontal contacts on 6 rails, 120-tick wreck lock, invulnerability and ghost
+PASS swept high-speed frontal collisions against authored pylons	97
+PASS boost, energy, exit-pad bypass and reverse protection	Copper	20	4	1
+PASS boost, energy, exit-pad bypass and reverse protection	Metro	23	6	1
+PASS boost, energy, exit-pad bypass and reverse protection	Fjord	28	7	1
+PASS normal jumps, powered shortcuts, failed underspeed and lateral entries on all courses
+PASS safe route anchors, last split and one finish	Copper	23
+PASS safe route anchors, last split and one finish	Metro	22
+PASS safe route anchors, last split and one finish	Fjord	24
+PASS Copper moving hazard at 61 stud, same 12 left / 12 right ticks, normal wreck vs. clean Shift dodge
+PASS 18 moving collisions, shortcut requires manual ignition, mid-flight drift disabled, failed gates and rewards rolled back
+branch lengths	Copper	5040	6370	1093.3376107882918
+branch lengths	Metro	2880	4980	1254.8036231548601
+branch lengths	Fjord	6560	8940	1199.9640119439484
+PASS seven surface types, residual slip and exit speed on ice vs highway	0.12680215859750407	0.04331123700554489	124.7426491726161	131.401092031129
+PASS no extra drift charge on repeated ground, braking, low speed, active boost or reverse
+PASS server ignition, 361 thresholds, overload latch at zero, 8 pilots, stale controls, 51-tick lock
+PASS isolation, ready barrier, player exits, winner and timeout, one return to deck
+PASS slipstream behind a moving leader only, grade and lateral separation, recovery and decay
+PASS 2 slots, server inventory, duplicate and invalid use, failed activations, lobby-only refill, unused stacks, 2s/5s expiry
+Copper Gate  3.294 -> 2.574  saved 0.720
+Copper Hidden  3.239 -> 2.474  saved 0.765
+Copper Drift  3.703 -> 2.408  saved 1.295
+Metro Drift  3.300 -> 2.610  saved 0.690
+Metro Gate  3.050 -> 2.443  saved 0.608
+Metro Hidden  3.537 -> 2.391  saved 1.146
+Fjord Gate  3.896 -> 2.608  saved 1.289
+Fjord Hidden  3.911 -> 2.575  saved 1.336
+Fjord Drift  4.255 -> 2.709  saved 1.547
+PASS gate schedule, shield and phase vs 18 machines, unassisted drift denial, safe blink and powered jump on 3 circuits
+PASS occupied blink rejection and retry, phase hull separation, solid exterior wall, anchor grip and steering
+PASS v0.18 deck signs and v0.16 hemisphere retained
+PASS Hangar GLB with embedded 1024 x 1024 hemisphere atlas
+PASS Copper GLB, 22778 triangles match Luau panel positions and winding
+PASS Metro GLB, 21994 triangles match Luau panel positions and winding
+PASS Fjord GLB, 28168 triangles match Luau panel positions and winding
+Mesh	1	25934	triangles	1414	instances
+Native parented instances, every 80 stud	1	1153	3208
+Native	1	6688	instances
+Mesh	2	24030	triangles	1951	instances
+Native parented instances, every 80 stud	2	1538	4279
+Native	2	8533	instances
+Mesh	3	30504	triangles	1844	instances
+Native parented instances, every 80 stud	3	1887	5189
+Native	3	9657	instances
+PASS 3 routes, mesh, native and rollback on third mesh
+[Galactic Racing v0.18]	Sable	Sable
+[Galactic Racing v0.18]	Iris	Iris
+[Galactic Racing v0.18]	Tern	Tern
+[Galactic Racing v0.18]	Manta	Manta
+[Galactic Racing v0.18]	Vector	Vector
+[Galactic Racing v0.18]	Anvil	Anvil
+[Galactic Racing v0.18]	Copper	Mesh
+[Galactic Racing v0.18]	Metro	Mesh
+[Galactic Racing v0.18]	Fjord	Mesh
+[Galactic Racing v0.18]	Copper	Mesh
+[Galactic Racing v0.18]	Metro	Mesh
+[Galactic Racing v0.18]	Fjord	Mesh
+PASS client callbacks, all six hulls, controls, audio menu, route lifecycle, local/remote frames, results and return
+Copper equal boost Sable seconds per split saved 2.849
+Metro equal boost Sable seconds per split saved 6.222
+Fjord equal boost Sable seconds per split saved 7.494
+PASS 54 complete races, 162 laps, 3888 gates, 360 landings incl. 54 shortcuts
+Building project 'FILAMENT | Galactic Racing · v0.18 / Dynamic + Tactical'
+Built project to GalacticRacing-v0.18.rbxl
+Building project 'FILAMENT | Galactic Racing · v0.18 / Dynamic + Tactical'
+Built project to GalacticRacing-v0.18.rbxlx
+PASS 112 inward-facing panels tangent to a hemisphere of radius 61, from deck to zenith
+PASS 834 binary/XML instances; 773 station transforms; 19 matching sources
+PASS v0.18 Studio ZIP with guide and all sources 25 files
+BLOCKED: Roblox Studio F5, real multiplayer clients, audio output, device frame time and published services.

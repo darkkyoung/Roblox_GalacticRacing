@@ -1,0 +1,44 @@
+$ python3 scripts/check_meridian.py
+$ .tools/stylua --check --syntax Luau expanse scripts/meridian_artdump.luau scripts/meridian_motion.luau scripts/meridian_replay.luau tests/meridian.luau
+$ .tools/luau-analyze expanse/client/Flight.client.luau expanse/client/MeshView.luau expanse/client/Resonator.luau expanse/server/Director.server.luau expanse/shared/Arcade.luau expanse/shared/Art.luau expanse/shared/Contact.luau expanse/shared/Course.luau expanse/shared/FlightRules.luau expanse/shared/League.luau expanse/shared/Sectors.luau expanse/shared/Session.luau scripts/meridian_artdump.luau scripts/meridian_motion.luau scripts/meridian_replay.luau tests/meridian.luau
+$ .tools/luau tests/meridian.luau
+$ .tools/luau scripts/meridian_replay.luau
+$ python3 scripts/meridian_room_fixture.py
+PASS branches: unordered, reverse, teleport, mixed witnesses rejected; normalized progress, recovery, survey and timeout
+FIELD	31680	0.12637209850340625
+ROCK_KEEP_PCT	98.48077530122082	66.90286955425576	15.999999999999996
+STEER	Foundry	false	28.29753592686519	81.3872736692693	94.98679158106431	7.281987686042403
+STEER	Foundry	true	36.633492614064586	23.3772355447661	29.73837598137573	64.7164794970648
+STEER	Meridian	false	21.601189752337245	172.17209509250574	166.48206051070443	5.143689015567335
+STEER	Meridian	true	28.10288561016253	78.37926883545757	124.2388006554274	30.773879433082858
+PASS fleet resources, no held-key pulse farming, cooldown, burn, 2–8 roster and bounded 8-pilot contacts
+MAIN_LENGTH	12069.66517153187
+FORK	Sable	false	2	8.350000000000039
+FORK	Sable	false	6	9.333333333332803
+REPLAY	Sable	false	false	false	Finished	140.2907984943713	18	0	0	173.59248589123268	9	nil	0	0
+FORK	Sable	true	2	6.600000000000138
+FORK	Sable	true	6	7.966666666666214
+REPLAY	Sable	true	false	false	Finished	134.0591025663236	18	0	0	173.5630386851357	9	nil	0	0
+FORK	Iris	true	2	6.316666666666864
+FORK	Iris	true	6	7.7499999999995595
+REPLAY	Iris	true	true	true	Finished	129.989755086162	18	0	0	215.17560946103208	9	nil	0	0
+FORK	Tern	false	2	7.583333333333501
+FORK	Tern	false	6	8.599999999999511
+REPLAY	Tern	false	true	true	Finished	128.92187970781717	18	0	0	225.18596353955482	9	nil	0	0
+[GR] MERIDIAN READY | Studio candidate | profile adapter active
+PASS actual Director handlers under synthetic services: 8 join, 4:4, replay rejection, disconnect, concurrent solo sprint, ordered finish, single reward, reload, ghost retry, practice-only opponent
+
+$ .tools/luau scripts/meridian_motion.luau
+$ .tools/rojo build meridian.project.json -o build/GalacticRacing-Meridian.rbxl
+Building project 'FILAMENT | Copper Meridian | Phase 2R'
+Built project to GalacticRacing-Meridian.rbxl
+$ .tools/rojo build meridian.project.json -o build/GalacticRacing-Meridian.rbxlx
+Building project 'FILAMENT | Copper Meridian | Phase 2R'
+Built project to GalacticRacing-Meridian.rbxlx
+$ .tools/rbxmk run scripts/readplace.lua build/GalacticRacing-Meridian.rbxl <tmp>/check.json
+GLB triangles COL_Field.glb 1320
+GLB triangles CopperMeridian.glb 37496
+GLB triangles Iris.glb 264
+GLB triangles Sable.glb 272
+GLB triangles Tern.glb 232
+PASS 23 source modules/scripts; 39 serialized garage transforms; 75 matching binary/XML instances; 36 telemetry rows; Studio F5/multi/GPU/online services BLOCKED.

@@ -1,0 +1,66 @@
+PASS format, analysis, bytecode compilation for 18 Luau files
+sand	normal X, roughness, metalness, AO byte ranges	53	36	0	80
+stone	normal X, roughness, metalness, AO byte ranges	196	61	0	207
+alloy	normal X, roughness, metalness, AO byte ranges	117	199	244	109
+PASS periodic textures, caustic transparency, bounded film curve
+Redwash open 87.7% enclosed 3.9% road 8.4% bridge 0.0%
+PASS structure clearance, 5 lanes at 2 stud intervals	4
+floor: 3836 joined samples, max separation 0.000000000 stud, 14 samples on intentional openings
+bypass: 940 joined samples, max separation 0.000000000 stud, 20 samples on intentional openings
+PASS server ignition, 361 thresholds, overload latch at zero, 8 pilots, stale controls, 51-tick lock
+PASS isolation, ready barrier, player exits, winner and timeout, one return to deck
+PASS slipstream behind a moving leader only, grade and lateral separation, recovery and decay
+PASS 2 slots, server inventory, duplicate and invalid use, failed activations, lobby-only refill, unused stacks, 2s/5s expiry
+Redwash Drift  5.432 -> 3.890  saved 1.543
+Redwash Gate  6.918 -> 5.172  saved 1.746
+PASS purchases, rank checks, profile recovery, DNF, one payout, records, cosmetics, single course and solo queue isolation
+world	Mesh	508
+Mesh	4	40492	triangles	508	instances
+pool audit	3631	756
+Native peak texture pool	756
+Native parented instances, every 80 stud	4	1608	3631
+world	Native	8683
+Native	4	8683	instances
+world	Partial	8632
+PASS single route, mesh, native and rollback on third mesh
+[Galactic Racing v0.23]	Sable	Sable
+[Galactic Racing v0.23]	Iris	Iris
+[Galactic Racing v0.23]	Tern	Tern
+[Galactic Racing v0.23]	Manta	Manta
+[Galactic Racing v0.23]	Vector	Vector
+[Galactic Racing v0.23]	Anvil	Anvil
+[Galactic Racing v0.23]	Redwash	Mesh
+PASS client callbacks, six stat panels, purchases, cosmetics, upgrade, controls, audio menu, route lifecycle, local/remote frames, results and return
+PASS Director Studio isolation, route and ownership admission, trade lock, reconnect, retry, stale writer, outage fallback
+Sable	Mesh	1600	source triangles	12	part instances
+Iris	Mesh	1600	source triangles	12	part instances
+Tern	Mesh	1648	source triangles	12	part instances
+Manta	Mesh	1600	source triangles	12	part instances
+Vector	Mesh	1600	source triangles	12	part instances
+Anvil	Mesh	1648	source triangles	12	part instances
+Sable	Native	1600	source triangles	456	part instances
+Iris	Native	1600	source triangles	454	part instances
+Tern	Native	1648	source triangles	458	part instances
+Manta	Native	1600	source triangles	454	part instances
+Vector	Native	1600	source triangles	454	part instances
+Anvil	Native	1648	source triangles	458	part instances
+PASS six distant rivals at 13 parts including origin
+PASS six dual-path racers, finite orthonormal native transforms, nondegenerate triangles
+PASS PBR map binding via doubles, ford plane, light, reflection, scrolling caustics, 46 spires, 14 plumes, low quality, cleanup
+Sable same boost, launch window savings 3.365
+Iris same boost, launch window savings 3.213
+Tern same boost, launch window savings 3.477
+Manta same boost, launch window savings 3.522
+Vector same boost, launch window savings 3.17
+Anvil same boost, launch window savings 3.404
+PASS Redwash 24 races, 72 laps, 1728 gates
+Building project 'Galactic Racing v0.23 | Redwash Canyon'
+Built project to GalacticRacing-v0.23.rbxl
+Building project 'Galactic Racing v0.23 | Redwash Canyon'
+Built project to GalacticRacing-v0.23.rbxlx
+PASS embedded menu background, 960 x 540 RGBA. No walkable lobby.
+PASS six transparent portraits and four opaque material tiles decoded from place
+PASS 47 binary/XML instances; 0 station transforms; 37 matching sources
+PASS v0.23 Studio ZIP with guide and all sources 42 files
+PASS v0.23 Studio ZIP with guide and all sources 42 files
+BLOCKED: Roblox Studio F5, real multiplayer clients, audio output, device frame time and published services.

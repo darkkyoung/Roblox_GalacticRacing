@@ -1,0 +1,52 @@
+PASS format, analysis, bytecode compilation for 12 Luau files
+Saffron open 81.5% enclosed 0.0% road 18.5% bridge 0.0%
+PASS structure clearance, 5 lanes at 2 stud intervals	4
+PASS server ignition, 361 thresholds, overload latch at zero, 8 pilots, stale controls, 51-tick lock
+PASS isolation, ready barrier, player exits, winner and timeout, one return to deck
+PASS slipstream behind a moving leader only, grade and lateral separation, recovery and decay
+PASS 2 slots, server inventory, duplicate and invalid use, failed activations, lobby-only refill, unused stacks, 2s/5s expiry
+Saffron Drift  5.418 -> 4.275  saved 1.143
+Saffron Gate  6.935 -> 5.607  saved 1.329
+PASS Saffron GLB, 25206 triangles match Luau panel positions and winding
+Mesh	1	25934	triangles	1414	instances
+Native parented instances, every 80 stud	1	1153	3208
+Native	1	6688	instances
+Mesh	2	24030	triangles	1951	instances
+Native parented instances, every 80 stud	2	1538	4279
+Native	2	8533	instances
+Mesh	3	30504	triangles	1844	instances
+Native parented instances, every 80 stud	3	1887	5189
+Native	3	9657	instances
+Mesh	4	28564	triangles	988	instances
+Native parented instances, every 80 stud	4	1279	2953
+Native	4	7234	instances
+PASS 4 routes, mesh, native and rollback on third mesh
+[Galactic Racing v0.19]	Sable	Sable
+[Galactic Racing v0.19]	Iris	Iris
+[Galactic Racing v0.19]	Tern	Tern
+[Galactic Racing v0.19]	Manta	Manta
+[Galactic Racing v0.19]	Vector	Vector
+[Galactic Racing v0.19]	Anvil	Anvil
+[Galactic Racing v0.19]	Copper	Mesh
+[Galactic Racing v0.19]	Metro	Mesh
+[Galactic Racing v0.19]	Fjord	Mesh
+[Galactic Racing v0.19]	Saffron	Mesh
+[Galactic Racing v0.19]	Copper	Mesh
+[Galactic Racing v0.19]	Metro	Mesh
+PASS client callbacks, all six hulls, controls, audio menu, route lifecycle, local/remote frames, results and return
+PASS 54 v0.18 replays identical
+Sable same boost, launch window savings 3.81
+Iris same boost, launch window savings 3.762
+Tern same boost, launch window savings 3.836
+Manta same boost, launch window savings 3.901
+Vector same boost, launch window savings 3.761
+Anvil same boost, launch window savings 3.808
+PASS Saffron 24 races, 72 laps, 1728 gates
+Building project 'FILAMENT | Galactic Racing · v0.19 / Saffron Rift'
+Built project to GalacticRacing-v0.19.rbxl
+Building project 'FILAMENT | Galactic Racing · v0.19 / Saffron Rift'
+Built project to GalacticRacing-v0.19.rbxlx
+PASS 112 inward-facing panels tangent to a hemisphere of radius 61, from deck to zenith
+PASS 834 binary/XML instances; 773 station transforms; 19 matching sources
+PASS v0.19 Studio ZIP with guide and all sources 25 files
+BLOCKED: Roblox Studio F5, real multiplayer clients, audio output, device frame time and published services.

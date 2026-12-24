@@ -1,0 +1,62 @@
+PIN VERIFIED rojo-rbx/rojo v7.7.1
+PIN VERIFIED luau-lang/luau 0.743
+PIN VERIFIED JohnnyMorganz/StyLua v2.3.1
+PIN VERIFIED Anaminus/rbxmk v0.9.1
+$ stylua --check --syntax Luau src tests
+$ luau-analyze src/client/Cockpit.client.luau src/server/Boot.server.luau src/server/Greybox.luau src/shared/Controls.luau src/shared/Driving.luau src/shared/Race.luau src/shared/Session.luau src/shared/Track.luau src/shared/Tune.luau
+$ luau-compile src/client/Cockpit.client.luau
+$ luau-compile src/server/Boot.server.luau
+$ luau-compile src/server/Greybox.luau
+$ luau-compile src/shared/Controls.luau
+$ luau-compile src/shared/Driving.luau
+$ luau-compile src/shared/Race.luau
+$ luau-compile src/shared/Session.luau
+$ luau-compile src/shared/Track.luau
+$ luau-compile src/shared/Tune.luau
+$ luau-compile tests/bench.luau
+$ luau-compile tests/contact.luau
+$ luau-compile tests/layout.luau
+$ luau-compile tests/wall_rules.luau
+$ luau tests/bench.luau
+PASS	acceleration, coast, brake and reverse
+PASS	opposite steering mirrors path; grip aligns longitudinal motion
+PASS	stationary, airborne and reversed inputs cannot farm charge
+PASS	short / optimized / cutting / consecutive / tapping traces
+PASS	instant re-throttle, nitro saturation/expiration and no held autorepeat
+PASS	air gravity, rising grade and landing
+PASS	continuous high-speed rail and endpoint collision vs endpoint-only miss
+PASS	special acceleration policy isolated and bounded
+PASS	countdown gate, early hold vs timed launch
+PASS	ordered directional segment; skip, reverse, height, width and duplicate
+PASS	lap, valid anchor, reset integrity, start/finish and restart
+PASS	timeout/DNF beats late crossing, finish before deadline allowed
+PASS	progress, deterministic ranking/ties and synthetic roster boundaries
+PASS	validated input and editable conflict-free bindings
+PASS	30/60/144 FPS identical fixed ticks and stall accounting
+REPLAY phase=Finished seconds=121.187 passed=48 hits=0 resets=0 yRange=18.00 airTicks=96 length=1166.10
+PASS	full test circuit: drive from countdown to every gate and finish; no teleport or reset
+PASS	integrated physical wall and reset events reach HUD snapshot
+17 pure test groups passed; NOT Roblox Studio
+$ luau tests/wall_rules.luau
+PASS CONTACT	bounded residual sweep: two walls in one tick; no hidden chord or extra time
+PASS CONTACT	initial near/overlap: stationary correction is not scoreable; tangent survives a seam
+PASS CONTACT	swept path gates: skip false diagonal, accept real leg, ignore correction and double gate
+PASS CONTACT	real track: drift entry, carry through initial scrape, manual counter and re-throttle
+PASS CONTACT	scrapes preserve an earned window; hard impacts clear it; contact alone grants none
+PASS CONTACT	identical contact sequence at 30/60/144Hz; pinned nose escapes by steering or reversing
+PASS 36 paired wall trials: two rail fixtures, both sides, 3 angles x 3 drive states
+PASS 108 diagnostic runs: original minus one contact behavior at a time
+PASS ownership boundaries: default
+PASS ownership boundaries: sandbox
+$ rojo build default.project.json -o /workspace/scratch/0436aa892923/race/build/tmplpuvm42g/managed.rbxlx
+Building project 'Galactic Racing | Managed Code'
+Built project to managed.rbxlx
+$ rojo build sandbox.project.json -o build/GalacticRacing-P1A.rbxl
+Building project 'Galactic Racing | Phase 1 Test'
+Built project to GalacticRacing-P1A.rbxl
+$ rojo build sandbox.project.json -o build/GalacticRacing-P1A.rbxlx
+Building project 'Galactic Racing | Phase 1 Test'
+Built project to GalacticRacing-P1A.rbxlx
+$ rbxmk run scripts/readplace.lua build/GalacticRacing-P1A.rbxl /workspace/scratch/0436aa892923/race/build/tmplpuvm42g/binary.json
+PASS RBXL independent decode == RBXLX: paths/classes, both test switches, all 9 exact program sources; one server and one client.
+BLOCKED Roblox Studio F5, real input/camera/HUD, live Rojo sentinel. NOT TESTED original numeric parity or real FPS. Owner handling approval PENDING.

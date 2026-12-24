@@ -1,0 +1,1370 @@
+<roblox version="4">
+  <Item class="ReplicatedStorage" referent="0">
+    <Properties>
+      <string name="Name">ReplicatedStorage</string>
+    </Properties>
+    <Item class="Folder" referent="1">
+      <Properties>
+        <string name="Name">GR_Phase1</string>
+      </Properties>
+      <Item class="ModuleScript" referent="2">
+        <Properties>
+          <string name="Name">Controls</string>
+          <string name="Source"><![CDATA[--!strict
+local C = {}
+C.defaults = table.freeze({
+	Gas = "Up",
+	Brake = "Down",
+	Left = "Left",
+	Right = "Right",
+	Drift = "LeftShift",
+	Boost = "LeftControl",
+	Reset = "R",
+	Restart = "Return",
+	Camera = "C",
+	Settings = "K",
+	Trace = "T",
+})
+C.order = { "Gas", "Brake", "Left", "Right", "Drift", "Boost", "Reset", "Restart", "Camera", "Settings", "Trace" }
+function C.bind(map: { [string]: string }, action: string, key: string): boolean
+	if not (C.defaults :: { [string]: string })[action] or key == "" or key == "Unknown" or key == "Escape" then
+		return false
+	end
+	for a, k in pairs(map) do
+		if k == key and a ~= action then
+			return false
+		end
+	end
+	map[action] = key
+	return true
+end
+-- Client may send a sequence and six held keys ONLY; never a transform, clock or checkpoint.
+function C.valid(seq: any, mask: any, last: number): boolean
+	return typeof(seq) == "number"
+		and seq > last
+		and seq <= 2147483647
+		and seq % 1 == 0
+		and typeof(mask) == "number"
+		and mask >= 0
+		and mask <= 255
+		and mask % 1 == 0
+end
+function C.decode(mask: number)
+	local function on(bit: number)
+		return bit32.band(mask, bit) ~= 0
+	end
+	return {
+		gas = on(1),
+		brake = on(2),
+		steer = (if on(8) then 1 else 0) - (if on(4) then 1 else 0),
+		drift = on(16),
+		boost = on(32),
+		reset = on(64),
+		restart = on(128),
+	}
+end
+return C
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="3">
+        <Properties>
+          <string name="Name">Driving</string>
+          <string name="Source"><![CDATA[--!strict
+local M = {}
+export type Input = { gas: boolean, brake: boolean, steer: number, drift: boolean, boost: boolean }
+export type Leg = { ax: number, az: number, bx: number, bz: number, dt: number }
+export type Policy = (number, number) -> number -- fresh acceleration at current speed and sim time; server-selected
+function M.new(x: number, z: number, y: number, heading: number)
+	return {
+		x = x,
+		z = z,
+		y = y,
+		yaw = heading,
+		vx = 0,
+		vz = 0,
+		vy = 0,
+		slip = 0,
+		turn = 0,
+		ground = true,
+		drifting = false,
+		dir = 0,
+		slideTime = 0,
+		charge = 0,
+		boost = 0,
+		kind = "None",
+		window = 0,
+		prevGas = false,
+		prevBoost = false,
+		prevDrift = false,
+		collision = false,
+		age = 0,
+		contactGrace = 0,
+		impact = 0,
+		wallStamp = -1,
+		wallAngle = 0,
+		wallKeep = 0,
+		wallPeak = 0,
+		path = {} :: { Leg },
+	}
+end
+export type State = typeof(M.new(0, 0, 0, 0))
+function M.step(
+	s: State,
+	i: Input,
+	c: { [string]: any },
+	dt: number,
+	groundAt: (number, number) -> number?,
+	sweep: (number, number, number, number, number) -> (number, number, number, number, boolean, number?),
+	extra: Policy?
+)
+	local fx, fz = math.cos(s.yaw), math.sin(s.yaw)
+	local f = s.vx * fx + s.vz * fz
+	local l = -s.vx * fz + s.vz * fx
+	local speed = math.sqrt(f * f + l * l)
+	local steer = math.clamp(i.steer, -1, 1)
+	if not s.drifting and i.drift and not s.prevDrift and math.abs(steer) > 0.2 and f >= c.entry and s.ground then
+		s.drifting = true
+		s.dir = math.sign(steer)
+		s.slideTime = 0
+	end
+	if s.drifting then
+		-- Only free, moving slide time makes a release eligible for an instant boost.
+		if
+			f < c.exit
+			or not s.ground
+			or (not i.drift and (s.dir * steer < -0.35 or (math.abs(steer) < 0.12 and math.abs(s.slip) < 0.13)))
+		then
+			s.drifting = false
+			if s.slideTime >= 0.17 and f >= c.exit and s.ground and (not s.collision or s.dir * steer < -0.35) then
+				s.window = c.instantWindow
+			end
+		end
+	end
+	if i.boost and not s.prevBoost and s.charge >= 1 and s.boost <= 0 and s.ground then
+		s.boost = c.boostTime
+		s.kind = "Boost"
+		s.charge = 0
+	elseif i.gas and not s.prevGas and s.window > 0 and s.boost <= 0 and s.ground then
+		s.boost = c.instantTime
+		s.kind = "Instant"
+		s.window = 0
+	end
+	local steeringGain = math.clamp(f / 24, -1, 1)
+	if s.contactGrace > 0 and math.abs(f) < 24 and (i.gas or i.brake) then
+		local direction = if i.brake then -1 else 1
+		steeringGain = direction * math.max(math.abs(steeringGain), c.wallCrawlSteer)
+	end
+	s.contactGrace = math.max(0, s.contactGrace - dt)
+	local target = (if s.drifting then c.slideSteering else c.steering) * steer * steeringGain / (1 + speed * 0.003)
+	s.turn += (target - s.turn) * (1 - math.exp(-dt * (if s.drifting then 8 else 12)))
+	s.yaw += s.turn * dt * (if s.ground then 1 else 0.14)
+	local nx: number, nz: number = math.cos(s.yaw), math.sin(s.yaw)
+	f = s.vx * nx + s.vz * nz
+	l = -s.vx * nz + s.vz * nx
+	local push = if i.brake
+		then (if f > 1 then -c.brake else -c.acceleration * 0.48)
+		elseif i.gas then c.acceleration
+		else 0
+	if s.boost > 0 and not i.brake then
+		push += c.boostAccel
+	end
+	if extra and s.ground then
+		push += math.clamp(extra(speed, s.age), 0, 30)
+	end
+	local h = groundAt(s.x, s.z)
+	local ahead = groundAt(s.x + nx, s.z + nz)
+	local slope = if s.ground and h and ahead then math.clamp(ahead - h, -0.5, 0.5) else 0
+	local resist = (c.rolling + c.drag * f * f + (if s.drifting then math.min(12, math.abs(l) * 0.18) else 0))
+	local drive = f + (push * (if s.ground then 1 else 0.08) - c.gravity * slope) * dt
+	f = math.sign(drive) * math.max(0, math.abs(drive) - resist * dt)
+	f = math.clamp(
+		f,
+		-c.reverse,
+		if s.boost > 0 then c.boostTop else math.max(c.top, math.abs(s.vx * nx + s.vz * nz) - 24 * dt)
+	)
+	l *= math.exp(-dt * (if not s.ground then 0.05 elseif s.drifting then c.slideGrip else c.grip))
+	s.vx = f * nx - l * nz
+	s.vz = f * nz + l * nx
+	local x, z = s.x, s.z
+	local left = dt
+	local hit = false
+	table.clear(s.path)
+	s.impact = 0
+	-- Consume only time actually travelled. Seam corrections are not scoreable motion.
+	for _ = 1, c.wallSweeps do
+		local dx, dz = s.vx * left, s.vz * left
+		local ex, ez, wx, wz, touch, frac = sweep(x, z, dx, dz, c.radius)
+		local fraction = if touch then math.clamp(frac or 0, 0, 1) else 1
+		if touch or hit then
+			table.insert(
+				s.path,
+				{ ax = x, az = z, bx = x + dx * fraction, bz = z + dz * fraction, dt = left * fraction }
+			)
+		end
+		left *= 1 - fraction
+		x, z = ex, ez
+		if not touch then
+			break
+		end
+		hit = true
+		s.contactGrace = c.wallSteerGrace
+		local normal = s.vx * wx + s.vz * wz
+		if normal < 0 then
+			local before = math.sqrt(s.vx * s.vx + s.vz * s.vz)
+			local incidence = -normal / math.max(before, 1e-8)
+			s.impact = math.max(s.impact, -normal)
+			local heavy = math.clamp((incidence - 0.25) / 0.75, 0, 1) * math.clamp(-normal / 32, 0, 1)
+			local tangentKeep = 1 - c.wallScrub * heavy * heavy
+			local outward = -normal * c.wallRebound * heavy * heavy
+			s.vx = (s.vx - normal * wx) * tangentKeep + outward * wx
+			s.vz = (s.vz - normal * wz) * tangentKeep + outward * wz
+			if s.age - s.wallStamp > 0.40 or -normal > s.wallPeak then
+				s.wallAngle = math.deg(math.asin(math.clamp(incidence, 0, 1)))
+				s.wallKeep = 100 * math.sqrt(s.vx * s.vx + s.vz * s.vz) / before
+				s.wallPeak = -normal
+			end
+			s.wallStamp = s.age
+			if -normal >= c.wallBreakSpeed and incidence >= c.wallBreakAngle then
+				s.drifting = false
+				s.window = 0
+			end
+			-- Small passive yaw alignment when pushing along a rail. Never inject propulsion.
+			local tx, tz = -wz, wx
+			local parallel = s.vx * tx + s.vz * tz
+			if math.abs(parallel) > 3 and nx * wx + nz * wz < 0 and f > 0 then
+				local goal = math.atan2(tz * math.sign(parallel), tx * math.sign(parallel))
+				local err = math.atan2(math.sin(goal - s.yaw), math.cos(goal - s.yaw))
+				local rate = if s.drifting then c.wallDriftAlign else c.wallAlign
+				s.yaw += math.clamp(err, -rate * dt, rate * dt)
+				nx, nz = math.cos(s.yaw), math.sin(s.yaw)
+			end
+		end
+		if left < 1e-10 then
+			break
+		end
+	end
+	if hit and left > 1e-10 then
+		table.insert(s.path, { ax = x, az = z, bx = x, bz = z, dt = left })
+	end
+	s.x = x
+	s.z = z
+	s.collision = hit
+	if hit then
+		local hx, hz = math.cos(s.yaw), math.sin(s.yaw)
+		f = s.vx * hx + s.vz * hz
+		l = -s.vx * hz + s.vz * hx
+		if f < c.exit or (not i.drift and math.abs(steer) < 0.12 and math.abs(l) < 0.05 * math.abs(f)) then
+			s.drifting = false
+		end
+	end
+	local surface = groundAt(x, z)
+	local floor = if surface then surface + c.hover else -math.huge
+	s.vy -= c.gravity * dt
+	if s.y + s.vy * dt <= floor + 0.045 then
+		s.vy = math.clamp((floor - s.y) / dt, -25, 29)
+		s.y = floor
+		s.ground = true
+	else
+		s.y += s.vy * dt
+		s.ground = false
+	end
+	s.slip = math.atan2(l, math.max(1, math.abs(f)))
+	if s.drifting and s.ground and not hit and f >= c.exit then
+		s.slideTime += dt
+		s.charge =
+			math.min(1, s.charge + c.chargeRate * math.max(0, math.abs(s.slip) - c.minSlip) * math.min(1, f / 60) * dt)
+	end
+	s.boost = math.max(0, s.boost - dt)
+	if s.boost == 0 then
+		s.kind = "None"
+	end
+	s.window = math.max(0, s.window - dt)
+	s.age += dt
+	s.prevGas = i.gas
+	s.prevBoost = i.boost
+	s.prevDrift = i.drift
+end
+return M
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="4">
+        <Properties>
+          <string name="Name">Race</string>
+          <string name="Source"><![CDATA[--!strict
+local Race = {}
+export type Gate = { x: number, z: number, dx: number, dz: number, y: number, w: number, s: number }
+function Race.new(gates: { Gate }, start: Gate, laps: number, mode: string, delay: number, timeout: number)
+	assert(#gates > 0 and laps >= 1 and (mode == "Circuit" or mode == "Segment"))
+	return {
+		phase = "Idle",
+		next = 1,
+		passed = 0,
+		lap = 1,
+		laps = if mode == "Segment" then 1 else laps,
+		gates = gates,
+		mode = mode,
+		anchor = start,
+		start = start,
+		clock = 0,
+		wait = delay,
+		delay = delay,
+		timeout = timeout,
+		finish = -1,
+		rank = 1,
+	}
+end
+type Run = typeof(Race.new({} :: { Gate }, {} :: Gate, 1, "Circuit", 3, 200))
+function Race.begin(r: Run)
+	r.phase = "Countdown"
+	r.next = 1
+	r.passed = 0
+	r.lap = 1
+	r.anchor = r.start
+	r.clock = 0
+	r.wait = r.delay
+	r.finish = -1
+end
+function Race.count(r: Run, dt: number)
+	if r.phase == "Countdown" then
+		r.wait = math.max(0, r.wait - dt)
+		if r.wait < 1e-8 then
+			r.wait = 0
+			r.phase = "Racing"
+		end
+	end
+end
+function Race.advance(r: Run, dt: number, ax: number, az: number, bx: number, bz: number, y: number)
+	if r.phase ~= "Racing" then
+		return
+	end
+	local g = r.gates[r.next]
+	local a = (ax - g.x) * g.dx + (az - g.z) * g.dz
+	local b = (bx - g.x) * g.dx + (bz - g.z) * g.dz
+	if a < 0 and b >= 0 and b > a then
+		local k = -a / (b - a)
+		local offset = -(ax + (bx - ax) * k - g.x) * g.dz + (az + (bz - az) * k - g.z) * g.dx
+		if math.abs(offset) <= g.w and math.abs(y - g.y) < 10 and r.clock + dt * k <= r.timeout then
+			r.anchor = g
+			r.passed += 1
+			r.next += 1
+			if r.next > #r.gates then
+				if r.lap == r.laps then
+					r.next = #r.gates
+					r.finish = r.clock + dt * k
+					r.clock = r.finish
+					r.phase = "Finished"
+					return
+				end
+				r.next = 1
+				r.lap += 1
+			end
+		end
+	end
+	r.clock += dt
+	if r.clock >= r.timeout then
+		r.clock = r.timeout
+		r.phase = "DNF"
+	end
+end
+-- Use swept movement legs, not the chord between start and end or the skin offsets.
+function Race.advancePath(r: Run, path: { { ax: number, az: number, bx: number, bz: number, dt: number } }, y: number)
+	local passed = r.passed
+	for _, leg in ipairs(path) do
+		if leg.dt <= 0 then
+			continue
+		end
+		if passed == r.passed then
+			Race.advance(r, leg.dt, leg.ax, leg.az, leg.bx, leg.bz, y)
+		else
+			Race.advance(r, leg.dt, leg.bx, leg.bz, leg.bx, leg.bz, y)
+		end
+	end
+end
+function Race.progress(r: Run, arc: number, length: number)
+	if r.phase == "Finished" then
+		return r.passed
+	end
+	local d = arc - r.anchor.s
+	local span = r.gates[r.next].s - r.anchor.s
+	if r.mode == "Circuit" then
+		if span <= 0 then
+			span += length
+		end
+		if d < -length / 2 then
+			d += length
+		end
+	end
+	return r.passed + math.clamp(d / math.max(0.001, span), 0, 0.9999)
+end
+type Entry = { id: string, status: string, time: number, progress: number }
+function Race.ranking(rows: { Entry }): { Entry }
+	local a = table.clone(rows)
+	local bucket: { [string]: number } = { Finished = 1, Racing = 2, DNF = 3 }
+	table.sort(a, function(l: Entry, r: Entry)
+		if l.status ~= r.status then
+			return bucket[l.status] < bucket[r.status]
+		end
+		if l.status == "Finished" then
+			if l.time ~= r.time then
+				return l.time < r.time
+			end
+		elseif l.progress ~= r.progress then
+			return l.progress > r.progress
+		end
+		return l.id < r.id
+	end)
+	return a
+end
+function Race.roster(ids: { string }, teams: { [string]: string }?): boolean
+	if #ids < 2 or #ids > 8 then
+		return false
+	end
+	local used: { [string]: boolean } = {}
+	local red, blue = 0, 0
+	for _, id in ipairs(ids) do
+		if id == "" or used[id] then
+			return false
+		end
+		used[id] = true
+		if teams then
+			if teams[id] == "R" then
+				red += 1
+			elseif teams[id] == "B" then
+				blue += 1
+			else
+				return false
+			end
+		end
+	end
+	if teams then
+		for id in pairs(teams) do
+			if not used[id] then
+				return false
+			end
+		end
+	end
+	return not teams or (red == blue and red >= 2)
+end
+return Race
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="5">
+        <Properties>
+          <string name="Name">Session</string>
+          <string name="Source"><![CDATA[-- Both CLI and Studio run this exact integration path. No engine/platform global dependencies.
+return function(D, R, K, c, track)
+	local self = {
+		race = R.new(track.gates, track.sample(0), c.laps, "Circuit", c.countdown, c.timeout),
+		ticks = 0,
+		lag = 0,
+		dropped = 0,
+		resets = 0,
+		hits = 0,
+		epoch = 0,
+		launchArmed = false,
+		lastGas = false,
+		lastReset = false,
+		lastStart = false,
+	}
+	local function place(g)
+		self.car = D.new(g.x + g.dx, g.z + g.dz, g.y + c.hover, math.atan2(g.dz, g.dx))
+	end
+	local function begin()
+		R.begin(self.race)
+		place(self.race.start)
+		self.epoch += 1
+		self.resets = 0
+		self.hits = 0
+		self.launchArmed = false
+		self.lastGas = false
+		self.lastReset = false
+		self.lastStart = false
+		self.launchOpen = true
+	end
+	function self.tick(mask)
+		local i = K.decode(mask)
+		local r = self.race
+		local s = self.car
+		self.ticks += 1
+		if (r.phase == "Finished" or r.phase == "DNF") and i.restart and not self.lastStart then
+			begin()
+		elseif r.phase == "Countdown" then
+			if i.gas and not self.lastGas then
+				self.launchArmed = r.wait <= c.launchWindow
+			end
+			if not i.gas then
+				self.launchArmed = false
+			end
+			R.count(r, c.step)
+		elseif r.phase == "Racing" then
+			if self.launchOpen and (self.launchArmed or (i.gas and not self.lastGas and r.clock < c.launchWindow)) then
+				s.boost = c.launchTime
+				s.kind = "Launch"
+				self.launchOpen = false
+			end
+			self.launchArmed = false
+			if r.clock >= c.launchWindow then
+				self.launchOpen = false
+			end
+			if (i.reset and not self.lastReset) or s.y < -24 then
+				place(r.anchor)
+				self.resets += 1
+				self.epoch += 1
+				R.advance(r, c.step, self.car.x, self.car.z, self.car.x, self.car.z, self.car.y)
+			else
+				local x, z = s.x, s.z
+				D.step(s, i, c, c.step, track.ground, track.sweep, self.policy)
+				if s.collision then
+					self.hits += 1
+				end
+				if s.collision then
+					R.advancePath(r, s.path, s.y)
+				else
+					R.advance(r, c.step, x, z, s.x, s.z, s.y)
+				end
+			end
+		end
+		self.lastGas = i.gas
+		self.lastReset = i.reset
+		self.lastStart = i.restart
+	end
+	function self.frame(dt, input)
+		-- Bound work on severe debugger stalls; dropped time is visible in telemetry.
+		local budget = math.min(dt, 0.25)
+		self.dropped += dt - budget
+		self.lag += budget
+		while self.lag + 1e-9 >= c.step do
+			self.lag -= c.step
+			self.tick(input())
+		end
+	end
+	function self.snapshot(mask)
+		local s = self.car
+		local r = self.race
+		local rank = R.ranking({
+			{
+				id = "driver",
+				status = if r.phase == "Countdown" then "Racing" else r.phase,
+				time = r.finish,
+				progress = R.progress(r, track.arcAt(s.x, s.z), track.length),
+			},
+		})
+		return {
+			tick = self.ticks,
+			epoch = self.epoch,
+			x = s.x,
+			y = s.y,
+			z = s.z,
+			yaw = s.yaw,
+			speed = math.sqrt(s.vx ^ 2 + s.vz ^ 2),
+			turn = s.turn,
+			steer = K.decode(mask).steer,
+			slip = s.slip,
+			drift = s.drifting,
+			charge = s.charge,
+			boost = s.kind,
+			air = not s.ground,
+			hits = self.hits,
+			resets = self.resets,
+			phase = r.phase,
+			clock = r.clock,
+			count = r.wait,
+			lap = r.lap,
+			laps = r.laps,
+			cp = r.next,
+			n = #r.gates,
+			rank = if rank[1].id == "driver" then 1 else 0,
+			progress = rank[1].progress,
+			finish = r.finish,
+			dropped = self.dropped,
+			wallAngle = s.wallAngle,
+			wallKeep = s.wallKeep,
+			wallSeen = s.wallStamp >= 0,
+		}
+	end
+	begin()
+	return self
+end
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="6">
+        <Properties>
+          <string name="Name">Track</string>
+          <string name="Source"><![CDATA[-- Geometry contract: XZ course in studs, increasing ordered arc distance. Render and solver share rails.
+local Track = {}
+function Track.build(width)
+	local pts = {}
+	local function pt(x, z)
+		table.insert(pts, { x = x, z = z })
+	end
+	pt(0, 0)
+	local poly = {
+		{ 0, 0, 0 },
+		{ 180, 0, 65 },
+		{ 238, 125, 53 },
+		{ 165, 260, 60 },
+		{ -20, 245, 65 },
+		{ -66, 152, 32 },
+		{
+			-185,
+			151,
+			36,
+		},
+		{
+			-225,
+			0,
+			68,
+		},
+	}
+	for i = 2, #poly do
+		local p, a, b = poly[i], poly[i - 1], poly[i % #poly + 1]
+		local function trim(q)
+			local x, z = q[1] - p[1], q[2] - p[2]
+			local d = math.sqrt(x * x + z * z)
+			return p[1] + p[3] * x / d, p[2] + p[3] * z / d
+		end
+		local ax, az = trim(a)
+		local bx, bz = trim(b)
+		for k = 0, 8 do
+			local t = k / 8
+			local j = 1 - t
+			pt(j * j * ax + 2 * t * j * p[1] + t * t * bx, j * j * az + 2 * t * j * p[2] + t * t * bz)
+		end
+	end
+	local segs, rails, gates = {}, {}, {}
+	local total = 0
+	for i, a in ipairs(pts) do
+		local b = pts[i % #pts + 1]
+		local dx, dz = b.x - a.x, b.z - a.z
+		local len = math.sqrt(dx * dx + dz * dz)
+		a.s = total
+		segs[i] = { a = a, b = b, dx = dx / len, dz = dz / len, len = len, s = total }
+		total += len
+	end
+	-- An up-ramp, short crest and descent. No flight input.
+	for _, p in ipairs(pts) do
+		p.y = 3 + math.clamp(math.min((p.s - total * 0.15) * 0.17, (total * 0.46 - p.s) * 0.24), 0, 18)
+	end
+	for i, p in ipairs(pts) do
+		local prev, cur = segs[(i - 2) % #pts + 1], segs[i]
+		local nx, nz = -(prev.dz + cur.dz), prev.dx + cur.dx
+		local k = width / (nx * -cur.dz + nz * cur.dx)
+		p.lx = p.x + nx * k
+		p.lz = p.z + nz * k
+		p.rx = p.x - nx * k
+		p.rz = p.z - nz * k
+	end
+	for _, s in ipairs(segs) do
+		for _, side in ipairs({ "l", "r" }) do
+			local ax, az = s.a[side .. "x"], s.a[side .. "z"]
+			local bx, bz = s.b[side .. "x"], s.b[side .. "z"]
+			table.insert(
+				rails,
+				{ ax = ax, az = az, bx = bx, bz = bz, ay = s.a.y, by = s.b.y, inside = if side == "l" then -1 else 1 }
+			)
+		end
+	end
+	local function nearest(x, z)
+		local best, bestT, dist = nil, 0, math.huge
+		for _, s in ipairs(segs) do
+			local t = math.clamp((x - s.a.x) * s.dx + (z - s.a.z) * s.dz, 0, s.len)
+			local d = (x - s.a.x - t * s.dx) ^ 2 + (z - s.a.z - t * s.dz) ^ 2
+			if d < dist then
+				best = s
+				bestT = t
+				dist = d
+			end
+		end
+		return best, bestT, dist
+	end
+	local function sample(arc)
+		arc = arc % total
+		for _, s in ipairs(segs) do
+			if arc <= s.s + s.len then
+				local t = arc - s.s
+				return {
+					x = s.a.x + t * s.dx,
+					z = s.a.z + t * s.dz,
+					y = s.a.y + (s.b.y - s.a.y) * t / s.len,
+					dx = s.dx,
+					dz = s.dz,
+					s = arc,
+					w = width,
+				}
+			end
+		end
+		error("arc outside course")
+	end
+	for i = 1, 8 do
+		gates[i] = sample(total * i / 8)
+	end
+	local function ground(x, z)
+		local s, t, d = nearest(x, z)
+		if d > (width + 2) ^ 2 then
+			return nil
+		end
+		return s.a.y + (s.b.y - s.a.y) * t / s.len
+	end
+	-- Earliest continuous disc vs capsule contact (strip + its two rounded ends).
+	local function sweep(x, z, dx, dz, r)
+		local best, nx, nz = 1, 0, 0
+		local vv = dx * dx + dz * dz
+
+		for _, w in ipairs(rails) do
+			if
+				math.max(x, x + dx) + r < math.min(w.ax, w.bx)
+				or math.min(x, x + dx) - r > math.max(w.ax, w.bx)
+				or math.max(z, z + dz) + r < math.min(w.az, w.bz)
+				or math.min(z, z + dz) - r > math.max(w.az, w.bz)
+			then
+				continue
+			end
+			local ax, az = w.bx - w.ax, w.bz - w.az
+			local length = math.sqrt(ax * ax + az * az)
+			ax /= length
+			az /= length
+			local px, pz = x - w.ax, z - w.az
+			local normal = -az * px + ax * pz
+			local vn = -az * dx + ax * dz
+			-- Starting very near a seam can place us slightly inside its capsule.
+			-- Push position out at t=0, never count that displacement as race travel.
+			local proj = math.clamp(px * ax + pz * az, 0, length)
+			local ox, oz = px - proj * ax, pz - proj * az
+			local d = math.sqrt(ox * ox + oz * oz)
+			if d < r - 1e-8 then
+				local ix, iz = -az * (w.inside or 1), ax * (w.inside or 1)
+				if d > 1e-7 then
+					ix, iz = ox / d, oz / d
+					if proj > 0 and proj < length and w.inside and normal * w.inside < 0 then
+						ix, iz = -az * w.inside, ax * w.inside
+					end
+				end
+				return w.ax + proj * ax + (r + 0.002) * ix, w.az + proj * az + (r + 0.002) * iz, ix, iz, true, 0
+			end
+			if vv < 1e-14 then
+				continue
+			end
+			for _, sign in ipairs({ -1, 1 }) do
+				if vn * sign >= -1e-9 then
+					continue
+				end
+				local t = (r * sign - normal) / vn
+				local a = (px + dx * t) * ax + (pz + dz * t) * az
+				if t >= 0 and t < best and a >= 0 and a <= length then
+					best = t
+					nx = -az * sign
+					nz = ax * sign
+				end
+			end
+			for j = 0, 1 do
+				local ex, ez = x - (w.ax + j * (w.bx - w.ax)), z - (w.az + j * (w.bz - w.az))
+				local b = ex * dx + ez * dz
+				local disc = b * b - vv * (ex * ex + ez * ez - r * r)
+				if b < 0 and disc >= 0 then
+					local t = (-b - math.sqrt(disc)) / vv
+					if t >= 0 and t < best then
+						best = t
+						nx = (ex + dx * t) / r
+						nz = (ez + dz * t) / r
+					end
+				end
+			end
+		end
+		return x + dx * best + 0.002 * nx, z + dz * best + 0.002 * nz, nx, nz, best < 1, best
+	end
+	return {
+		length = total,
+		width = width,
+		segments = segs,
+		rails = rails,
+		gates = gates,
+		sample = sample,
+		ground = ground,
+		sweep = sweep,
+		arcAt = function(x, z)
+			local s, t = nearest(x, z)
+			return s.s + t
+		end,
+	}
+end
+return Track
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="7">
+        <Properties>
+          <string name="Name">Tune</string>
+          <string name="Source"><![CDATA[--!strict
+-- Laboratory units: studs, seconds and radians. No retail-game constants.
+return table.freeze({
+	id = "Kestrel-G0",
+	step = 1 / 60,
+	top = 99,
+	reverse = 22,
+	acceleration = 47,
+	brake = 72,
+	drag = 0.0034,
+	rolling = 2.8,
+	grip = 8.5,
+	slideGrip = 1.75,
+	steering = 1.5,
+	slideSteering = 2.14,
+	entry = 23,
+	exit = 13,
+	minSlip = 0.035,
+	chargeRate = 0.96,
+	boostTime = 1.55,
+	boostTop = 134,
+	boostAccel = 76,
+	instantTime = 0.36,
+	instantWindow = 0.30,
+	launchTime = 0.52,
+	launchWindow = 0.20,
+	hover = 2.4,
+	gravity = 82,
+	radius = 2.25,
+	wallSweeps = 5,
+	wallScrub = 0.15,
+	wallRebound = 0.16,
+	wallBreakSpeed = 28,
+	wallBreakAngle = 0.55,
+	wallCrawlSteer = 1,
+	wallSteerGrace = 0.40,
+	wallAlign = 2.4,
+	wallDriftAlign = 1.25,
+	halfWidth = 20,
+	laps = 6,
+	timeout = 240,
+	countdown = 3,
+})
+]]></string>
+        </Properties>
+      </Item>
+    </Item>
+  </Item>
+  <Item class="ServerScriptService" referent="8">
+    <Properties>
+      <string name="Name">ServerScriptService</string>
+    </Properties>
+    <Item class="Folder" referent="9">
+      <Properties>
+        <string name="Name">GR_Phase1</string>
+      </Properties>
+      <Item class="Script" referent="10">
+        <Properties>
+          <string name="Name">Boot</string>
+          <token name="RunContext">0</token>
+          <string name="Source"><![CDATA[local run = game:GetService("RunService")
+if not script.Parent:FindFirstChild("EnableTest") or not run:IsStudio() then
+	return
+end
+local players = game:GetService("Players")
+players.CharacterAutoLoads = false
+local shared = game:GetService("ReplicatedStorage"):WaitForChild("GR_Phase1")
+local c = require(shared.Tune)
+local keys = require(shared.Controls)
+local track = require(shared.Track).build(c.halfWidth)
+local factory = require(shared.Session)
+local d = require(shared.Driving)
+local r = require(shared.Race)
+local net = Instance.new("Folder")
+net.Name = "GR_TestNet"
+local function remote(n)
+	local e = Instance.new("RemoteEvent")
+	e.Name = n
+	e.Parent = net
+	return e
+end
+local input = remote("Input")
+local state = remote("Sample")
+local hull = require(script.Parent.Greybox)(workspace, track, net)
+local sim, driver, seq, mask, queue, lastPacket, credit, acc, ready
+local function enter(p)
+	if driver then
+		return
+	end
+	driver = p
+	sim = factory(d, r, keys, c, track)
+	seq = -1
+	mask = 0
+	queue = {}
+	lastPacket = os.clock()
+	credit = 50
+	acc = 0
+	ready = false
+end
+players.PlayerAdded:Connect(enter)
+players.PlayerRemoving:Connect(function(p)
+	if driver == p then
+		driver = nil
+		sim = nil
+	end
+end)
+for _, p in ipairs(players:GetPlayers()) do
+	enter(p)
+end
+input.OnServerEvent:Connect(function(p, n, b)
+	if p ~= driver or not sim or not keys.valid(n, b, seq) or credit < 1 then
+		return
+	end
+	credit -= 1
+	seq = n
+	lastPacket = os.clock()
+	ready = true
+	if #queue < 12 and (#queue > 0 and queue[#queue] or mask) ~= b then
+		table.insert(queue, b)
+	end
+end)
+net.Parent = game:GetService("ReplicatedStorage")
+run.Heartbeat:Connect(function(dt)
+	if not sim or not ready then
+		return
+	end
+	credit = math.min(50, credit + dt * 45)
+	if os.clock() - lastPacket > 0.65 then
+		table.clear(queue)
+		mask = 0
+	end
+	sim.frame(dt, function()
+		if #queue > 0 then
+			mask = table.remove(queue, 1)
+		end
+		return mask
+	end)
+	acc += dt
+	if acc >= 1 / 20 then
+		acc %= 1 / 20
+		local s = sim.snapshot(mask)
+		local pos = Vector3.new(s.x, s.y, s.z)
+		hull.CFrame = CFrame.lookAt(pos, pos + Vector3.new(math.cos(s.yaw), 0, math.sin(s.yaw)))
+		state:FireClient(driver, s)
+	end
+end)
+print("[GR] READY | Studio solo | Kestrel-G0 | " .. #track.gates .. " ordered gates")
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="ModuleScript" referent="11">
+        <Properties>
+          <string name="Name">Greybox</string>
+          <string name="Source"><![CDATA[-- Only constructed by the opt-in Studio place. No imported models or assets.
+return function(parent, track, rs)
+	local world = Instance.new("Folder")
+	world.Name = "GR_TestCircuit"
+	world.Parent = parent
+	local function part(p, n, size, cf, color, mat)
+		local v = Instance.new("Part")
+		v.Name = n
+		v.Anchored = true
+		v.CanCollide = false
+		v.CanTouch = false
+		v.CanQuery = false
+		v.Size = size
+		v.CFrame = cf
+		v.Color = Color3.fromRGB(table.unpack(color))
+		v.Material = mat or Enum.Material.SmoothPlastic
+		v.TopSurface = Enum.SurfaceType.Smooth
+		v.BottomSurface = Enum.SurfaceType.Smooth
+		v.Parent = p
+		return v
+	end
+	local function beam(n, a, b, width, height, col, extra, offset)
+		local dir = (b - a).Unit
+		local up = (Vector3.yAxis - dir * dir.Y).Unit
+		return part(
+			world,
+			n,
+			Vector3.new(width, height, (b - a).Magnitude + extra),
+			CFrame.lookAt((a + b) / 2 + up * offset, b + up * offset, up),
+			col
+		)
+	end
+	for i, s in ipairs(track.segments) do
+		local a, b = Vector3.new(s.a.x, s.a.y, s.a.z), Vector3.new(s.b.x, s.b.y, s.b.z)
+		beam("Deck" .. i, a, b, track.width * 2, 1, { 58, 68, 83 }, 4, -0.5)
+		for t = 6, s.len - 3, 18 do
+			local p = a:Lerp(b, t / s.len)
+			beam("Guide", p, p + (b - a).Unit * 3, 0.34, 0.08, { 187, 199, 198 }, 0, 0.09)
+		end
+	end
+	for i, w in ipairs(track.rails) do
+		beam(
+			"Boundary" .. i,
+			Vector3.new(w.ax, w.ay, w.az),
+			Vector3.new(w.bx, w.by, w.bz),
+			0.65,
+			2.5,
+			if i % 2 == 0 then { 47, 160, 180 } else { 195, 113, 72 },
+			0.25,
+			1.25
+		)
+	end
+	for i, g in ipairs(track.gates) do
+		local base = Vector3.new(g.x, g.y, g.z)
+		local forward = Vector3.new(g.dx, 0, g.dz)
+		local cf = CFrame.lookAt(base, base + forward)
+		local col = if i == #track.gates then { 246, 197, 76 } else { 116, 224, 191 }
+		part(world, "GateLine" .. i, Vector3.new(g.w * 2, 0.10, 0.72), cf * CFrame.new(0, 0.15, 0), col)
+		for _, k in ipairs({ -1, 1 }) do
+			local pole = part(world, "Beacon" .. i, Vector3.new(1, 6, 1), cf * CFrame.new(k * (g.w + 0.5), 3, 0), col)
+			local sign = Instance.new("BillboardGui")
+			sign.Size = UDim2.fromOffset(74, 25)
+			sign.StudsOffset = Vector3.new(0, 4, 0)
+			sign.MaxDistance = 120
+			sign.Parent = pole
+			local l = Instance.new("TextLabel")
+			l.Size = UDim2.fromScale(1, 1)
+			l.Text = if i == #track.gates then "FINISH" else string.format("%02d", i)
+			l.TextColor3 = Color3.fromRGB(240, 250, 245)
+			l.BackgroundColor3 = Color3.fromRGB(33, 47, 56)
+			l.Font = Enum.Font.GothamBold
+			l.TextScaled = true
+			l.Parent = sign
+		end
+	end
+	local hull = part(world, "AuthorityBody", Vector3.new(4.5, 1.1, 6.8), CFrame.new(), { 255, 255, 255 })
+	hull.Transparency = 1
+	local ship = Instance.new("Model")
+	ship.Name = "KestrelTemplate"
+	local root = part(ship, "Pivot", Vector3.new(0.2, 0.2, 0.2), CFrame.new(), { 0, 0, 0 })
+	root.Transparency = 1
+	ship.PrimaryPart = root
+	part(ship, "Keel", Vector3.new(2.3, 0.8, 6.9), CFrame.new(), { 181, 184, 177 })
+	part(ship, "Cockpit", Vector3.new(1.5, 0.6, 2.2), CFrame.new(0, 0.56, 0.2), { 44, 81, 99 })
+	for _, k in ipairs({ -1, 1 }) do
+		part(ship, "Runner", Vector3.new(0.8, 0.6, 4.6), CFrame.new(1.65 * k, -0.18, 0.6), { 217, 148, 74 })
+		part(
+			ship,
+			"Exhaust",
+			Vector3.new(0.56, 0.32, 0.3),
+			CFrame.new(1.65 * k, -0.15, 3),
+			{ 83, 236, 213 },
+			Enum.Material.Neon
+		)
+	end
+	for name, offset in pairs({ CameraTarget = Vector3.new(0, 0.8, -1.5), Exhaust = Vector3.new(0, 0, 3.4) }) do
+		local att = Instance.new("Attachment")
+		att.Name = name
+		att.Position = offset
+		att.Parent = root
+	end
+	ship.Parent = rs
+	return hull
+end
+]]></string>
+        </Properties>
+      </Item>
+      <Item class="BoolValue" referent="12">
+        <Properties>
+          <string name="Name">EnableTest</string>
+          <bool name="Value">true</bool>
+        </Properties>
+      </Item>
+    </Item>
+  </Item>
+  <Item class="StarterPlayer" referent="13">
+    <Properties>
+      <string name="Name">StarterPlayer</string>
+    </Properties>
+    <Item class="StarterPlayerScripts" referent="14">
+      <Properties>
+        <string name="Name">StarterPlayerScripts</string>
+      </Properties>
+      <Item class="Folder" referent="15">
+        <Properties>
+          <string name="Name">GR_Phase1</string>
+        </Properties>
+        <Item class="LocalScript" referent="16">
+          <Properties>
+            <string name="Name">Cockpit</string>
+            <string name="Source"><![CDATA[local run = game:GetService("RunService")
+if not script.Parent:WaitForChild("EnableTest", 2) or not run:IsStudio() then
+	return
+end
+local ps = game:GetService("Players")
+local rs = game:GetService("ReplicatedStorage")
+local uis = game:GetService("UserInputService")
+local cas = game:GetService("ContextActionService")
+local player = ps.LocalPlayer
+local net = rs:WaitForChild("GR_TestNet", 20)
+assert(net, "GR test server did not start; see server Output")
+local input = net:WaitForChild("Input")
+local event = net:WaitForChild("Sample")
+local keys = require(rs:WaitForChild("GR_Phase1"):WaitForChild("Controls"))
+local model = net:WaitForChild("KestrelTemplate"):Clone()
+model.Name = "Kestrel"
+model.Parent = workspace
+local config = table.clone(keys.defaults)
+local gui = Instance.new("ScreenGui")
+gui.Name = "GR_Instruments"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+local function box(class, pos, size, text)
+	local o = Instance.new(class)
+	o.Position = pos
+	o.Size = size
+	o.BackgroundColor3 = Color3.fromRGB(24, 37, 50)
+	o.BackgroundTransparency = 0.12
+	o.TextColor3 = Color3.fromRGB(219, 244, 235)
+	o.Text = text
+	o.Font = Enum.Font.GothamMedium
+	o.TextSize = 15
+	o.Parent = gui
+	return o
+end
+local top = box("TextLabel", UDim2.fromScale(0.18, 0.015), UDim2.fromScale(0.64, 0.065), "SOLO TEST  •  connecting")
+local speed = box("TextLabel", UDim2.fromScale(0.02, 0.81), UDim2.fromScale(0.34, 0.15), "")
+local help = box("TextButton", UDim2.fromScale(0.73, 0.88), UDim2.fromScale(0.25, 0.085), "키 설정 / Controls")
+local flash = box("TextLabel", UDim2.fromScale(0.30, 0.23), UDim2.fromScale(0.40, 0.10), "")
+flash.BackgroundTransparency = 0.4
+flash.TextScaled = true
+local trace = box("TextLabel", UDim2.fromScale(0.02, 0.10), UDim2.fromScale(0.37, 0.16), "")
+trace.Visible = false
+local panel = box("TextLabel", UDim2.fromScale(0.2, 0.16), UDim2.fromScale(0.60, 0.68), "")
+panel.Visible = false
+local function button(parent, text, x, y, w, h, fn)
+	local b = box("TextButton", UDim2.fromScale(x, y), UDim2.fromScale(w, h), text)
+	b.Parent = parent
+	b.BackgroundColor3 = Color3.fromRGB(45, 66, 81)
+	b.Activated:Connect(fn)
+	return b
+end
+local bits = { Gas = 1, Brake = 2, Left = 4, Right = 8, Drift = 16, Boost = 32, Reset = 64, Restart = 128 }
+local mask, seq = 0, 0
+local function transmit()
+	seq += 1
+	input:FireServer(seq, mask)
+end
+local cameras = {
+	{ name = "Chase", back = 15, up = 6, fov = 72 },
+	{ name = "Near", back = 10, up = 4, fov = 77 },
+	{ name = "Wide", back = 21, up = 9, fov = 80 },
+}
+local cameraMode = 1
+local waiting = nil
+local buttons = {}
+local message
+local rebind
+local function labels()
+	for a, b in pairs(buttons) do
+		b.Text = a .. "   [" .. config[a] .. "]"
+	end
+end
+local function menu(on)
+	panel.Visible = on
+	waiting = nil
+	mask = 0
+	transmit()
+	message.Text = "기능 선택 → 새 키 입력"
+	labels()
+end
+for i, a in ipairs(keys.order) do
+	buttons[a] = button(
+		panel,
+		"",
+		0.04 + ((i - 1) % 2) * 0.47,
+		0.14 + math.floor((i - 1) / 2) * 0.108,
+		0.44,
+		0.096,
+		function()
+			waiting = a
+			message.Text = a .. ": 사용할 키를 누르세요"
+		end
+	)
+end
+message = button(panel, "", 0.04, 0.015, 0.92, 0.10, function() end)
+button(panel, "기본 키", 0.04, 0.83, 0.44, 0.13, function()
+	config = table.clone(keys.defaults)
+	waiting = nil
+	labels()
+	rebind()
+	message.Text = "기본값 복원"
+end)
+button(panel, "닫기", 0.51, 0.83, 0.44, 0.13, function()
+	menu(false)
+end)
+help.Activated:Connect(function()
+	menu(not panel.Visible)
+end)
+local function dump()
+	trace.Visible = not trace.Visible
+	if trace.Visible then
+		print(
+			"GR,tick,speed_stud_s,steer,yaw_rad,yaw_rate,slip_rad,charge,drift,boost,hits,resets,air,phase,clock,dropped_s"
+		)
+	end
+end
+rebind = function()
+	for _, a in ipairs(keys.order) do
+		cas:UnbindAction("GR_" .. a)
+	end
+	for _, a in ipairs(keys.order) do
+		cas:BindActionAtPriority("GR_" .. a, function(_, st)
+			if waiting or uis:GetFocusedTextBox() then
+				return Enum.ContextActionResult.Pass
+			end
+			local down = st == Enum.UserInputState.Begin
+			if panel.Visible then
+				if down and a == "Settings" then
+					menu(false)
+				end
+				return Enum.ContextActionResult.Sink
+			end
+			if bits[a] then
+				local old = mask
+				if down then
+					mask = bit32.bor(mask, bits[a])
+				elseif st == Enum.UserInputState.End or st == Enum.UserInputState.Cancel then
+					mask = bit32.band(mask, bit32.bnot(bits[a]))
+				end
+				if mask ~= old then
+					transmit()
+				end
+			elseif down then
+				if a == "Camera" then
+					cameraMode = cameraMode % #cameras + 1
+				elseif a == "Trace" then
+					dump()
+				elseif a == "Settings" then
+					menu(true)
+				end
+			end
+			return Enum.ContextActionResult.Sink
+		end, false, 4000, Enum.KeyCode[config[a]])
+	end
+end
+uis.InputBegan:Connect(function(io)
+	if not waiting or io.UserInputType ~= Enum.UserInputType.Keyboard then
+		return
+	end
+	if keys.bind(config, waiting, io.KeyCode.Name) then
+		waiting = nil
+		labels()
+		rebind()
+		message.Text = "변경됨"
+	else
+		message.Text = "중복 또는 예약된 키입니다. 다른 키를 누르세요."
+	end
+end)
+uis.WindowFocusReleased:Connect(function()
+	mask = 0
+	transmit()
+end)
+labels()
+rebind()
+local a, b, stamp
+local tickTime = 0.05
+local clock = 0
+local nextTrace = 0
+local eye
+event.OnClientEvent:Connect(function(s)
+	local snap = not b or b.epoch ~= s.epoch
+	a = if snap then s else b
+	b = s
+	stamp = os.clock()
+	tickTime = math.max(1 / 60, (b.tick - a.tick) / 60)
+	if snap then
+		eye = nil
+	end
+	top.Text = string.format(
+		"POS %d/1    •    LAP %d/%d    •    NEXT %02d/%02d    •    %02d:%05.2f",
+		s.rank,
+		s.lap,
+		s.laps,
+		s.cp,
+		s.n,
+		math.floor(s.clock / 60),
+		s.clock % 60
+	)
+	speed.Text = string.format(
+		"%3.0f stud/s     %s\nNITRO %d%%    •    %s",
+		s.speed,
+		if s.drift then "DRIFT" elseif s.air then "AIR" else "GRIP",
+		math.floor(s.charge * 100),
+		s.boost
+	)
+	flash.Visible = s.phase ~= "Racing" or s.clock < 0.7
+	flash.Text = if s.phase == "Countdown"
+		then tostring(math.ceil(s.count))
+		elseif s.phase == "Racing" then "GO"
+		elseif s.phase == "DNF" then "DNF  ·  " .. config.Restart
+		else string.format("%.2f s  ·  %s", s.finish, config.Restart)
+	trace.Text = string.format(
+		"%s   yaw %.2f   slip %+.2f\nhits %d   resets %d   dropped %.3fs\n%s",
+		cameras[cameraMode].name,
+		s.yaw,
+		s.slip,
+		s.hits,
+		s.resets,
+		s.dropped,
+		if s.wallSeen then string.format("Wall %.0f°   retained %.0f%%", s.wallAngle, s.wallKeep) else "Wall —"
+	)
+	if trace.Visible and s.tick >= nextTrace then
+		nextTrace = s.tick + 12
+		print(
+			string.format(
+				"GR,%d,%.3f,%d,%.4f,%.4f,%.4f,%.4f,%s,%s,%d,%d,%s,%s,%.3f,%.3f",
+				s.tick,
+				s.speed,
+				s.steer,
+				s.yaw,
+				s.turn,
+				s.slip,
+				s.charge,
+				tostring(s.drift),
+				s.boost,
+				s.hits,
+				s.resets,
+				tostring(s.air),
+				s.phase,
+				s.clock,
+				s.dropped
+			)
+		)
+	end
+end)
+transmit()
+run:BindToRenderStep("GR_Chase", Enum.RenderPriority.Camera.Value + 1, function(dt)
+	clock += dt
+	if clock > 0.2 then
+		clock = 0
+		transmit()
+	end
+	if not b then
+		return
+	end
+	local alpha = math.clamp((os.clock() - stamp) / tickTime, 0, 1)
+	local pos = Vector3.new(a.x, a.y, a.z):Lerp(Vector3.new(b.x, b.y, b.z), alpha)
+	local yaw = a.yaw + (b.yaw - a.yaw) * alpha
+	local dir = Vector3.new(math.cos(yaw), 0, math.sin(yaw))
+	model:PivotTo(CFrame.lookAt(pos, pos + dir) * CFrame.Angles(0, 0, -math.clamp(b.slip * 0.4, -0.16, 0.16)))
+	local cam = workspace.CurrentCamera
+	if not cam then
+		return
+	end
+	cam.CameraType = Enum.CameraType.Scriptable
+	local mode = cameras[cameraMode]
+	local target = model.PrimaryPart.CameraTarget.WorldPosition + dir * 3
+	local goal = pos - dir * mode.back + Vector3.yAxis * mode.up
+	eye = if eye then eye:Lerp(goal, 1 - math.exp(-dt * 10)) else goal
+	cam.CFrame = CFrame.lookAt(eye, target)
+	cam.Focus = CFrame.new(target)
+	cam.FieldOfView = mode.fov + math.min(7, b.speed / 20)
+end)
+]]></string>
+          </Properties>
+        </Item>
+        <Item class="BoolValue" referent="17">
+          <Properties>
+            <string name="Name">EnableTest</string>
+            <bool name="Value">true</bool>
+          </Properties>
+        </Item>
+      </Item>
+    </Item>
+  </Item>
+</roblox>

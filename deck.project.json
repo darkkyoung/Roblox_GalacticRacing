@@ -1,0 +1,170 @@
+{
+  "name": "FILAMENT | Flight Deck | Phase 4",
+  "tree": {
+    "$className": "DataModel",
+    "Workspace": {
+      "$className": "Workspace",
+      "FlightDeck": {
+        "$path": "deck/editor/FlightDeck.model.json"
+      }
+    },
+    "ReplicatedStorage": {
+      "GR_Phase1": {
+        "$path": "src/shared"
+      },
+      "Foundry": {
+        "$className": "Folder",
+        "Course": {
+          "$path": "expanse/shared/Course.luau"
+        },
+        "League": {
+          "$path": "expanse/shared/League.luau"
+        },
+        "FlightRules": {
+          "$path": "expanse/shared/FlightRules.luau"
+        },
+        "Arcade": {
+          "$path": "expanse/shared/Arcade.luau"
+        },
+        "OpenSession": {
+          "$path": "expanse/shared/Session.luau"
+        },
+        "Sectors": {
+          "$path": "expanse/shared/Sectors.luau"
+        },
+        "Art": {
+          "$path": "expanse/shared/Art.luau"
+        },
+        "Contact": {
+          "$path": "expanse/shared/Contact.luau"
+        },
+        "Fleet": {
+          "$path": "candidate/shared/Fleet.luau"
+        },
+        "DevStore": {
+          "$path": "candidate/shared/DevStore.luau"
+        },
+        "Presentation": {
+          "$path": "candidate/shared/Presentation.luau"
+        },
+        "Predict": {
+          "$path": "candidate/shared/Predict.luau"
+        },
+        "Series": {
+          "$path": "expanse/shared/Series.luau"
+        },
+        "Routes": {
+          "$path": "passage/shared/Routes.luau"
+        },
+        "RoadArt": {
+          "$path": "passage/shared/RoadArt.luau"
+        },
+        "Preview": {
+          "$path": "passage/shared/Preview.luau"
+        }
+      }
+    },
+    "ServerScriptService": {
+      "Foundry": {
+        "CandidateOnly": {
+          "$className": "BoolValue",
+          "$properties": {
+            "Value": true
+          }
+        },
+        "$className": "Folder",
+        "Director": {
+          "$path": "deck/server/Director.server.luau"
+        },
+        "PrivateProfiles": {
+          "$path": "candidate/server/PrivateProfiles.luau"
+        },
+        "Rooms": {
+          "$path": "deck/server/Rooms.luau"
+        },
+        "Avatars": {
+          "$path": "deck/server/Avatars.luau"
+        },
+        "LobbyCapacity": {
+          "$className": "IntValue",
+          "$properties": {
+            "Value": 32
+          }
+        }
+      }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "Foundry": {
+          "CandidateOnly": {
+            "$className": "BoolValue",
+            "$properties": {
+              "Value": true
+            }
+          },
+          "$className": "Folder",
+          "MeshView": {
+            "$path": "passage/client/MeshView.luau"
+          },
+          "Flight": {
+            "$path": "deck/client/Flight.client.luau"
+          },
+          "ChaseRig": {
+            "$path": "expanse/client/ChaseRig.luau"
+          },
+          "CameraClearance": {
+            "$path": "expanse/client/CameraClearance.luau"
+          },
+          "SpeedFX": {
+            "$path": "expanse/client/SpeedFX.luau"
+          },
+          "Flux": {
+            "$path": "expanse/client/Flux.luau"
+          },
+          "SceneLease": {
+            "$path": "passage/client/SceneLease.luau"
+          },
+          "Mixer": {
+            "$path": "passage/client/Mixer.luau"
+          },
+          "Concourse": {
+            "$path": "deck/client/Concourse.luau"
+          }
+        }
+      }
+    },
+    "Lighting": {
+      "$className": "Lighting",
+      "$properties": {
+        "Ambient": [
+          0.36,
+          0.39,
+          0.42
+        ],
+        "OutdoorAmbient": [
+          0.47,
+          0.46,
+          0.44
+        ],
+        "Brightness": 2,
+        "ClockTime": 15.5,
+        "FogEnd": 9400,
+        "FogStart": 3150,
+        "FogColor": [
+          0.71,
+          0.56,
+          0.46
+        ]
+      }
+    },
+    "StarterGui": {
+      "$className": "StarterGui",
+      "FlightDeckHUD": {
+        "$className": "ScreenGui",
+        "$properties": {
+          "ResetOnSpawn": false
+        }
+      }
+    }
+  }
+}

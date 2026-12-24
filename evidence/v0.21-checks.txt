@@ -1,0 +1,55 @@
+PASS format, analysis, bytecode compilation for 20 Luau files
+Saffron open 81.5% enclosed 0.0% road 18.5% bridge 0.0%
+PASS structure clearance, 5 lanes at 2 stud intervals	4
+PASS server ignition, 361 thresholds, overload latch at zero, 8 pilots, stale controls, 51-tick lock
+PASS isolation, ready barrier, player exits, winner and timeout, one return to deck
+PASS slipstream behind a moving leader only, grade and lateral separation, recovery and decay
+PASS 2 slots, server inventory, duplicate and invalid use, failed activations, lobby-only refill, unused stacks, 2s/5s expiry
+Saffron Drift  5.416 -> 4.275  saved 1.141
+Saffron Gate  6.934 -> 5.607  saved 1.327
+Sable 4 yaw 0.49 / 0.94 rad, slip 14.1 -> 20.8 deg, speed 150.2 -> 168.3, recover 0.133s, extra 0.071, lateral 14.4/13.3, velocity turn 0.42/0.57
+Sable 8 yaw 0.49 / 0.94 rad, slip 14.1 -> 20.8 deg, speed 150.2 -> 168.3, recover 0.133s, extra 0.071, lateral 14.4/13.3, velocity turn 0.42/0.57
+Iris 4 yaw 0.48 / 0.91 rad, slip 14.1 -> 20.6 deg, speed 154.0 -> 172.4, recover 0.133s, extra 0.071, lateral 14.2/12.9, velocity turn 0.41/0.55
+Iris 8 yaw 0.48 / 0.91 rad, slip 14.1 -> 20.6 deg, speed 154.0 -> 172.4, recover 0.133s, extra 0.071, lateral 14.2/12.9, velocity turn 0.41/0.55
+Tern 4 yaw 0.53 / 1.01 rad, slip 14.9 -> 21.5 deg, speed 145.7 -> 165.6, recover 0.133s, extra 0.071, lateral 15.4/15.0, velocity turn 0.46/0.64
+Tern 8 yaw 0.53 / 1.01 rad, slip 14.9 -> 21.5 deg, speed 145.7 -> 165.6, recover 0.133s, extra 0.071, lateral 15.4/15.0, velocity turn 0.46/0.64
+Manta 4 yaw 0.54 / 1.03 rad, slip 14.6 -> 21.6 deg, speed 144.7 -> 164.4, recover 0.133s, extra 0.071, lateral 15.7/15.3, velocity turn 0.47/0.65
+Manta 8 yaw 0.54 / 1.03 rad, slip 14.6 -> 21.6 deg, speed 144.7 -> 164.4, recover 0.133s, extra 0.071, lateral 15.7/15.3, velocity turn 0.47/0.65
+Vector 4 yaw 0.47 / 0.89 rad, slip 14.0 -> 20.4 deg, speed 155.4 -> 173.6, recover 0.133s, extra 0.071, lateral 13.8/12.4, velocity turn 0.39/0.53
+Vector 8 yaw 0.47 / 0.89 rad, slip 14.0 -> 20.4 deg, speed 155.4 -> 173.6, recover 0.133s, extra 0.071, lateral 13.8/12.4, velocity turn 0.39/0.53
+Anvil 4 yaw 0.50 / 0.95 rad, slip 12.9 -> 21.0 deg, speed 150.0 -> 167.3, recover 0.133s, extra 0.071, lateral 15.0/13.6, velocity turn 0.44/0.59
+Anvil 8 yaw 0.50 / 0.95 rad, slip 12.9 -> 21.0 deg, speed 150.0 -> 167.3, recover 0.133s, extra 0.071, lateral 15.0/13.6, velocity turn 0.44/0.59
+PASS 12 symmetric drift probes, zero-drift identity, bounded slip, release, countersteer, low-speed/brake gate
+PASS level 3 drift charge bonus on six hulls with unchanged movement
+PASS purchases, rank checks, profile recovery, DNF, one payout, records, cosmetics, single course and solo queue isolation
+Mesh	4	42032	triangles	473	instances
+Native parented instances, every 80 stud	4	1302	2912
+Native	4	7479	instances
+PASS single route, mesh, native and rollback on third mesh
+[Galactic Racing v0.21]	Sable	Sable
+[Galactic Racing v0.21]	Iris	Iris
+[Galactic Racing v0.21]	Tern	Tern
+[Galactic Racing v0.21]	Manta	Manta
+[Galactic Racing v0.21]	Vector	Vector
+[Galactic Racing v0.21]	Anvil	Anvil
+[Galactic Racing v0.21]	Saffron	Mesh
+PASS client callbacks, six stat panels, purchases, cosmetics, upgrade, controls, audio menu, route lifecycle, local/remote frames, results and return
+PASS Director Studio isolation, route and ownership admission, trade lock, reconnect, retry, stale writer, outage fallback
+PASS all 24 stock replays identical to v0.20
+PASS Saffron no-drift main rows identical to v0.19
+Sable same boost, launch window savings 3.81
+Iris same boost, launch window savings 3.761
+Tern same boost, launch window savings 3.839
+Manta same boost, launch window savings 3.892
+Vector same boost, launch window savings 3.75
+Anvil same boost, launch window savings 3.819
+PASS Saffron 24 races, 72 laps, 1728 gates
+Building project 'Galactic Racing v0.21 | Saffron Rift'
+Built project to GalacticRacing-v0.21.rbxl
+Building project 'Galactic Racing v0.21 | Saffron Rift'
+Built project to GalacticRacing-v0.21.rbxlx
+PASS embedded menu background, 960 x 540 RGBA. No walkable lobby.
+PASS 33 binary/XML instances; 0 station transforms; 23 matching sources
+PASS v0.21 Studio ZIP with guide and all sources 28 files
+PASS v0.21 Studio ZIP with guide and all sources 28 files
+BLOCKED: Roblox Studio F5, real multiplayer clients, audio output, device frame time and published services.

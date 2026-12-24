@@ -1,0 +1,114 @@
+{
+  "name": "FILAMENT | Galactic Racing · Apex S",
+  "tree": {
+    "$className": "DataModel",
+    "Workspace": {
+      "$className": "Workspace",
+      "FlightDeck": {
+        "$path": "apex_s/editor/Cabin.model.json"
+      }
+    },
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "Apex": {
+        "$className": "Folder",
+        "Signal": {
+          "$className": "RemoteEvent"
+        },
+        "Circuit": {
+          "$path": "apex_s/shared/Circuit.luau"
+        },
+        "Kit": {
+          "$path": "apex_s/shared/Kit.luau"
+        },
+        "Pilot": {
+          "$path": "apex_s/shared/Pilot.luau"
+        },
+        "Tune": {
+          "$path": "src/shared/Tune.luau"
+        },
+        "Contact": {
+          "$path": "expanse/shared/Contact.luau"
+        },
+        "Shipyard": {
+          "$path": "airframes/shared/Shipyard.luau"
+        }
+      }
+    },
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "Director": {
+        "$path": "apex/server/Director.server.luau"
+      },
+      "Heat": {
+        "$path": "apex/server/Heat.luau"
+      }
+    },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "ApexClient": {
+          "$className": "Folder",
+          "Flight": {
+            "$path": "apex_s/client/Flight.client.luau"
+          },
+          "Console": {
+            "$path": "apex/client/Console.luau"
+          },
+          "World": {
+            "$path": "apex_s/client/World.luau"
+          },
+          "HullView": {
+            "$path": "airframes/client/HullView.luau"
+          },
+          "ChaseRig": {
+            "$path": "plaza/client/ChaseRig.luau"
+          },
+          "Mixer": {
+            "$path": "zenith/client/Mixer.luau"
+          },
+          "Flux": {
+            "$path": "expanse/client/Flux.luau"
+          },
+          "SpeedFX": {
+            "$path": "expanse/client/SpeedFX.luau"
+          }
+        }
+      }
+    },
+    "Lighting": {
+      "$className": "Lighting",
+      "$properties": {
+        "Ambient": [
+          0.48,
+          0.52,
+          0.62
+        ],
+        "OutdoorAmbient": [
+          0.56,
+          0.61,
+          0.72
+        ],
+        "Brightness": 2,
+        "ClockTime": 15,
+        "FogEnd": 9400,
+        "FogStart": 3150,
+        "FogColor": [
+          0.71,
+          0.56,
+          0.46
+        ]
+      }
+    },
+    "StarterGui": {
+      "$className": "StarterGui",
+      "FlightDeckHUD": {
+        "$className": "ScreenGui",
+        "$properties": {
+          "ResetOnSpawn": false
+        }
+      }
+    }
+  }
+}

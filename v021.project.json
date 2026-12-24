@@ -1,0 +1,131 @@
+{
+  "name": "Galactic Racing v0.21 | Saffron Rift",
+  "tree": {
+    "$className": "DataModel",
+    "Workspace": {
+      "$className": "Workspace"
+    },
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "Apex": {
+        "$className": "Folder",
+        "Signal": {
+          "$className": "RemoteEvent"
+        },
+        "Circuit": {
+          "$path": "v021/shared/Circuit.luau"
+        },
+        "Kit": {
+          "$path": "v021/shared/Kit.luau"
+        },
+        "Pilot": {
+          "$path": "v021/shared/Pilot.luau"
+        },
+        "Tune": {
+          "$path": "src/shared/Tune.luau"
+        },
+        "Contact": {
+          "$path": "overdrive/shared/Contact.luau"
+        },
+        "Shipyard": {
+          "$path": "airframes/shared/Shipyard.luau"
+        },
+        "Ignition": {
+          "$path": "overdrive/shared/Ignition.luau"
+        },
+        "Market": {
+          "$path": "v021/shared/Market.luau"
+        }
+      }
+    },
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "Director": {
+        "$path": "v021/server/Director.server.luau"
+      },
+      "Heat": {
+        "$path": "v021/server/Heat.luau"
+      },
+      "Wake": {
+        "$path": "overdrive/server/Wake.luau"
+      }
+    },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "ApexClient": {
+          "$className": "Folder",
+          "Flight": {
+            "$path": "v021/client/Flight.client.luau"
+          },
+          "Console": {
+            "$path": "v021/client/Console.luau"
+          },
+          "World": {
+            "$path": "v021/client/World.luau"
+          },
+          "HullView": {
+            "$path": "airframes/client/HullView.luau"
+          },
+          "ChaseRig": {
+            "$path": "v015/client/ChaseRig.luau"
+          },
+          "Mixer": {
+            "$path": "v018/client/Mixer.luau"
+          },
+          "Flux": {
+            "$path": "v021/client/Flux.luau"
+          },
+          "SpeedFX": {
+            "$path": "v020/client/SpeedFX.luau"
+          },
+          "Backdrop": {
+            "$path": "v021/client/Backdrop.luau"
+          },
+          "Art1": {
+            "$path": "v021/client/Art1.luau"
+          },
+          "Art2": {
+            "$path": "v021/client/Art2.luau"
+          },
+          "Art3": {
+            "$path": "v021/client/Art3.luau"
+          }
+        }
+      }
+    },
+    "Lighting": {
+      "$className": "Lighting",
+      "$properties": {
+        "Ambient": [
+          0.34,
+          0.39,
+          0.47
+        ],
+        "OutdoorAmbient": [
+          0.4,
+          0.45,
+          0.54
+        ],
+        "Brightness": 2.15,
+        "ClockTime": 18.75,
+        "FogEnd": 9400,
+        "FogStart": 3150,
+        "FogColor": [
+          0.035,
+          0.056,
+          0.102
+        ],
+        "GlobalShadows": true,
+        "ShadowSoftness": 0.33,
+        "EnvironmentDiffuseScale": 0.52,
+        "EnvironmentSpecularScale": 0.72,
+        "GeographicLatitude": 24
+      }
+    },
+    "StarterGui": {
+      "$className": "StarterGui"
+    }
+  }
+}

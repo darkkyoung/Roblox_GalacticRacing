@@ -1,0 +1,173 @@
+{
+  "name": "Galactic Racing v0.23 | Redwash Canyon",
+  "tree": {
+    "$className": "DataModel",
+    "Workspace": {
+      "$className": "Workspace"
+    },
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "Apex": {
+        "$className": "Folder",
+        "Signal": {
+          "$className": "RemoteEvent"
+        },
+        "Circuit": {
+          "$path": "v023/shared/Circuit.luau"
+        },
+        "Kit": {
+          "$path": "v023/shared/Kit.luau"
+        },
+        "Pilot": {
+          "$path": "v021/shared/Pilot.luau"
+        },
+        "Tune": {
+          "$path": "src/shared/Tune.luau"
+        },
+        "Contact": {
+          "$path": "overdrive/shared/Contact.luau"
+        },
+        "Shipyard": {
+          "$path": "v022/shared/Shipyard.luau"
+        },
+        "Ignition": {
+          "$path": "overdrive/shared/Ignition.luau"
+        },
+        "Market": {
+          "$path": "v021/shared/Market.luau"
+        },
+        "Relief": {
+          "$path": "v023/shared/Relief.luau"
+        }
+      }
+    },
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "Director": {
+        "$path": "v023/server/Director.server.luau"
+      },
+      "Heat": {
+        "$path": "v021/server/Heat.luau"
+      },
+      "Wake": {
+        "$path": "overdrive/server/Wake.luau"
+      }
+    },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "ApexClient": {
+          "$className": "Folder",
+          "Flight": {
+            "$path": "v023/client/Flight.client.luau"
+          },
+          "Console": {
+            "$path": "v023/client/Console.luau"
+          },
+          "World": {
+            "$path": "v023/client/World.luau"
+          },
+          "HullView": {
+            "$path": "v022/client/HullView.luau"
+          },
+          "ChaseRig": {
+            "$path": "v015/client/ChaseRig.luau"
+          },
+          "Mixer": {
+            "$path": "v018/client/Mixer.luau"
+          },
+          "Flux": {
+            "$path": "v022/client/Flux.luau"
+          },
+          "SpeedFX": {
+            "$path": "v022/client/SpeedFX.luau"
+          },
+          "Backdrop": {
+            "$path": "v022/client/Backdrop.luau"
+          },
+          "Art1": {
+            "$path": "v021/client/Art1.luau"
+          },
+          "Art2": {
+            "$path": "v021/client/Art2.luau"
+          },
+          "Art3": {
+            "$path": "v021/client/Art3.luau"
+          },
+          "Mediastone": {
+            "$path": "v022/client/Mediastone.luau"
+          },
+          "MediaManta": {
+            "$path": "v022/client/MediaManta.luau"
+          },
+          "MediaTern": {
+            "$path": "v022/client/MediaTern.luau"
+          },
+          "Mediaroad": {
+            "$path": "v022/client/Mediaroad.luau"
+          },
+          "MediaSable": {
+            "$path": "v022/client/MediaSable.luau"
+          },
+          "Mediaalloy": {
+            "$path": "v022/client/Mediaalloy.luau"
+          },
+          "MediaIris": {
+            "$path": "v022/client/MediaIris.luau"
+          },
+          "Film": {
+            "$path": "v023/client/Film.luau"
+          },
+          "MediaAnvil": {
+            "$path": "v022/client/MediaAnvil.luau"
+          },
+          "MediaVector": {
+            "$path": "v022/client/MediaVector.luau"
+          },
+          "Mediasand": {
+            "$path": "v022/client/Mediasand.luau"
+          },
+          "Strata": {
+            "$path": "v023/client/Strata.luau"
+          },
+          "Canyon": {
+            "$path": "v023/client/Canyon.luau"
+          }
+        }
+      }
+    },
+    "Lighting": {
+      "$className": "Lighting",
+      "$properties": {
+        "Ambient": [
+          0.34,
+          0.39,
+          0.47
+        ],
+        "OutdoorAmbient": [
+          0.4,
+          0.45,
+          0.54
+        ],
+        "Brightness": 1.55,
+        "ClockTime": 16.45,
+        "FogEnd": 9400,
+        "FogStart": 3150,
+        "FogColor": [
+          0.035,
+          0.056,
+          0.102
+        ],
+        "GlobalShadows": true,
+        "ShadowSoftness": 0.55,
+        "EnvironmentDiffuseScale": 0.52,
+        "EnvironmentSpecularScale": 0.8,
+        "GeographicLatitude": 24
+      }
+    },
+    "StarterGui": {
+      "$className": "StarterGui"
+    }
+  }
+}
