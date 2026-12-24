@@ -1,6 +1,12 @@
 # Galactic Racing — Roblox
 
-## v0.20 · SAFFRON RIFT — REFORGED · 최신 Studio 시승판
+## v0.21 · 황금 균열 · 최신 Studio 시승판
+
+[**GalacticRacing-v0.21.rbxl**](build/GalacticRacing-v0.21.rbxl) · [RBXLX](build/GalacticRacing-v0.21.rbxlx) · [편집 소스 ZIP](build/GalacticRacing-v0.21.zip) · [조작과 검증](docs/v0.21.md)
+
+F5 → 경기 시작 → 혼자 달리기 → 출격. 황금 균열 한 곳에 집중했다. 시작 화면에서 차고·상점과 같은 서버 2~8인 경기에 진입할 수 있다. Studio에서는 접속 중에만 진행도가 유지된다.
+
+## v0.20 · SAFFRON RIFT — REFORGED · 이전 Studio 시승판
 
 [**RBXL v0.20**](build/GalacticRacing-v0.20.rbxl) · [RBXLX](build/GalacticRacing-v0.20.rbxlx) · [ZIP](build/GalacticRacing-v0.20.zip) · [검증·구간별 이미지](docs/v0.20.md)
 
@@ -12,7 +18,7 @@ F5 → P → 황금 균열 → 참가. 드리프트와 사막 환경, 메시 최
 
 [황금 균열 RBXL 직접 다운로드](https://raw.githubusercontent.com/darkkyoung/Roblox_GalacticRacing/ba793de40e1d533d5714e4ee0159b1c769f9d642/build/GalacticRacing-v0.19.rbxl) · [구간별 이미지·소스·검증](docs/v0.19.md).
 
-## v0.18 · DYNAMIC + TACTICAL · 최신 Studio 시승판
+## v0.18 · DYNAMIC + TACTICAL · 이전 Studio 시승판
 
 [**GalacticRacing-v0.18.rbxl**](build/GalacticRacing-v0.18.rbxl) · [XML](build/GalacticRacing-v0.18.rbxlx) · [버전 전용 ZIP](build/GalacticRacing-v0.18.zip) · [조작과 검증](docs/v0.18.md) · [Blender](v018/art/GalacticRacing-v0.18.blend)
 

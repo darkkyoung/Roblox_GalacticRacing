@@ -1,5 +1,7 @@
 # Galactic Racing Roadmap
 
+**v0.21 단일 코스 시승 후보.** [황금 균열](docs/v0.21.md) 한 곳에서 첫 화면, 기체 선택과 구매, 경기부터 보상과 재시도까지 연결했다. Studio 실기 및 기기별 성능 확인이 남았다.
+
 **v0.19 시승 후보.** 황금 균열 사막 서킷을 구현. [트랙 및 산출물](docs/v0.19.md). DESIGN 0.1은 이전 설계 자료로 보존한다.
 
 **설계 후보 · Saffron Rift (DESIGN 0.1).** [독자 사막 서킷](docs/track-proposals/saffron-rift/README.md). 8개 구간과 3개 위험 기반 분기, 자연 지형 고저차를 설계했다. 구현과 시승은 소유자 검토 후 진행한다.
