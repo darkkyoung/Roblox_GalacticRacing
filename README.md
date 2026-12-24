@@ -1,6 +1,12 @@
 # Galactic Racing — Roblox
 
-## v0.22 · 황금 균열 · 최신 Studio 시승판
+## v0.23 · 적풍 협곡 · 최신 Studio 시승판
+
+[**GalacticRacing-v0.23.rbxl**](build/GalacticRacing-v0.23.rbxl) · [RBXLX](build/GalacticRacing-v0.23.rbxlx) · [편집용 ZIP](build/GalacticRacing-v0.23.zip) · [구간 렌더와 12단계 구현 내역](docs/v0.23.md)
+
+F5 → 경기 시작 → 혼자 달리기 → 출격. 바위문, 여울, 폐광과 절벽 점프를 연결한 8,400 stud 코스다. 3랩 동안 세 지름길을 공략할 수 있다. Studio 실기 검수 대기.
+
+## v0.22 · 황금 균열 · 이전 Studio 시승판
 
 [**GalacticRacing-v0.22.rbxl**](build/GalacticRacing-v0.22.rbxl) · [RBXLX](build/GalacticRacing-v0.22.rbxlx) · [편집용 ZIP](build/GalacticRacing-v0.22.zip) · [기체 6종과 검증](docs/v0.22.md)
 
